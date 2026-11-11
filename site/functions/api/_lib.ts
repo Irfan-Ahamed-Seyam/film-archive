@@ -86,6 +86,15 @@ export async function tooMany(env: Env, voter: string, kind: 'recommend' | 'seco
   return (row?.n ?? 0) >= perHour;
 }
 
+/** Ticket code like "8164-K7QM2X": a friendly number plus 6 random characters (~30 bits, not guessable). */
+export function newTicket() {
+  const abc = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // no 0/O, 1/I/L
+  const r = crypto.getRandomValues(new Uint8Array(8));
+  const num = 1000 + (((r[0] << 8) | r[1]) % 9000);
+  return `${num}-${[...r.slice(2)].map((b) => abc[b % abc.length]).join('')}`;
+}
+export const isTicket = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-[A-Z2-9]{6}$/.test(v);
+
 export const isAdmin = (req: Request, env: Env) => {
   const h = req.headers.get('authorization') ?? '';
   const token = h.startsWith('Bearer ') ? h.slice(7) : '';

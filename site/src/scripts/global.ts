@@ -1,5 +1,6 @@
 // Behaviour shared by every page: ambient poster light, frame tilt, projector flicker.
 import { gsap } from 'gsap';
+import { checkNews } from './tickets';
 
 // true once the visitor has moved between pages inside the site
 export const navigated = () => !!(window as any).__navigated;
@@ -93,5 +94,6 @@ export function initGlobal() {
   document.addEventListener('astro:page-load', () => {
     const g = document.querySelector('meta[name="page-glow"]')?.getAttribute('content');
     if (g) setGlow(g);
+    checkNews();
   });
 }

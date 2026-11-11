@@ -1,6 +1,6 @@
 // POST /api/recommend  { tmdb_id, name?, note?, token }
 // A visitor recommends a film. If someone already recommended it, this counts as seconding it.
-import { json, fail, readJson, cleanText, tmdbId, humanCheck, voterId, tooMany, tmdb, inCollection, type Ctx, type FilmRow } from './_lib';
+import { json, fail, readJson, cleanText, tmdbId, humanCheck, voterId, tooMany, tmdb, inCollection, newTicket, type Ctx, type FilmRow } from './_lib';
 
 export const onRequestPost = async ({ request, env }: Ctx) => {
   const body = await readJson(request);
@@ -20,6 +20,7 @@ export const onRequestPost = async ({ request, env }: Ctx) => {
   if (await tooMany(env, voter, 'recommend', 3)) return fail(429, 'That is plenty for one hour. Thank you! Come back later.');
 
   const now = Date.now();
+  const ticket = newTicket();
   const existing = await env.DB.prepare('SELECT * FROM films WHERE tmdb_id = ?').bind(id).first<FilmRow>();
 
   if (!existing) {
@@ -30,16 +31,16 @@ export const onRequestPost = async ({ request, env }: Ctx) => {
     await env.DB.batch([
       env.DB.prepare('INSERT INTO films (tmdb_id, title, year, poster_path, status, created_at, status_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
         .bind(id, film.title, film.release_date ? Number(film.release_date.slice(0, 4)) : null, film.poster_path, 'requested', now, now),
-      env.DB.prepare('INSERT INTO voices (tmdb_id, kind, name, note, voter, created_at) VALUES (?, ?, ?, ?, ?, ?)')
-        .bind(id, 'recommend', name.value, note.value, voter, now),
+      env.DB.prepare('INSERT INTO voices (tmdb_id, kind, name, note, voter, created_at, ticket) VALUES (?, ?, ?, ?, ?, ?, ?)')
+        .bind(id, 'recommend', name.value, note.value, voter, now, ticket),
     ]);
-    return json({ ok: true, state: 'requested', seconded: false }, 201);
+    return json({ ok: true, state: 'requested', seconded: false, ticket }, 201);
   }
 
   if (existing.status === 'hidden') return json({ ok: true, state: 'requested', seconded: false }, 201); // quietly accepted
   const mine = await env.DB.prepare('SELECT 1 FROM voices WHERE tmdb_id = ? AND voter = ?').bind(id, voter).first();
   if (mine) return fail(409, 'You have already recommended this one.', { state: existing.status });
-  await env.DB.prepare('INSERT INTO voices (tmdb_id, kind, name, note, voter, created_at) VALUES (?, ?, ?, ?, ?, ?)')
-    .bind(id, 'second', name.value, note.value, voter, now).run();
-  return json({ ok: true, state: existing.status, seconded: true }, 201);
+  await env.DB.prepare('INSERT INTO voices (tmdb_id, kind, name, note, voter, created_at, ticket) VALUES (?, ?, ?, ?, ?, ?, ?)')
+    .bind(id, 'second', name.value, note.value, voter, now, ticket).run();
+  return json({ ok: true, state: existing.status, seconded: true, ticket }, 201);
 };

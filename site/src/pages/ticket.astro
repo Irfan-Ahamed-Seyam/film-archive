@@ -1,0 +1,43 @@
+---
+// A visitor's ticket: follow one suggestion from "suggested" to "watched".
+// The code in the address is the key, so the page is not indexed.
+import Base from '../layouts/Base.astro';
+import '../styles/stub.css';
+---
+<Base title="Your ticket">
+  <meta name="robots" content="noindex, nofollow" slot="head" />
+  <main class="tk-page">
+    <div class="section-head">
+      <div class="ornament"><span class="smallcaps">Your suggestion</span></div>
+      <h1 class="page-title">Your ticket</h1>
+    </div>
+    <div id="ticket-mount"><p class="none typewriter">Checking the ticket…</p></div>
+    <p class="tk-mine" id="tk-mine" hidden></p>
+  </main>
+</Base>
+
+<style is:global>
+  .tk-page { padding: 120px var(--gutter) 0; }
+  .tk-page .none { text-align: center; color: var(--ivory-dim); font-style: italic; }
+  .tk-mine { text-align: center; color: var(--ivory-dim); font-style: italic; margin-top: 40px; }
+  .tk-mine a { color: var(--brass-hi); text-decoration: underline; }
+
+</style>
+
+<script>
+  import { fetchTickets, markSeen } from '../scripts/tickets';
+  import { stubHtml, animateStub } from '../scripts/stub';
+
+  async function init() {
+    const mount = document.getElementById('ticket-mount');
+    if (!mount || !document.querySelector('.tk-page')) return;
+    const code = (new URLSearchParams(location.search).get('c') ?? '').toUpperCase();
+    const r = code ? await fetchTickets([code]) : null;
+    const t = r?.ok ? r.data.tickets[0] : null;
+    if (!t) { mount.innerHTML = '<p class="none">That ticket could not be found. Check the link, or <a class="inline-link" href="/suggest/">suggest a film</a>.</p>'; return; }
+    mount.innerHTML = stubHtml(t);
+    markSeen(t.code, t.status);
+    animateStub(mount);
+  }
+  document.addEventListener('astro:page-load', init);
+</script>

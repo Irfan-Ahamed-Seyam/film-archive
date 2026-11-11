@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import '../styles/stub.css';
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x00000000000000000000AA';
 ---
 <Base title="Suggest a film" description="Suggest a film for me to watch. If it makes the watchlist, your name goes with it.">
@@ -44,6 +45,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x0000000000000000
       </form>
       <div class="slot" aria-hidden="true"><span class="smallcaps">Suggestions</span></div>
     </div>
+    <div id="my-stub" class="my-stub" aria-live="polite"></div>
 
     <!-- ============ the board ============ -->
     <section class="req-board">
@@ -179,6 +181,9 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x0000000000000000
     font-family: var(--f-display); font-weight: 700; text-transform: uppercase; letter-spacing: .2em; font-size: 13px;
     color: #8a2a22; border: 3px double #8a2a22; padding: 4px 9px 3px 12px; opacity: .8; mix-blend-mode: multiply; pointer-events: none;
   }
+  .my-stub:empty { display: none; }
+  .my-stub { margin-top: 40px; }
+  .pin .follow { font-family: var(--f-type); font-size: 12px; color: #8a2a22; text-decoration: underline; margin-left: 10px; }
   .loading, .none { grid-column: 1 / -1; text-align: center; color: var(--ivory-dim); font-style: italic; }
 
   .thanks { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 40px 26px; }
@@ -197,6 +202,8 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x0000000000000000
   import { gsap } from 'gsap';
   import { api, esc, credit, debounce, type BoardData, type SearchHit, type Card } from '../scripts/api';
   import { reduced } from '../scripts/global';
+  import { remember, fetchTickets } from '../scripts/tickets';
+  import { stubHtml, animateStub } from '../scripts/stub';
 
   declare global { interface Window { turnstile?: any } }
 
@@ -282,7 +289,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x0000000000000000
       // the human check may still be running: send automatically once it finishes
       if (!token) { waiting = true; send.disabled = true; say('One moment, checking you’re human…'); return; }
       send.disabled = true; say('Sending…');
-      const r = await api<{ ok: boolean; seconded: boolean; state: string }>('recommend', {
+      const r = await api<{ ok: boolean; seconded: boolean; state: string; ticket?: string }>('recommend', {
         json: { tmdb_id: chosen.id, name: who.value, note: why.value, token },
       });
       if (widget && window.turnstile) { window.turnstile.reset(widget); token = ''; }
@@ -291,8 +298,9 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x0000000000000000
       const done = () => {
         chosen = null; chosenEl.hidden = true; chosenEl.innerHTML = ''; q.hidden = false; q.value = ''; why.value = ''; who.value = '';
         $('slip-no').textContent = `Nº ${String(Math.floor(Math.random() * 9000) + 1000)}`;
-        say(r.data.seconded ? `Seconded “${title}”. Thank you!` : `“${title}” is suggested. Thank you!`, true);
+        say(r.data.seconded ? `Seconded “${title}”. Thank you! Here’s your ticket.` : `“${title}” is suggested. Thank you! Here’s your ticket.`, true);
         ready(); loadBoard(r.data.state === 'requested' ? chosenIdForFlash : null);
+        if (r.data.ticket) showStub(r.data.ticket, title);
       };
       const chosenIdForFlash = chosen.id;
       if (still) { done(); return; }
@@ -303,6 +311,17 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x0000000000000000
         .set(slip, { y: -80, scaleY: 1, rotation: -.6 })
         .to(slip, { y: 0, opacity: 1, duration: .6, ease: 'power3.out' });
     });
+
+    // ---- the ticket the visitor keeps ----
+    async function showStub(code: string, title: string) {
+      remember(code, title);
+      const t = await fetchTickets([code]);
+      const mount = $('my-stub');
+      if (!t.ok || !t.data.tickets[0]) return;
+      mount.innerHTML = stubHtml(t.data.tickets[0]);
+      animateStub(mount);
+      setTimeout(() => mount.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }), still ? 0 : 500);
+    }
 
     // ---- the board ----
     const pin = (c: Card, i: number) => {
@@ -346,10 +365,16 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x0000000000000000
       if (!btn || btn.disabled) return;
       const card = btn.closest('.pin') as HTMLElement;
       btn.disabled = true;
-      const r = await api<{ count: number }>('second', { json: { tmdb_id: +card.dataset.id!, name: who.value } });
+      const r = await api<{ count: number; ticket?: string }>('second', { json: { tmdb_id: +card.dataset.id!, name: who.value } });
       if (!r.ok && r.status !== 409) { btn.disabled = false; btn.textContent = 'Try again'; return; }
       btn.textContent = 'Seconded ✓';
       if (r.ok) card.querySelector('.count')!.textContent = `${r.data.count} want this`;
+      if (r.ok && r.data.ticket) {
+        remember(r.data.ticket, card.querySelector('h3')!.textContent!);
+        const a = document.createElement('a');
+        a.href = `/ticket/?c=${encodeURIComponent(r.data.ticket)}`; a.className = 'follow'; a.textContent = 'follow it →';
+        card.querySelector('.count')!.after(a);
+      }
       const st = document.createElement('span'); st.className = 'stamped'; st.textContent = 'Seconded';
       card.append(st);
       if (!still) gsap.timeline().fromTo(st, { scale: 2.6, opacity: 0 }, { scale: 1, opacity: .8, duration: .22, ease: 'power4.in' })
