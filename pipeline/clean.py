@@ -1,6 +1,7 @@
 """Step 1: read the watched-movies spreadsheet, normalise it, flag problems.
 
-Input : data/raw/movies.xlsx      (columns: Name, Releasing Year)
+Input : data/raw/movies.csv       (Google Sheet export; columns: Name, Releasing Year)
+        or data/raw/movies.xlsx    (the same sheet saved from Excel)
 Output: data/clean/movies.csv     (title, year)
         data/clean/issues.csv     (rows a human should glance at)
 
@@ -39,6 +40,13 @@ def read_xlsx(path):
             yield cells
 
 
+def read_csv(path):
+    """Same shape as read_xlsx: each row as {column letter: value}."""
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        for row in csv.reader(f):
+            yield {chr(65 + i): v for i, v in enumerate(row)}
+
+
 def clean_title(raw):
     t = re.sub(r"\s+", " ", str(raw)).strip()
     # Excel stores titles like "24" or "300" as numbers -> "24.0"
@@ -48,12 +56,18 @@ def clean_title(raw):
 
 
 def main():
-    src = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "data/raw/movies.xlsx"
+    if len(sys.argv) > 1:
+        src = Path(sys.argv[1])
+    else:  # prefer the Google Sheet export when present
+        src = ROOT / "data/raw/movies.csv"
+        if not src.exists():
+            src = ROOT / "data/raw/movies.xlsx"
     out_dir = ROOT / "data/clean"
     out_dir.mkdir(parents=True, exist_ok=True)
     max_year = datetime.date.today().year + 1
 
-    rows = list(read_xlsx(src))
+    rows = list(read_csv(src) if src.suffix.lower() == ".csv" else read_xlsx(src))
+    print(f"reading {src.name}")
     header = {k: v.strip().lower() for k, v in rows[0].items()}
     col_title = next(k for k, v in header.items() if v == "name")
     col_year = next(k for k, v in header.items() if "year" in v)

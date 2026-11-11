@@ -124,6 +124,17 @@ def main():
     with open(ROOT / "data/clean/movies.csv", newline="", encoding="utf-8") as f:
         movies = list(csv.DictReader(f))
 
+    # titles matched on a previous run are reused as-is (no API call); this is what keeps
+    # CI runs fast, since the raw TMDB cache is not committed
+    previous = {}
+    prev_path = ROOT / "data/matches.csv"
+    if prev_path.exists():
+        with open(prev_path, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r["tmdb_id"] and r["confidence"] != "pinned":
+                    previous[(r["title"], r["year"])] = r
+    reused = 0
+
     out, counts = [], {"ok": 0, "check": 0, "missing": 0}
     for i, m in enumerate(movies, 1):
         title, year = m["title"], int(m["year"]) if m["year"] else None
@@ -132,6 +143,10 @@ def main():
                "runner_up": ""}
         if title in pinned:
             row.update(tmdb_id=pinned[title], status="ok", confidence="pinned")
+        elif (title, str(year or "")) in previous:
+            p = previous[(title, str(year or ""))]
+            row.update({k: p[k] for k in ("tmdb_id", "tmdb_title", "tmdb_year", "confidence", "status", "runner_up")})
+            reused += 1
         else:
             cands = search(key, title, year)
             ranked = sorted(((score(title, year, c), c) for c in cands), key=lambda x: -x[0][0])
@@ -154,7 +169,7 @@ def main():
         w.writeheader()
         w.writerows(out)
 
-    print(f"done: {counts}  -> data/matches.csv")
+    print(f"done: {counts}  ({reused} reused from last run) -> data/matches.csv")
     for r in out:
         if r["status"] != "ok":
             print(f"  [{r['status']}] {r['title']} ({r['year']}) -> {r['tmdb_title']} ({r['tmdb_year']}) "

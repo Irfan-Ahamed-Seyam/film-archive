@@ -16,6 +16,11 @@ await fs.mkdir(OUT_T, { recursive: true });
 await fs.mkdir(path.join(SITE, 'src/data'), { recursive: true });
 
 const films = JSON.parse(await fs.readFile(path.join(DATA, 'movies.json'), 'utf8'));
+// colours already chosen for a film are kept, so they never drift between builds
+const previous = new Map();
+try {
+  for (const f of JSON.parse(await fs.readFile(path.join(SITE, 'src/data/films.json'), 'utf8'))) previous.set(f.id, f.color);
+} catch {}
 const exists = (f) => fs.access(f).then(() => true, () => false);
 
 // ---- colour helpers -------------------------------------------------------
@@ -63,12 +68,15 @@ const order = films.slice().sort((a, b) => a.sheet_title.localeCompare(b.sheet_t
 const out = [];
 let done = 0;
 for (const [i, f] of order.entries()) {
-  const src = path.join(DATA, 'posters', `${f.id}.jpg`);
+  const jpg = path.join(DATA, 'posters', `${f.id}.jpg`);
   const p = path.join(OUT_P, `${f.id}.webp`), t = path.join(OUT_T, `${f.id}.webp`);
-  const has = await exists(src);
+  // the full-size jpg only exists where it was downloaded; CI has just the committed WebP
+  const src = (await exists(jpg)) ? jpg : (await exists(p)) ? p : null;
+  const has = !!src;
   if (has && !(await exists(p))) await sharp(src).resize(342).webp({ quality: 80 }).toFile(p);
   if (has && !(await exists(t))) await sharp(src).resize(180).webp({ quality: 70 }).toFile(t);
-  const c = has ? await signature(src) : { h: 32, s: 0.25, l: 0.45, muted: true };
+  const kept = previous.get(f.id);
+  const c = kept ? null : has ? await signature(src) : { h: 32, s: 0.25, l: 0.45, muted: true };
 
   let slug = `${slugify(f.title)}-${f.year ?? ''}`.replace(/-$/, '');
   while (slugs.has(slug)) slug += '-x';
@@ -80,7 +88,7 @@ for (const [i, f] of order.entries()) {
     slug,
     poster: has ? `/img/p/${f.id}.webp` : null,
     thumb: has ? `/img/t/${f.id}.webp` : null,
-    color: {
+    color: kept ?? {
       // ambient light behind the poster
       glow: hsl(c.h, Math.min(c.s, 0.75), 0.42),
       // rubber-stamp ink: dark and saturated so it reads on ivory paper

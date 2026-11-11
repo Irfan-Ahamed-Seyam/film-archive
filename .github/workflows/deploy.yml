@@ -1,0 +1,121 @@
+# The only path to production.
+#
+#   Google Sheet ──(every 3h / "Run workflow")──► data/raw/movies.csv committed to git
+#   git (main) ──► pipeline ──► build ──► Cloudflare Pages
+#
+# The sheet is where films get added; git is the source of truth for what is
+# deployed. A scheduled run that finds the sheet unchanged stops after a few seconds.
+name: Update & deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+env:
+  PROJECT: irfan-watches-movies
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the Google Sheet
+        env:
+          SHEET_CSV_URL: ${{ secrets.SHEET_CSV_URL }}
+        run: |
+          curl -fsSL --retry 3 "$SHEET_CSV_URL" -o /tmp/sheet.csv
+          # a private sheet returns an HTML sign-in page instead of CSV
+          if ! head -1 /tmp/sheet.csv | grep -qi "name"; then
+            echo "::error::The sheet did not download as CSV. Is it shared as 'Anyone with the link: Viewer'?"
+            exit 1
+          fi
+          if [ -f data/raw/movies.csv ] && cmp -s /tmp/sheet.csv data/raw/movies.csv; then
+            echo "Sheet unchanged."
+            changed=false
+          else
+            cp /tmp/sheet.csv data/raw/movies.csv
+            changed=true
+          fi
+          # scheduled runs only continue when the sheet changed; pushes and manual runs always do
+          if [ "$changed" = true ] || [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "RUN=true" >> "$GITHUB_ENV"
+          fi
+
+      - uses: actions/setup-python@v5
+        if: env.RUN == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Pipeline (only new titles reach TMDB)
+        if: env.RUN == 'true'
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: |
+          python3 pipeline/clean.py
+          python3 pipeline/match.py | tee /tmp/match.txt | grep -E "^done|\[check\]|\[missing\]" || true
+          if grep -q "\[missing\]" /tmp/match.txt; then
+            echo "::error::Some titles were not found on TMDB. Fix their spelling in the sheet, or pin them in data/overrides.csv."
+            grep "\[missing\]" /tmp/match.txt
+            exit 1
+          fi
+          python3 pipeline/enrich.py
+
+      - uses: actions/setup-node@v4
+        if: env.RUN == 'true'
+        with:
+          node-version: "26"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Build the site
+        if: env.RUN == 'true'
+        working-directory: site
+        run: |
+          npm ci --no-audit --no-fund
+          npm run data
+          npm run build
+
+      - name: Commit the updated collection
+        if: env.RUN == 'true'
+        run: |
+          git add data site/src/data site/functions/api/_collection.json site/public/img
+          if git diff --cached --quiet; then
+            echo "No data changes."
+          else
+            n=$(python3 -c "import json; print(len(json.load(open('data/movies.json'))))")
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Collection: $n titles (from the sheet)"
+            git push
+          fi
+
+      - name: Database migrations
+        if: env.RUN == 'true'
+        working-directory: site
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler d1 migrations apply archive --remote
+
+      - name: Deploy to Cloudflare Pages
+        if: env.RUN == 'true'
+        working-directory: site
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx wrangler pages deploy dist --project-name "$PROJECT" --branch main \
+            --commit-hash "$(git rev-parse HEAD)" --commit-message "$(git log -1 --pretty=%s)"
+          echo "### Deployed: https://$PROJECT.pages.dev" >> "$GITHUB_STEP_SUMMARY"

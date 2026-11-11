@@ -21,6 +21,7 @@ from match import ROOT, load_key, tmdb_get  # noqa: E402
 
 CACHE = ROOT / "data/cache/movie"
 POSTERS = ROOT / "data/posters"
+SITE_POSTERS = ROOT / "site/public/img/p"   # committed WebP versions
 IMG = "https://image.tmdb.org/t/p"
 CAST_SIZE = 4
 
@@ -37,6 +38,8 @@ def fetch(key, tmdb_id):
 
 def download_poster(tmdb_id, path):
     out = POSTERS / f"{tmdb_id}.jpg"
+    if (SITE_POSTERS / f"{tmdb_id}.webp").exists():
+        return True  # the site already has it
     if out.exists() or not path:
         return out.exists()
     with urllib.request.urlopen(f"{IMG}/w342{path}", timeout=30) as r:
@@ -89,7 +92,19 @@ def main():
     with open(ROOT / "data/matches.csv", newline="", encoding="utf-8") as f:
         matches = [m for m in csv.DictReader(f) if m["tmdb_id"]]
 
+    # films already enriched on a previous run are reused, so only new films hit TMDB
+    known = {}
+    prev = ROOT / "data/movies.json"
+    if prev.exists() and "--refresh" not in sys.argv:
+        known = {str(mv["id"]): mv for mv in json.loads(prev.read_text())}
+    fetched = 0
+
     def work(m):
+        nonlocal fetched
+        old = known.get(str(m["tmdb_id"]))
+        if old:
+            return {**old, "kind": m["kind"], "sheet_title": m["title"]}
+        fetched += 1
         d = fetch(key, m["tmdb_id"])
         try:
             download_poster(d["id"], d.get("poster_path"))
@@ -115,7 +130,7 @@ def main():
 
     n = len(unique)
     pct = lambda k: f"{sum(1 for x in unique if k(x))}/{n}"
-    print(f"{n} titles -> {out}")
+    print(f"{n} titles -> {out}  ({fetched} fetched from TMDB, the rest reused)")
     print("  poster   ", pct(lambda x: x["poster"]))
     print("  runtime  ", pct(lambda x: x["runtime"]))
     print("  director ", pct(lambda x: x["directors"]))
