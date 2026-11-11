@@ -1,0 +1,250 @@
+/* =====================================================================
+   THE ARCHIVE - a private film collection
+   Materials: velvet dark, aged ivory, brass, and each poster's own ink.
+   ===================================================================== */
+
+:root {
+  --velvet: #100a0a;
+  --velvet-2: #1a1011;
+  --velvet-3: #24171a;
+  --ivory: #efe5cf;
+  --ivory-2: #e3d6b8;
+  --ivory-dim: #b9ab8e;
+  --brass: #b8955a;
+  --brass-hi: #e6c88e;
+  --brass-lo: #6f5530;
+  --ink: #2a1f17;
+  --rule-blue: rgba(70, 110, 150, 0.22);
+  --rule-red: rgba(170, 50, 45, 0.55);
+
+  --f-display: 'Bodoni Moda', 'Didot', 'Bodoni 72', serif;
+  --f-text: 'Cormorant Garamond', 'Garamond', serif;
+  --f-type: 'Courier Prime', 'Courier New', monospace;
+
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --gutter: clamp(16px, 4vw, 56px);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 700px at 50% -10%, #2a1719 0%, transparent 60%),
+    var(--velvet);
+  color: var(--ivory);
+  font-family: var(--f-text);
+  font-size: 19px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--brass); color: var(--velvet); }
+
+/* ---------------------------------------------------------------------
+   Atmosphere layers (persist across page navigations)
+   --------------------------------------------------------------------- */
+.ambient {
+  position: fixed; inset: -10%;
+  z-index: 0; pointer-events: none;
+  background-color: hsl(30 40% 30%);
+  transition: background-color 1.6s var(--ease-out);
+  background-image: radial-gradient(ellipse 60% 55% at 50% 38%, transparent 0%, var(--velvet) 72%);
+  opacity: .42;
+}
+.vignette {
+  position: fixed; inset: 0; z-index: 90; pointer-events: none;
+  background: radial-gradient(ellipse 85% 75% at 50% 45%, transparent 55%, rgba(0,0,0,.6) 100%);
+}
+.grain {
+  position: fixed; inset: -8%; z-index: 91; pointer-events: none;
+  opacity: .09; will-change: transform;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.9s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); } 20% { transform: translate(-2%, 1.5%); }
+  40% { transform: translate(1.5%, -2.5%); } 60% { transform: translate(-2.5%, -1%); }
+  80% { transform: translate(2%, 2%); } 100% { transform: translate(0, 0); }
+}
+.leak {
+  position: fixed; inset: 0; z-index: 92; pointer-events: none; opacity: 0; visibility: hidden;
+  background:
+    radial-gradient(60% 80% at 8% 30%, rgba(255, 150, 60, .55), transparent 60%),
+    radial-gradient(40% 50% at 95% 80%, rgba(255, 210, 140, .35), transparent 70%);
+}
+
+main, header.top, footer.foot { position: relative; z-index: 2; }
+main { overflow-x: clip; }
+.piece { min-width: 0; }
+
+/* ---------------------------------------------------------------------
+   Type & ornaments
+   --------------------------------------------------------------------- */
+.smallcaps {
+  font-family: var(--f-display);
+  text-transform: uppercase;
+  letter-spacing: .28em;
+  font-size: 11px;
+  font-weight: 500;
+}
+.typewriter { font-family: var(--f-type); }
+
+.ornament {
+  display: flex; align-items: center; justify-content: center; gap: 18px;
+  color: var(--brass);
+}
+.ornament::before, .ornament::after {
+  content: ""; height: 1px; flex: 1; max-width: 220px;
+  background: linear-gradient(90deg, transparent, var(--brass) 70%);
+}
+.ornament::after { background: linear-gradient(-90deg, transparent, var(--brass) 70%); }
+.ornament .diamond {
+  width: 7px; height: 7px; transform: rotate(45deg);
+  border: 1px solid var(--brass); flex: none;
+}
+
+.section-head { text-align: center; margin: 0 auto 44px; padding: 0 var(--gutter); }
+.section-head h2 {
+  font-family: var(--f-display);
+  font-weight: 400; font-style: italic;
+  font-size: clamp(34px, 5vw, 58px);
+  letter-spacing: .01em;
+  margin: 14px 0 6px;
+  color: var(--ivory);
+}
+.section-head p { margin: 0; color: var(--ivory-dim); font-style: italic; }
+.page-title { font-family: var(--f-display); font-style: italic; font-weight: 400; font-size: clamp(48px, 7vw, 92px); margin: 14px 0 8px; }
+
+/* sprocket-hole divider: a strip of film between sections */
+.filmstrip {
+  height: 34px; margin: 90px 0;
+  background:
+    radial-gradient(circle at 50% 50%, var(--velvet) 0 3.6px, transparent 4.2px) 0 7px / 22px 12px repeat-x,
+    radial-gradient(circle at 50% 50%, var(--velvet) 0 3.6px, transparent 4.2px) 0 calc(100% - 7px) / 22px 12px repeat-x,
+    linear-gradient(#0a0606, #0a0606);
+  border-top: 1px solid rgba(184,149,90,.25);
+  border-bottom: 1px solid rgba(184,149,90,.25);
+  opacity: .9;
+}
+
+/* ---------------------------------------------------------------------
+   Top bar
+   --------------------------------------------------------------------- */
+header.top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px var(--gutter);
+  position: absolute; left: 0; right: 0; top: 0; z-index: 20;
+}
+.wordmark { display: flex; flex-direction: column; line-height: 1; gap: 6px; }
+.wordmark b {
+  font-family: var(--f-display); font-weight: 500;
+  font-size: 20px; letter-spacing: .34em; text-transform: uppercase;
+  background: linear-gradient(180deg, var(--brass-hi), var(--brass) 55%, var(--brass-lo));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.wordmark span { font-family: var(--f-text); font-style: italic; font-size: 14px; color: var(--ivory-dim); letter-spacing: .04em; }
+nav.links { display: flex; gap: 28px; margin-left: auto; }
+nav.links a { color: var(--ivory-dim); transition: color .3s; }
+nav.links a:hover { color: var(--brass-hi); }
+
+/* ---------------------------------------------------------------------
+   Framed piece: poster in a frame + engraved plaque
+   --------------------------------------------------------------------- */
+.piece { display: block; perspective: 900px; outline: none; }
+.frame {
+  position: relative;
+  padding: 9px;
+  background: linear-gradient(150deg, #2f211b 0%, #160d0b 55%, #24170f 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 220, 160, .08) inset,
+    0 30px 40px -18px rgba(0, 0, 0, .9),
+    0 10px 14px -8px rgba(0, 0, 0, .7);
+}
+.frame::before {           /* brass fillet line inside the frame */
+  content: ""; position: absolute; inset: 4px;
+  border: 1px solid rgba(201, 164, 102, .55);
+  pointer-events: none;
+}
+.frame img {
+  width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover;
+  background: #1b1212;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.6);
+}
+.glare {
+  position: absolute; inset: 9px; pointer-events: none;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 238, 205, .22), transparent 45%);
+  opacity: 0; transition: opacity .4s;
+}
+.piece:hover .glare, .piece:focus-visible .glare { opacity: 1; }
+.piece:focus-visible .frame { outline: 1px solid var(--brass-hi); outline-offset: 4px; }
+
+.plaque {
+  position: relative;
+  margin: 14px auto 0; width: 88%;
+  padding: 7px 10px 6px;
+  text-align: center;
+  background: linear-gradient(180deg, #1d1411, #140d0b);
+  border: 1px solid rgba(184, 149, 90, .32);
+  box-shadow: 0 1px 0 rgba(255,220,160,.06) inset, 0 4px 10px -4px rgba(0,0,0,.8);
+  transition: border-color .4s;
+}
+.plaque::before, .plaque::after {   /* two tiny brass screws */
+  content: ""; position: absolute; top: 50%; width: 4px; height: 4px; margin-top: -2px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--brass-hi), var(--brass-lo));
+}
+.plaque::before { left: 5px; } .plaque::after { right: 5px; }
+.plaque .t {
+  display: block;
+  font-family: var(--f-display); text-transform: uppercase;
+  font-size: 10.5px; letter-spacing: .16em; line-height: 1.35;
+  color: var(--brass-hi);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.plaque .m {
+  display: block; margin-top: 2px;
+  font-family: var(--f-type); font-size: 10.5px; color: var(--ivory-dim);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.piece:hover .plaque { border-color: rgba(230, 200, 142, .7); }
+
+/* ---------------------------------------------------------------------
+   Footer
+   --------------------------------------------------------------------- */
+footer.foot {
+  margin-top: 120px; padding: 40px var(--gutter) 60px;
+  text-align: center; color: var(--ivory-dim); font-size: 14px;
+}
+footer.foot img { height: 12px; display: inline-block; vertical-align: middle; opacity: .7; margin: 0 4px; }
+
+/* ---------------------------------------------------------------------
+   View transitions: the poster morph
+   --------------------------------------------------------------------- */
+::view-transition-group(poster) {
+  animation-duration: .8s;
+  animation-timing-function: cubic-bezier(.2, .8, .2, 1);
+  z-index: 50;
+}
+::view-transition-old(poster), ::view-transition-new(poster) { height: 100%; object-fit: cover; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; }
+
+@media (max-width: 760px) {
+  header.top { flex-direction: column; align-items: flex-start; gap: 12px; }
+  nav.links { margin-left: 0; gap: 18px; max-width: 100%; overflow-x: auto; scrollbar-width: none; font-size: 10px; padding-bottom: 2px; }
+  nav.links::-webkit-scrollbar { display: none; }
+  nav.links a { flex: none; }
+}
+@media (max-width: 560px) {
+  .wordmark b { font-size: 15px; letter-spacing: .26em; }
+  .wordmark span { font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain { animation: none; }
+  .ambient { transition: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

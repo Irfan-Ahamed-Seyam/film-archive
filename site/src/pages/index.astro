@@ -1,0 +1,524 @@
+---
+import Base from '../layouts/Base.astro';
+import Piece from '../components/Piece.astro';
+import { films, TOTAL, boxSets, seeded, roman, SITE_NAME } from '../lib/films';
+
+// ---- the drifting wall: a stable shuffle of the movie posters ----------
+const rand = seeded(477);
+const pool = films.filter((f) => f.kind === 'movie' && f.thumb)
+  .map((f) => ({ f, k: rand() })).sort((a, b) => a.k - b.k).map((x) => x.f);
+const COLS = 7, PER = 11;
+
+// ---- the split-flap board: any feature film can come up -----------------
+const picks = films.filter((f) => f.kind === 'movie' && f.year)
+  .map((f) => ({ t: f.title, y: f.year, s: f.slug, g: f.color.glow }));
+
+// ---- box sets: the first few are shown, the rest behind a button ------
+const FIRST_SETS = 10;
+const columns = Array.from({ length: COLS }, (_, c) => pool.slice(c * PER, c * PER + PER));
+
+// ---- filters -----------------------------------------------------------
+const genreCount = new Map<string, number>();
+for (const f of films) if (f.kind === 'movie') for (const g of f.genres) genreCount.set(g, (genreCount.get(g) ?? 0) + 1);
+const genres = [...genreCount].sort((a, b) => b[1] - a[1]).slice(0, 11).map(([g]) => g);
+const decades = [...new Set(films.map((f) => f.year && Math.floor(f.year / 10) * 10).filter(Boolean))].sort() as number[];
+const hasStandup = films.some((f) => f.kind === 'standup');
+
+const byTitle = films.slice().sort((a, b) => a.title.localeCompare(b.title, 'en', { numeric: true }));
+const searchText = (f: typeof films[number]) =>
+  [f.title, f.original_title, ...f.directors, ...f.cast.map((c) => c.name)].filter(Boolean).join(' ').toLowerCase();
+---
+<Base home>
+  <main>
+    <!-- ============ THE WALL ============ -->
+    <section class="wall" aria-label="The collection, drifting past">
+      <div class="wall-cols">
+        {columns.map((col, c) => (
+          <div class="wall-col" data-dir={c % 2 ? 'down' : 'up'} data-speed={(0.85 + ((c * 37) % 5) / 10).toFixed(2)}>
+            <div class="wall-track">
+              {[...col, ...col].map((f, i) => (
+                <a href={`/film/${f.slug}/`} class="wall-item" data-glow={f.color.glow}
+                   tabindex={i < col.length ? 0 : -1} aria-hidden={i >= col.length ? 'true' : undefined}
+                   aria-label={i < col.length ? f.title : undefined}>
+                  <img src={f.thumb} data-film={f.id} alt="" width="180" height="270" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" />
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="wall-shade"></div>
+
+      <div class="np-pos">
+        <h1 class="visually-hidden">{SITE_NAME}: a private film collection of {TOTAL} titles</h1>
+        <a class="board" id="board" href="#" data-picks={JSON.stringify(picks)} aria-live="polite">
+          <span class="board-row title" data-len="18"></span>
+          <span class="board-row title" data-len="18"></span>
+          <span class="board-row title" data-len="18"></span>
+          <span class="board-row year" data-len="4"></span>
+          <span class="visually-hidden" id="board-sr"></span>
+        </a>
+        <div class="board-ctl">
+          <button type="button" id="board-next" class="smallcaps">
+            <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8A5.5 5.5 0 1 1 11 3.4M11 1v3h-3" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+            Another
+          </button>
+          <span class="board-hint">or click the board to open it</span>
+        </div>
+      </div>
+
+      <a href="#boxsets" class="enter smallcaps">
+        Enter
+        <svg width="12" height="22" viewBox="0 0 12 22" aria-hidden="true"><path d="M6 0v20M1 15l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+      </a>
+    </section>
+
+    <!-- ============ BOX SETS ============ -->
+    <section id="boxsets" class="boxsets">
+      <div class="section-head reveal">
+        <div class="ornament"><span class="smallcaps">Kept together</span></div>
+        <h2>Box Sets</h2>
+        <p>{boxSets.length} sagas. Pick one up.</p>
+      </div>
+
+      <div class="fans">
+        {boxSets.map((b, i) => (
+          <button class:list={['fanset', { extra: i >= FIRST_SETS }]} type="button" data-set={b.id} aria-expanded="false"
+            aria-controls={`set-${b.id}`} hidden={i >= FIRST_SETS} style={`--n:${b.films.length};--glow:${b.films[0].color.glow}`}>
+            <span class="fan-cards">
+              {b.films.slice().reverse().map((f, j) => (
+                <img src={f.thumb} alt="" width="180" height="270" loading="lazy" style={`--i:${b.films.length - 1 - j}`} />
+              ))}
+            </span>
+            <span class="plaque"><span class="t">{b.name}</span><span class="m">{b.films.length} films · {b.films[0].year}–{b.films.at(-1)!.year}</span></span>
+          </button>
+        ))}
+      </div>
+      {boxSets.length > FIRST_SETS && (
+        <p class="more-wrap"><button type="button" class="more smallcaps" id="more-sets">Show all {boxSets.length} box sets</button></p>
+      )}
+
+      {boxSets.map((b) => (
+        <div class="drawer" id={`set-${b.id}`} data-set={b.id} hidden>
+          <div class="drawer-inner">
+            <div class="drawer-head">
+              <span class="smallcaps">Box set</span>
+              <h3>{b.name}</h3>
+              <span class="typewriter">{b.films.length} films · {b.films[0].year}–{b.films.at(-1)!.year}</span>
+            </div>
+            <div class="drawer-row">
+              {b.films.map((f, i) => (
+                <div class="drawer-cell">
+                  <span class="typewriter order">{roman(i + 1)}</span>
+                  <Piece film={f} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <div class="filmstrip"></div>
+
+    <!-- ============ THE COLLECTION ============ -->
+    <section id="collection" class="collection">
+      <div class="section-head reveal">
+        <div class="ornament"><span class="smallcaps">The catalogue</span></div>
+        <h2>The Collection</h2>
+      </div>
+
+      <div class="filters" id="filters">
+        <label class="search">
+          <span class="smallcaps">Search</span>
+          <input type="search" id="q" placeholder="title, director, actor…" autocomplete="off" />
+        </label>
+        <div class="chips" role="group" aria-label="Genre">
+          <button class="chip on" data-genre="" type="button">All</button>
+          {genres.map((g) => <button class="chip" data-genre={g} type="button">{g}</button>)}
+          {hasStandup && <button class="chip" data-genre="__standup" type="button">Stand-up</button>}
+        </div>
+        <div class="chips decades" role="group" aria-label="Decade">
+          <button class="chip on" data-decade="" type="button">Every era</button>
+          {decades.map((d) => <button class="chip" data-decade={d} type="button">{`${d}s`}</button>)}
+        </div>
+        <p class="tally typewriter" aria-live="polite"><span id="shown">{TOTAL}</span> of {TOTAL} on display</p>
+      </div>
+
+      <div class="grid" id="grid">
+        {byTitle.map((f, i) => (
+          <Piece film={f} morph eager={i < 6} class="cell" attrs={{
+            'data-genres': f.genres.join('|'),
+            'data-kind': f.kind,
+            'data-decade': f.year ? String(Math.floor(f.year / 10) * 10) : '',
+            'data-search': searchText(f),
+          }} />
+        ))}
+      </div>
+      <p class="empty" id="empty" hidden>Nothing in the archive matches that. Try another reel.</p>
+    </section>
+  </main>
+</Base>
+
+<style is:global>
+  /* ---------------- wall ---------------- */
+  .wall { position: relative; height: 100svh; min-height: 600px; overflow: hidden; }
+  .wall-cols {
+    position: absolute; inset: -20% -12%;
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 22px;
+    transform: rotate(-7deg) scale(1.08);
+  }
+  .wall-col { overflow: visible; }
+  .wall-track { display: flex; flex-direction: column; gap: 22px; will-change: transform; contain: layout paint; }
+  .wall-item { display: block; position: relative; transition: transform .6s var(--ease-out); }
+  .wall-item::after { content: ""; position: absolute; inset: 0; background: rgba(16,10,10,.45); transition: opacity .6s; }
+  .wall-item:hover::after, .wall-item:focus-visible::after { opacity: 0; }
+  .wall-item img { width: 100%; aspect-ratio: 2/3; object-fit: cover; box-shadow: 0 18px 30px -12px #000; outline: 1px solid rgba(201,164,102,.18); outline-offset: 4px; }
+  .wall-item:hover, .wall-item:focus-visible { transform: scale(1.04); z-index: 2; }
+  .wall-shade {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 42% 38% at 50% 50%, rgba(16,10,10,.88), rgba(16,10,10,.35) 70%, transparent),
+      linear-gradient(180deg, var(--velvet) 0%, transparent 18%, transparent 75%, var(--velvet) 100%);
+  }
+  .np-pos { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* split-flap board */
+  .board {
+    --cols: 18;
+    --fw: clamp(14px, calc((100vw - 110px) / var(--cols) - 4px), 38px); --fh: calc(var(--fw) * 1.5);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    padding: calc(var(--fw) * .7) calc(var(--fw) * .8);
+    background: linear-gradient(180deg, #181413, #0b0909);
+    border-radius: 8px;
+    box-shadow:
+      inset 0 0 0 1px #2e2724, inset 0 0 0 7px #110e0d, inset 0 0 0 8px rgba(184,149,90,.4),
+      0 50px 90px -25px #000, 0 0 0 1px #000;
+    cursor: pointer;
+  }
+  .board-row { display: flex; gap: 4px; }
+  .board-row.year { margin-top: 10px; }
+  .flap {
+    position: relative; width: var(--fw); height: var(--fh); flex: none;
+    font-family: var(--f-type); font-weight: 700; font-size: calc(var(--fh) * .66); color: #efe6cf;
+    perspective: 300px;
+  }
+  .board-row.year .flap { --fw: clamp(14px, calc((100vw - 110px) / var(--cols) - 8px), 30px); --fh: calc(var(--fw) * 1.5); color: var(--brass-hi); }
+  .flap > span { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; background: #221d1c; backface-visibility: hidden; }
+  .flap > span b { position: absolute; left: 0; right: 0; height: var(--fh); line-height: var(--fh); text-align: center; font-weight: 700; }
+  .flap .top, .flap .leaf-top { top: 0; border-radius: 3px 3px 0 0; background: linear-gradient(180deg, #2b2524, #231e1d); transform-origin: 50% 100%; }
+  .flap .bottom, .flap .leaf-bottom { bottom: 0; border-radius: 0 0 3px 3px; transform-origin: 50% 0%; }
+  .flap .bottom b, .flap .leaf-bottom b { top: calc(var(--fh) * -.5); }
+  .flap .top b, .flap .leaf-top b { top: 0; }
+  .flap::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #050404; z-index: 5; }
+  .flap .leaf-top { z-index: 3; } .flap .leaf-bottom { z-index: 4; transform: rotateX(90deg); }
+  .board:focus-visible { outline: 1px solid var(--brass-hi); outline-offset: 6px; }
+
+  .board-ctl { display: flex; align-items: center; gap: 16px; color: var(--ivory-dim); }
+  #board-next { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; color: var(--brass-hi);
+    padding: 8px 16px; border: 1px solid rgba(184,149,90,.4); border-radius: 999px; background: rgba(16,10,10,.6); transition: border-color .3s, background .3s; }
+  #board-next:hover { border-color: var(--brass-hi); background: rgba(40,26,20,.8); }
+  #board-next:hover svg { transform: rotate(-120deg); }
+  #board-next svg { transition: transform .5s var(--ease-out); }
+  #board-next:focus-visible { outline: 1px solid var(--brass-hi); outline-offset: 3px; }
+  .board-hint { font-style: italic; font-size: 15px; }
+  .enter {
+    position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); z-index: 3;
+    display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--brass);
+  }
+  .enter svg { animation: bob 2.4s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(6px); } }
+
+  /* ---------------- box sets ---------------- */
+  .boxsets { padding-top: 110px; }
+  .fans { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 64px 28px; }
+  .fanset { all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; }
+  .fanset[hidden] { display: none; }
+  .fan-cards { position: relative; width: 140px; height: 210px; margin-bottom: 26px; }
+  .fan-cards img {
+    position: absolute; inset: 0; width: 140px; height: 210px; object-fit: cover; transform-origin: 50% 110%;
+    box-shadow: -4px 10px 20px -8px #000; outline: 1px solid rgba(201,164,102,.25);
+    transform: rotate(calc((var(--i) - (var(--n) - 1) / 2) * 4deg));
+    transition: transform .55s var(--ease-out), box-shadow .55s;
+  }
+  .fanset:hover .fan-cards img, .fanset:focus-visible .fan-cards img, .fanset[aria-expanded="true"] .fan-cards img {
+    transform: rotate(calc((var(--i) - (var(--n) - 1) / 2) * 11deg)) translateY(-8px);
+  }
+  .fanset[aria-expanded="true"] .fan-cards img:last-child { box-shadow: 0 0 46px -4px var(--glow), -4px 10px 20px -8px #000; }
+  .fanset .plaque { width: 196px; }
+  .fanset:hover .plaque, .fanset[aria-expanded="true"] .plaque { border-color: rgba(230, 200, 142, .7); }
+  .fanset:focus-visible { outline: 1px solid var(--brass-hi); outline-offset: 8px; }
+  .more-wrap { text-align: center; margin: 56px 0 0; }
+  .more { all: unset; cursor: pointer; color: var(--brass-hi); padding: 10px 22px; border: 1px solid rgba(184,149,90,.4); border-radius: 999px; transition: border-color .3s; }
+  .more:hover { border-color: var(--brass-hi); }
+  .more:focus-visible { outline: 1px solid var(--brass-hi); outline-offset: 3px; }
+
+  .drawer { max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter); overflow: hidden; }
+  .drawer-inner {
+    margin-top: 34px; padding: 34px 28px 40px;
+    background: linear-gradient(180deg, rgba(36,23,26,.9), rgba(16,10,10,.6));
+    border: 1px solid rgba(184,149,90,.25);
+  }
+  .drawer-head { text-align: center; margin-bottom: 30px; }
+  .drawer-head .smallcaps { color: var(--brass); }
+  .drawer-head h3 { font-family: var(--f-display); font-style: italic; font-weight: 400; font-size: 34px; margin: 6px 0; }
+  .drawer-head .typewriter { color: var(--ivory-dim); font-size: 13px; }
+  .drawer-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 30px 22px; }
+  .drawer-cell { position: relative; }
+  .drawer-cell .order { display: block; text-align: center; color: var(--brass); font-size: 12px; margin-bottom: 8px; }
+
+  /* ---------------- collection ---------------- */
+  .collection { padding: 0 var(--gutter); }
+  .filters {
+    position: relative; z-index: 10;
+    max-width: 1280px; margin: 0 auto 50px;
+    padding: 18px 0 14px;
+  }
+  .search { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; color: var(--brass); }
+  .search input {
+    flex: 1; background: transparent; border: 0; border-bottom: 1px solid rgba(184,149,90,.4);
+    color: var(--ivory); font-family: var(--f-type); font-size: 16px; padding: 8px 2px;
+    outline: none; transition: border-color .3s;
+  }
+  .search input:focus { border-color: var(--brass-hi); }
+  .search input::placeholder { color: rgba(185,171,142,.5); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .chip {
+    all: unset; cursor: pointer;
+    font-family: var(--f-text); font-size: 15px; font-style: italic;
+    padding: 3px 14px 4px; border: 1px solid rgba(184,149,90,.28); border-radius: 999px;
+    color: var(--ivory-dim); transition: all .3s;
+  }
+  .chip:hover { color: var(--ivory); border-color: var(--brass); }
+  .chip.on { background: var(--brass); color: var(--velvet); border-color: var(--brass); }
+  .chip:focus-visible { outline: 1px solid var(--brass-hi); outline-offset: 2px; }
+  .decades .chip { font-style: normal; font-family: var(--f-type); font-size: 13px; }
+  .tally { margin: 10px 0 0; color: var(--ivory-dim); font-size: 13px; }
+
+  .grid {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(178px, 1fr));
+    gap: 52px 34px;
+  }
+  .grid .cell[hidden] { display: none; }
+  .empty { text-align: center; font-style: italic; color: var(--ivory-dim); font-size: 22px; margin: 60px 0; }
+
+  @media (max-width: 900px) {
+    .wall-cols { grid-template-columns: repeat(5, 1fr); inset: -20% -30%; }
+    .wall-col:nth-child(n+6) { display: none; }
+  }
+  @media (max-width: 560px) {
+    .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); padding: 0 var(--gutter); }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip { flex: none; }
+    .filters { padding-top: 12px; margin-bottom: 30px; }
+    .board-row { gap: 3px; } .board { gap: 5px; }
+    .board-hint { display: none; }
+    .wall-cols { grid-template-columns: repeat(4, 1fr); gap: 12px; inset: -20% -40%; }
+    .wall-col:nth-child(n+5) { display: none; }
+    .wall-track { gap: 12px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 18px; }
+    .fans { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 12px; }
+    .fan-cards, .fan-cards img { width: 100px; height: 150px; }
+    .fanset .plaque { width: 100%; }
+    .drawer-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { Flip } from 'gsap/Flip';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { setGlow, reduced, navigated } from '../scripts/global';
+  import { Board, wrap } from '../scripts/flap';
+  gsap.registerPlugin(Flip, ScrollTrigger);
+
+  let ctx: gsap.Context | null = null;
+  let stopBoard = () => {};
+
+  // ---- the split-flap board: a random film, every few seconds ----
+  function initBoard() {
+    const el = document.getElementById('board') as HTMLAnchorElement | null;
+    if (!el) return () => {};
+    type Pick = { t: string; y: number; s: string; g: string };
+    const picks = JSON.parse(el.dataset.picks!) as Pick[];
+    // phones get fewer, larger tiles and an extra line for long titles
+    const narrow = innerWidth < 640;
+    const cols = narrow ? 11 : 18, titleRows = narrow ? 3 : 2;
+    el.style.setProperty('--cols', String(cols));
+    const titleEls = Array.from(el.querySelectorAll<HTMLElement>('.board-row.title'));
+    titleEls.forEach((r, i) => { if (i >= titleRows) r.remove(); else r.dataset.len = String(cols); });
+    const board = new Board(Array.from(el.querySelectorAll<HTMLElement>('.board-row')), reduced());
+    const width = cols;
+    const sr = document.getElementById('board-sr')!;
+    let alive = true, busy = false, hovered = false, timer = 0, last = -1;
+
+    const pick = async () => {
+      if (!alive || busy) return;
+      busy = true; clearTimeout(timer);
+      let i = 0, lines: string[] | null = null;
+      for (let tries = 0; tries < 50 && !lines; tries++) {
+        i = Math.floor(Math.random() * picks.length);
+        if (i !== last) lines = wrap(picks[i].t, width, titleRows);
+      }
+      last = i;
+      const f = picks[i];
+      el.href = `/film/${f.s}/`;
+      el.setAttribute('aria-label', `${f.t}, ${f.y}. Open this film.`);
+      sr.textContent = `${f.t}, ${f.y}`;
+      setGlow(f.g);
+      await board.show([...lines!, String(f.y)]);
+      busy = false;
+      schedule();
+    };
+    const schedule = () => { clearTimeout(timer); if (alive && !hovered) timer = window.setTimeout(pick, 6500); };
+
+    // hold the current film while someone is looking at it
+    el.addEventListener('pointerenter', () => { hovered = true; clearTimeout(timer); });
+    el.addEventListener('pointerleave', () => { hovered = false; schedule(); });
+    document.getElementById('board-next')!.addEventListener('click', pick);
+    const onVis = () => (document.hidden ? clearTimeout(timer) : schedule());
+    document.addEventListener('visibilitychange', onVis);
+
+    setTimeout(pick, navigated() ? 100 : 700);
+    return () => { alive = false; clearTimeout(timer); document.removeEventListener('visibilitychange', onVis); };
+  }
+
+  function init() {
+    const wall = document.querySelector('.wall');
+    if (!wall) return;
+    ctx = gsap.context(() => {
+      const still = reduced();
+
+      // ---- drifting columns ----
+      document.querySelectorAll<HTMLElement>('.wall-col').forEach((col) => {
+        const track = col.querySelector('.wall-track') as HTMLElement;
+        const up = col.dataset.dir === 'up';
+        const speed = parseFloat(col.dataset.speed || '1');
+        if (still) return;
+        const tw = gsap.fromTo(track, { yPercent: up ? 0 : -50 }, { yPercent: up ? -50 : 0, duration: 140 / speed, ease: 'none', repeat: -1 });
+        col.addEventListener('pointerenter', () => gsap.to(tw, { timeScale: .12, duration: 1.2, ease: 'power2.out' }));
+        col.addEventListener('pointerleave', () => gsap.to(tw, { timeScale: 1, duration: 1.6, ease: 'power2.inOut' }));
+      });
+      wall.addEventListener('pointerover', (e) => {
+        const item = (e.target as HTMLElement).closest('.wall-item') as HTMLElement | null;
+        if (item) setGlow(item.dataset.glow);
+      });
+
+      if (!still) {
+        // the board swings into place
+        if (!navigated()) gsap.from('.board', { opacity: 0, y: 24, rotationX: -25, transformPerspective: 900, duration: 1, ease: 'power3.out', delay: .1 });
+        if (!navigated()) gsap.from('.board-ctl', { opacity: 0, y: 10, duration: .8, delay: .9 });
+        gsap.from('.wall-cols', { opacity: 0, duration: 1.2, ease: 'power2.out' });
+        // the board drifts back as you scroll into the archive
+        gsap.to('.np-pos', { y: -120, opacity: 0, ease: 'none',
+          scrollTrigger: { trigger: '.wall', start: 'top top', end: 'bottom 30%', scrub: true } });
+
+        // section headings fade up
+        gsap.utils.toArray<HTMLElement>('.reveal').forEach((el) =>
+          gsap.from(el, { y: 30, opacity: 0, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%' } }));
+
+        // box sets are dealt onto the table one after another
+        gsap.from('.fanset:not([hidden])', { y: 60, opacity: 0, rotation: (i) => (i % 2 ? 5 : -5), duration: .7, ease: 'back.out(1.3)', stagger: .05,
+          scrollTrigger: { trigger: '.fans', start: 'top 82%' } });
+
+        // collection: frames rise in waves as they scroll into view
+        // (skipped when coming back from a film, so the poster can morph home)
+        if (!navigated()) ScrollTrigger.batch('.grid .cell', {
+          start: 'top 92%', once: true,
+          onEnter: (els) => gsap.fromTo(els, { y: 50, opacity: 0, rotationX: -12 },
+            { y: 0, opacity: 1, rotationX: 0, duration: .7, ease: 'power3.out', stagger: .04, overwrite: true }),
+        });
+        if (!navigated()) gsap.set('.grid .cell', { opacity: 0 });
+      }
+
+      // ---- show every box set ----
+      document.getElementById('more-sets')?.addEventListener('click', (e) => {
+        const extra = Array.from(document.querySelectorAll<HTMLElement>('.fanset.extra'));
+        extra.forEach((x) => { x.hidden = false; });
+        (e.currentTarget as HTMLElement).parentElement!.remove();
+        if (!still) gsap.from(extra, { y: 40, opacity: 0, duration: .6, ease: 'power3.out', stagger: .03 });
+        ScrollTrigger.refresh();
+      });
+
+      // ---- box set drawers ----
+      document.querySelectorAll<HTMLButtonElement>('.fanset').forEach((sp) => {
+        sp.addEventListener('click', () => {
+          const id = sp.dataset.set;
+          const open = sp.getAttribute('aria-expanded') === 'true';
+          document.querySelectorAll<HTMLElement>('.drawer:not([hidden])').forEach((d) => close(d));
+          document.querySelectorAll('.fanset').forEach((s) => s.setAttribute('aria-expanded', 'false'));
+          if (open) return;
+          sp.setAttribute('aria-expanded', 'true');
+          setGlow(sp.style.getPropertyValue('--glow'));
+          const drawer = document.querySelector<HTMLElement>(`.drawer[data-set="${id}"]`)!;
+          drawer.hidden = false;
+          // the drawer sits below all the sets: bring it into view
+          setTimeout(() => drawer.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'nearest' }), still ? 0 : 350);
+          if (still) return;
+          gsap.fromTo(drawer, { height: 0, opacity: 0 }, { height: 'auto', opacity: 1, duration: .8, ease: 'power3.inOut' });
+          gsap.fromTo(drawer.querySelectorAll('.drawer-cell'),
+            { y: 40, opacity: 0, rotationY: -25 },
+            { y: 0, opacity: 1, rotationY: 0, duration: .9, ease: 'power3.out', stagger: .08, delay: .25 });
+        });
+      });
+      function close(d: HTMLElement) {
+        if (still) { d.hidden = true; return; }
+        gsap.to(d, { height: 0, opacity: 0, duration: .5, ease: 'power2.in', onComplete: () => { d.hidden = true; gsap.set(d, { clearProps: 'height,opacity' }); } });
+      }
+
+      // ---- filters with FLIP reflow ----
+      const cells = Array.from(document.querySelectorAll<HTMLElement>('.grid .cell'));
+      const q = document.getElementById('q') as HTMLInputElement;
+      const shown = document.getElementById('shown')!;
+      const empty = document.getElementById('empty')!;
+      let genre = '', decade = '', timer = 0;
+
+      function apply() {
+        const term = q.value.trim().toLowerCase();
+        const state = still ? null : Flip.getState(cells);
+        let n = 0;
+        for (const c of cells) {
+          const ok =
+            (!genre || (genre === '__standup' ? c.dataset.kind === 'standup' : c.dataset.genres!.split('|').includes(genre) && c.dataset.kind !== 'standup')) &&
+            (!decade || c.dataset.decade === decade) &&
+            (!term || c.dataset.search!.includes(term));
+          c.hidden = !ok;
+          if (ok) { n++; gsap.set(c, { opacity: 1 }); }
+        }
+        shown.textContent = String(n);
+        empty.hidden = n > 0;
+        if (state) Flip.from(state, {
+          duration: .55, ease: 'power3.inOut', absolute: true,
+          onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: .85 }, { opacity: 1, scale: 1, duration: .6, delay: .15 }),
+          onLeave: (els) => gsap.to(els, { opacity: 0, scale: .85, duration: .4 }),
+        });
+        ScrollTrigger.refresh();
+      }
+      const pick = (attr: 'genre' | 'decade') => (e: Event) => {
+        const b = (e.target as HTMLElement).closest('.chip') as HTMLElement | null;
+        if (!b) return;
+        b.parentElement!.querySelectorAll('.chip').forEach((x) => x.classList.toggle('on', x === b));
+        if (attr === 'genre') genre = b.dataset.genre!; else decade = b.dataset.decade!;
+        apply();
+        document.getElementById('collection')!.scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+      };
+      document.querySelector('.chips:not(.decades)')!.addEventListener('click', pick('genre'));
+      document.querySelector('.chips.decades')!.addEventListener('click', pick('decade'));
+      q.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(apply, 220); });
+
+      // arriving with ?q=… (e.g. from a name in the Ledger): pre-fill the search
+      const preset = new URLSearchParams(location.search).get('q');
+      if (preset) {
+        q.value = preset;
+        const g = document.querySelector<HTMLElement>(`.chips:not(.decades) .chip[data-genre="${CSS.escape(preset)}"]`);
+        if (g) { q.value = ''; g.click(); } else apply();
+        gsap.set(cells, { opacity: 1 });
+      }
+    });
+  }
+
+  document.addEventListener('astro:page-load', () => { init(); if (document.getElementById('board')) stopBoard = initBoard(); });
+  document.addEventListener('astro:before-swap', () => { ctx?.revert(); ctx = null; stopBoard(); stopBoard = () => {}; });
+</script>

@@ -1,0 +1,155 @@
+---
+// The owner's back office. Not linked anywhere; protected by the ADMIN_TOKEN secret.
+import Base from '../layouts/Base.astro';
+---
+<Base title="Back office">
+  <meta name="robots" content="noindex, nofollow" slot="head" />
+  <main class="adm">
+    <div class="section-head">
+      <div class="ornament"><span class="smallcaps">Staff only</span></div>
+      <h1 class="page-title">Back office</h1>
+    </div>
+
+    <form id="login" class="adm-login">
+      <label class="smallcaps" for="tok">Admin token</label>
+      <input id="tok" type="password" class="typewriter" autocomplete="current-password" />
+      <button class="adm-btn" type="submit">Open</button>
+      <p class="adm-msg" id="login-msg"></p>
+    </form>
+
+    <div id="panel" hidden>
+      <div class="adm-bar">
+        <div class="adm-add">
+          <input id="add-q" class="typewriter" placeholder="add a film to the watchlist…" autocomplete="off" />
+          <ul id="add-results" class="adm-results" hidden></ul>
+        </div>
+        <button class="adm-btn ghost" id="logout" type="button">Lock</button>
+      </div>
+      <section><h2>Requests <small id="n-req"></small></h2><div id="list-requested" class="adm-list"></div></section>
+      <section><h2>Watchlist <small id="n-wl"></small></h2><div id="list-watchlist" class="adm-list"></div></section>
+      <section><h2>Watched (from recommendations)</h2><div id="list-watched" class="adm-list"></div></section>
+      <section><h2>Hidden</h2><div id="list-hidden" class="adm-list"></div></section>
+    </div>
+  </main>
+</Base>
+
+<style is:global>
+  .adm { padding: 120px var(--gutter) 0; max-width: 1000px; margin: 0 auto; }
+  .adm h2 { font-family: var(--f-display); font-weight: 400; font-size: 28px; margin: 50px 0 14px; border-bottom: 1px solid rgba(184,149,90,.3); padding-bottom: 8px; }
+  .adm h2 small { font-family: var(--f-type); font-size: 14px; color: var(--ivory-dim); }
+  .adm-login[hidden] { display: none; }
+  .adm-login { display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
+  .adm input { background: rgba(0,0,0,.3); border: 1px solid rgba(184,149,90,.4); color: var(--ivory); padding: 10px 12px; font-size: 15px; outline: none; }
+  .adm input:focus { border-color: var(--brass-hi); }
+  .adm-btn { all: unset; cursor: pointer; padding: 8px 14px; font-family: var(--f-type); font-size: 13px; color: var(--velvet); background: var(--brass); }
+  .adm-btn.ghost { background: transparent; color: var(--brass-hi); border: 1px solid rgba(184,149,90,.5); }
+  .adm-btn.warn { background: #6e2420; color: var(--ivory); }
+  .adm-btn:focus-visible { outline: 1px solid var(--brass-hi); outline-offset: 2px; }
+  .adm-msg { width: 100%; text-align: center; color: #e09a8a; font-style: italic; }
+  .adm-bar { display: flex; gap: 12px; justify-content: space-between; align-items: start; margin-top: 20px; }
+  .adm-add { position: relative; flex: 1; max-width: 480px; }
+  .adm-add input { width: 100%; }
+  .adm-results { position: absolute; left: 0; right: 0; top: 100%; z-index: 20; list-style: none; margin: 0; padding: 4px; background: #1d1412; border: 1px solid rgba(184,149,90,.4); }
+  .adm-results li { display: flex; gap: 10px; align-items: center; padding: 6px; cursor: pointer; }
+  .adm-results li:hover { background: rgba(184,149,90,.15); }
+  .adm-results img { width: 28px; height: 42px; object-fit: cover; }
+  .adm-list { display: flex; flex-direction: column; gap: 10px; }
+  .adm-row { display: grid; grid-template-columns: 46px 1fr auto; gap: 14px; align-items: start; padding: 10px; background: rgba(255,255,255,.03); border: 1px solid rgba(184,149,90,.15); }
+  .adm-row img { width: 46px; height: 69px; object-fit: cover; }
+  .adm-row b { font-family: var(--f-display); font-size: 17px; }
+  .adm-row .meta { font-family: var(--f-type); font-size: 12px; color: var(--ivory-dim); }
+  .adm-voices { margin: 6px 0 0; padding: 0; list-style: none; font-size: 15px; }
+  .adm-voices li { display: flex; gap: 8px; align-items: baseline; }
+  .adm-voices li.off { opacity: .4; text-decoration: line-through; }
+  .adm-voices button { all: unset; cursor: pointer; font-family: var(--f-type); font-size: 11px; color: var(--brass); }
+  .adm-actions { display: flex; flex-direction: column; gap: 6px; }
+  .adm .empty { color: var(--ivory-dim); font-style: italic; }
+  @media (max-width: 560px) { .adm-row { grid-template-columns: 40px 1fr; } .adm-actions { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; } .adm-bar { flex-direction: column; } }
+</style>
+
+<script>
+  import { api, esc, debounce, type SearchHit } from '../scripts/api';
+
+  type Voice = { id: number; kind: string; name: string | null; note: string | null; hidden: number; created_at: number };
+  type Row = { tmdb_id: number; title: string; year: number | null; poster: string | null; status: string; watched: boolean; added_by_owner: number; voices: Voice[]; status_at: number };
+
+  function init() {
+    if (!document.querySelector('.adm')) return;
+    const $ = (id: string) => document.getElementById(id)!;
+    let token = '';
+    try { token = sessionStorage.getItem('archive:admin') ?? ''; } catch {}
+    const auth = () => ({ authorization: `Bearer ${token}` });
+
+    const when = (t: number) => new Date(t).toISOString().slice(0, 10);
+    const voices = (r: Row) => r.voices.length
+      ? `<ul class="adm-voices">${r.voices.map((v) => `<li class="${v.hidden ? 'off' : ''}">
+          <span>${v.kind === 'recommend' ? '✎' : '+'} ${esc(v.name ?? 'anonymous')}${v.note ? ` · <i>${esc(v.note)}</i>` : ''}</span>
+          <button data-voice="${v.id}" data-act="${v.hidden ? 'unhide-voice' : 'hide-voice'}">${v.hidden ? 'show' : 'hide'}</button></li>`).join('')}</ul>`
+      : '<span class="meta"> · added by you</span>';
+    const actions = (r: Row) => {
+      const b = (act: string, label: string, cls = '') => `<button class="adm-btn ${cls}" data-id="${r.tmdb_id}" data-act="${act}">${label}</button>`;
+      if (r.status === 'hidden') return b('unhide', 'Unhide', 'ghost') + b('delete', 'Delete', 'warn');
+      if (r.watched) return b('hide', 'Hide credit', 'ghost');
+      return (r.status === 'requested' ? b('watchlist', '→ Watchlist') : b('requested', '← Requests', 'ghost')) + b('hide', 'Hide', 'ghost') + b('delete', 'Delete', 'warn');
+    };
+    const row = (r: Row) => `<div class="adm-row">${r.poster ? `<img src="${esc(r.poster)}" alt="">` : '<span></span>'}
+      <div><b>${esc(r.title)}</b> <span class="meta">${r.year ?? ''} · ${r.voices.length} voice(s) · ${when(r.status_at)}</span>${voices(r)}</div>
+      <div class="adm-actions">${actions(r)}</div></div>`;
+
+    async function load() {
+      const r = await api<{ films: Row[] }>('admin', { headers: auth() });
+      if (!r.ok) {
+        $('panel').hidden = true; ($('login') as HTMLElement).hidden = false;
+        if (token) $('login-msg').textContent = r.status === 401 ? 'That token is not right.' : (r.data.error ?? 'Error');
+        return;
+      }
+      try { sessionStorage.setItem('archive:admin', token); } catch {}
+      ($('login') as HTMLElement).hidden = true; $('panel').hidden = false;
+      const groups: Record<string, Row[]> = { requested: [], watchlist: [], watched: [], hidden: [] };
+      for (const f of r.data.films) {
+        const g = f.status === 'hidden' ? 'hidden' : f.watched ? 'watched' : f.status;
+        groups[g].push(f);
+      }
+      groups.requested.sort((a, b) => b.voices.length - a.voices.length);
+      for (const [k, list] of Object.entries(groups)) $(`list-${k}`).innerHTML = list.map(row).join('') || '<p class="empty">Nothing here.</p>';
+      $('n-req').textContent = `(${groups.requested.length})`; $('n-wl').textContent = `(${groups.watchlist.length})`;
+    }
+
+    $('login').addEventListener('submit', (e) => { e.preventDefault(); token = ($('tok') as HTMLInputElement).value.trim(); load(); });
+    $('logout').addEventListener('click', () => { token = ''; try { sessionStorage.removeItem('archive:admin'); } catch {} location.reload(); });
+
+    $('panel').addEventListener('click', async (e) => {
+      const btn = (e.target as HTMLElement).closest('button[data-act]') as HTMLButtonElement | null;
+      if (!btn) return;
+      const act = btn.dataset.act!;
+      if (act === 'delete' && !confirm('Delete this film and everyone\'s recommendations of it for good?')) return;
+      btn.disabled = true;
+      const body = btn.dataset.voice ? { action: act, voice_id: +btn.dataset.voice } : { action: act, tmdb_id: +btn.dataset.id! };
+      const r = await api('admin', { json: body, headers: auth() });
+      if (!r.ok) alert(r.data.error ?? 'Failed');
+      load();
+    });
+
+    // owner adds a film directly to the watchlist
+    const q = $('add-q') as HTMLInputElement, res = $('add-results');
+    q.addEventListener('input', debounce(async () => {
+      const term = q.value.trim();
+      if (term.length < 2) { res.hidden = true; return; }
+      const r = await api<{ results: SearchHit[] }>(`search?q=${encodeURIComponent(term)}`);
+      const hits = r.ok ? r.data.results : [];
+      res.innerHTML = hits.map((h) => `<li data-id="${h.id}">${h.poster ? `<img src="${esc(h.poster)}" alt="">` : ''}<span>${esc(h.title)} <span class="meta">${h.year ?? ''} ${h.state ? '· ' + h.state : ''}</span></span></li>`).join('');
+      res.hidden = !hits.length;
+    }, 250));
+    res.addEventListener('click', async (e) => {
+      const li = (e.target as HTMLElement).closest('li[data-id]') as HTMLElement | null;
+      if (!li) return;
+      res.hidden = true; q.value = '';
+      const r = await api('admin', { json: { action: 'add', tmdb_id: +li.dataset.id! }, headers: auth() });
+      if (!r.ok) alert(r.data.error ?? 'Failed');
+      load();
+    });
+
+    if (token) load();
+  }
+  document.addEventListener('astro:page-load', init);
+</script>

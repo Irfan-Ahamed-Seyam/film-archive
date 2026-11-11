@@ -1,0 +1,27 @@
+---
+// A poster hung in a frame, with an engraved plaque beneath it.
+import type { Film } from '../lib/films';
+import { shortDirector } from '../lib/films';
+
+interface Props { film: Film; morph?: boolean; /* kept for call sites; morph is now set on click */ eager?: boolean; class?: string; attrs?: Record<string, string> }
+const { film: f, morph = false, eager = false, class: cls = '', attrs = {} } = Astro.props;
+const meta = [f.year, shortDirector(f)].filter(Boolean).join(' · ');
+---
+<a
+  href={`/film/${f.slug}/`}
+  class:list={['piece', cls]}
+  data-glow={f.color.glow}
+  aria-label={`${f.title}${f.year ? `, ${f.year}` : ''}`}
+  {...attrs}
+>
+  <div class="frame" data-film={f.id}>
+    {f.poster
+      ? <img src={f.poster} alt="" width="342" height="513" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+      : <div class="noposter" />}
+    <span class="glare"></span>
+  </div>
+  <div class="plaque">
+    <span class="t">{f.title}</span>
+    <span class="m">{meta}</span>
+  </div>
+</a>

@@ -1,0 +1,304 @@
+---
+import Base from '../../layouts/Base.astro';
+import Piece from '../../components/Piece.astro';
+import { films, TOTAL, catNo, runtime, language, country, seeded, type Film, SITE_NAME } from '../../lib/films';
+
+export function getStaticPaths() {
+  return films.map((film) => ({ params: { slug: film.slug }, props: { film } }));
+}
+const { film: f } = Astro.props as { film: Film };
+
+const backdrop = f.backdrop_path ? `https://image.tmdb.org/t/p/w1280${f.backdrop_path}` : null;
+const rand = seeded(f.id);
+const stamps = (f.kind === 'standup' ? ['Stand-up'] : f.genres.slice(0, 3)).map((g, i) => ({
+  g, rot: Math.round((rand() * 16 - 8) * 10) / 10, dx: Math.round(rand() * 24 - 12), i,
+}));
+
+// shelves: same director, same box set, and the most-collected lead actor
+const others = films.filter((x) => x.id !== f.id);
+const director = f.kind === 'movie' ? f.directors[0] : null;
+const byDirector = director ? others.filter((x) => x.directors.includes(director)).sort((a, b) => (a.year ?? 0) - (b.year ?? 0)) : [];
+const inSet = f.collection ? others.filter((x) => x.collection?.id === f.collection!.id).sort((a, b) => (a.year ?? 0) - (b.year ?? 0)) : [];
+const actor = f.cast
+  .map((c) => ({ name: c.name, films: others.filter((x) => x.cast.some((y) => y.name === c.name)) }))
+  .filter((a) => a.films.length)
+  .sort((a, b) => b.films.length - a.films.length)[0];
+const shown = new Set<number>();
+const shelf = (list: Film[]) => list.filter((x) => (shown.has(x.id) ? false : (shown.add(x.id), true))).slice(0, 8);
+const shelves = [
+  inSet.length && { label: 'From the same box set', title: f.collection!.name.replace(/\s*Collection$/i, ''), films: shelf(inSet) },
+  byDirector.length && { label: 'Also directed by', title: director, films: shelf(byDirector) },
+  actor && { label: 'More with', title: actor.name, films: shelf(actor.films) },
+].filter((s): s is { label: string; title: string; films: Film[] } => !!s && s.films.length > 0);
+
+const fields: [string, string][] = [
+  ['Year', String(f.year ?? '-')],
+  ['Runtime', runtime(f.runtime)],
+  ['Language', language(f.language)],
+  ['Country', f.countries.map(country).join(', ') || '-'],
+  [f.kind === 'standup' ? 'Directed by' : f.directors.length > 1 ? 'Directors' : 'Director', f.directors.join(', ') || '-'],
+];
+---
+<Base title={f.title} description={f.tagline ?? f.overview} glow={f.color.glow}>
+  <main class="film" style={`--ink:${f.color.ink};--glow:${f.color.glow}`}>
+    {backdrop && (
+      <div class="backdrop" aria-hidden="true">
+        <img src={backdrop} alt="" />
+      </div>
+    )}
+
+    <a href="/#collection" class="back smallcaps">
+      <svg width="22" height="10" viewBox="0 0 22 10" aria-hidden="true"><path d="M22 5H2M6 1L2 5l4 4" fill="none" stroke="currentColor"/></svg>
+      Return to the collection
+    </a>
+
+    <section class="exhibit">
+      <div class="exhibit-poster">
+        <div class="piece lone">
+          <div class="frame" data-film={f.id} style="view-transition-name: poster">
+            {f.poster && <img src={f.poster} alt={`Poster for ${f.title}`} width="342" height="513" />}
+            <span class="glare"></span>
+          </div>
+        </div>
+      </div>
+
+      <article class="card" aria-label="Index card">
+        <div class="card-head">
+          <span class="smallcaps">{SITE_NAME} · Index card</span>
+          <span class="typewriter catno" data-type={`${catNo(f.no)} / ${String(TOTAL).padStart(4, '0')}`}>{catNo(f.no)} / {String(TOTAL).padStart(4, '0')}</span>
+        </div>
+
+        <h1 class="card-title">{f.title}</h1>
+        {f.original_title && <p class="orig">{f.original_title}</p>}
+        {f.tagline && <p class="tagline">“{f.tagline}”</p>}
+
+        <dl class="fields">
+          {fields.map(([k, v]) => (
+            <div class="field"><dt class="smallcaps">{k}</dt><dd class="typewriter">{v}</dd></div>
+          ))}
+          {f.cast.length > 0 && (
+            <div class="field cast">
+              <dt class="smallcaps">Starring</dt>
+              <dd class="typewriter">
+                <ul>
+                  {f.cast.map((c) => <li>{c.name}{c.character && <span class="as"> as {c.character}</span>}</li>)}
+                </ul>
+              </dd>
+            </div>
+          )}
+        </dl>
+
+        {f.overview && <p class="overview">{f.overview}</p>}
+
+        <p class="credit" id="credit" hidden></p>
+        <div class="stamps" aria-label="Genres">
+          {stamps.map((s) => (
+            <span class="stamp" style={`--rot:${s.rot}deg;--dx:${s.dx}px`}>{s.g}</span>
+          ))}
+        </div>
+        <span class="punch" aria-hidden="true"></span>
+      </article>
+    </section>
+
+    {shelves.map((s) => (
+      <section class="related">
+        <div class="section-head">
+          <div class="ornament"><span class="smallcaps">{s.label}</span></div>
+          <h2>{s.title}</h2>
+        </div>
+        <div class="related-row">
+          {s.films.map((x) => <Piece film={x} morph />)}
+        </div>
+      </section>
+    ))}
+  </main>
+</Base>
+
+<style is:global>
+  .film { padding: 110px var(--gutter) 0; }
+  .backdrop {
+    position: absolute; left: 0; right: 0; top: 0; height: 88vh; overflow: hidden; z-index: -1;
+  }
+  .backdrop img { width: 100%; height: 100%; object-fit: cover; opacity: .28; transform-origin: 60% 40%; will-change: transform; }
+  .backdrop::after { content: ""; position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, transparent 0%, rgba(16,10,10,.45) 45%, var(--velvet) 100%),
+      linear-gradient(90deg, rgba(16,10,10,.85), transparent 60%); }
+  .film main, .film { position: relative; }
+
+  .back { display: inline-flex; align-items: center; gap: 12px; color: var(--brass); margin-bottom: 40px; transition: gap .3s, color .3s; }
+  .back:hover { gap: 18px; color: var(--brass-hi); }
+
+  .exhibit {
+    max-width: 1180px; margin: 0 auto;
+    display: grid; grid-template-columns: minmax(240px, 380px) 1fr; gap: clamp(30px, 6vw, 80px);
+    align-items: start;
+  }
+  .exhibit-poster { position: sticky; top: 40px; }
+  .lone .frame { padding: 14px; box-shadow: 0 0 120px -20px var(--glow), 0 50px 70px -25px #000; }
+  .lone .frame::before { inset: 6px; }
+  .lone .glare { inset: 14px; }
+
+  /* ---- the index card ---- */
+  .card {
+    position: relative;
+    color: var(--ink);
+    background:
+      linear-gradient(180deg, transparent 0 64px, var(--rule-red) 64px 65px, transparent 65px),
+      radial-gradient(ellipse at 20% 0%, #f6eedb, transparent 60%),
+      var(--ivory);
+    padding: 22px clamp(22px, 4vw, 48px) 64px;
+    transform: rotate(-.7deg);
+    box-shadow: 0 1px 0 #fff8 inset, 0 40px 60px -25px rgba(0,0,0,.9), 0 12px 20px -10px rgba(0,0,0,.6);
+  }
+  .card::before {  /* paper fibre */
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .3  0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  }
+  .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; height: 42px; color: #6b5a44; }
+  .card-head .smallcaps { font-size: 10px; }
+  .catno { font-size: 14px; color: #8a2a22; font-weight: 700; letter-spacing: .06em; white-space: nowrap; }
+  .card-title {
+    margin: 28px 0 0;
+    font-family: var(--f-display); font-weight: 500;
+    font-size: clamp(38px, 5.4vw, 72px); line-height: 1.02; letter-spacing: -.005em;
+    color: #1d140e;
+  }
+  .orig { margin: 6px 0 0; font-style: italic; font-size: 22px; color: #6b5a44; }
+  .tagline { margin: 18px 0 0; font-family: var(--f-text); font-style: italic; font-size: 25px; line-height: 1.3; color: var(--ink); max-width: 30ch; }
+  .tagline::first-letter { color: var(--ink); }
+
+  .fields { margin: 30px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+  .field { display: grid; grid-template-columns: 112px 1fr; align-items: baseline; line-height: 33px;
+    background: repeating-linear-gradient(180deg, transparent 0 32px, var(--rule-blue) 32px 33px); }
+  .field dd { line-height: 33px; }
+  .field dt { font-size: 9.5px; color: #7a6750; letter-spacing: .2em; }
+  .field dd { margin: 0; font-size: 15.5px; color: #1f1812; }
+  .field.cast { grid-column: 1 / -1; }
+  .field.cast ul { list-style: none; margin: 0; padding: 0; }
+  .field.cast li { line-height: 33px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .field .as { color: #7a6750; font-style: italic; }
+
+  .overview { margin: 22px 0 0; font-size: 21px; line-height: 33px; color: #2c2219; max-width: 60ch;
+    background: repeating-linear-gradient(180deg, transparent 0 32px, var(--rule-blue) 32px 33px); }
+
+  .stamps { display: flex; flex-wrap: wrap; gap: 14px 22px; margin-top: 34px; justify-content: flex-end; }
+  .stamp {
+    --rot: -4deg; --dx: 0px;
+    display: inline-block; transform: translateX(var(--dx)) rotate(var(--rot));
+    font-family: var(--f-display); font-weight: 700; text-transform: uppercase;
+    font-size: 16px; letter-spacing: .2em;
+    color: var(--ink);
+    padding: 7px 14px 6px 17px;
+    border: 3px double var(--ink); border-radius: 3px;
+    mix-blend-mode: multiply; opacity: .82;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='60'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 2.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='60'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 2.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+  }
+  .credit {
+    margin: 26px 0 0; display: inline-block; transform: rotate(-3deg);
+    font-family: var(--f-type); font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+    color: #8a2a22; border: 2px solid #8a2a22; padding: 6px 12px 5px; mix-blend-mode: multiply; opacity: .85;
+  }
+  .credit small { display: block; font-size: 10px; letter-spacing: .2em; font-weight: 400; }
+  .punch {   /* the hole for the card-catalogue rod */
+    position: absolute; left: 50%; bottom: 18px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%;
+    background: var(--velvet);
+    box-shadow: inset 0 2px 3px rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.5);
+  }
+
+  .related { margin-top: 130px; }
+  .related-row {
+    max-width: 1180px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 44px 28px;
+  }
+
+  .exhibit > * { min-width: 0; }
+  @media (max-width: 820px) {
+    .exhibit { grid-template-columns: minmax(0, 1fr); }
+    .exhibit-poster { position: relative; top: 0; max-width: 300px; margin: 0 auto; }
+    .fields { grid-template-columns: 1fr; }
+    .card { transform: rotate(-.4deg); }
+  }
+  @media (max-width: 560px) {
+    .card-head .smallcaps { font-size: 8.5px; letter-spacing: .18em; }
+    .card-head { height: auto; min-height: 42px; }
+    .catno { font-size: 12px; }
+    .card { padding-left: 18px; padding-right: 18px; }
+    .field.cast li { white-space: normal; }
+    .film { padding-top: 90px; }
+    .related-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 18px; }
+    .field { grid-template-columns: 96px 1fr; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { reduced } from '../../scripts/global';
+  import { api, esc } from '../../scripts/api';
+
+  let ctx: gsap.Context | null = null;
+
+  function typeOn(el: HTMLElement, delay: number) {
+    const text = el.dataset.type || el.textContent || '';
+    const o = { n: 0 };
+    el.textContent = '';
+    return gsap.to(o, { n: text.length, duration: text.length * .03, delay, ease: 'none',
+      onUpdate: () => { el.textContent = text.slice(0, Math.round(o.n)); } });
+  }
+
+  function init() {
+    const card = document.querySelector<HTMLElement>('.card');
+    if (!card) return;
+    ctx = gsap.context(() => {
+      if (reduced()) return;
+
+      // slow "Ken Burns" drift over the still
+      const bd = document.querySelector('.backdrop img');
+      if (bd) gsap.fromTo(bd, { scale: 1.02, xPercent: 0 }, { scale: 1.14, xPercent: -2, duration: 40, ease: 'sine.inOut', repeat: -1, yoyo: true });
+
+      // the card slides in from the archive drawer
+      const tl = gsap.timeline({ delay: .05 });
+      tl.from(card, { y: 50, rotation: -3, opacity: 0, duration: .7, ease: 'power3.out' })
+        .from('.card-title, .orig, .tagline', { y: 14, opacity: 0, duration: .5, stagger: .06, ease: 'power3.out' }, '-=.45')
+        .from('.field', { x: -10, opacity: 0, duration: .35, stagger: .03, ease: 'power2.out' }, '-=.35')
+        .from('.overview', { opacity: 0, duration: .5 }, '-=.2');
+
+      const cat = document.querySelector<HTMLElement>('.catno');
+      if (cat) tl.add(typeOn(cat, 0), .35);
+
+      // rubber stamps land one by one, with a little thud through the card
+      document.querySelectorAll<HTMLElement>('.stamp').forEach((s, i) => {
+        tl.fromTo(s, { scale: 2.4, opacity: 0 }, { scale: 1, opacity: .82, duration: .22, ease: 'power4.in' }, .75 + i * .22)
+          .fromTo(card, { y: 0 }, { y: 3, duration: .06, yoyo: true, repeat: 1, ease: 'power1.out' }, '>-0.02');
+      });
+
+      // related shelves rise in as they scroll into view
+      gsap.utils.toArray<HTMLElement>('.related').forEach((sec) => {
+        const io = new IntersectionObserver((entries) => {
+          if (!entries[0].isIntersecting) return;
+          io.disconnect();
+          gsap.from(sec.querySelectorAll('.section-head, .piece'), { y: 30, opacity: 0, duration: .6, stagger: .04, ease: 'power3.out' });
+        }, { rootMargin: '0px 0px -15% 0px' });
+        io.observe(sec);
+      });
+    });
+  }
+
+  // "Recommended by …": if a visitor suggested this film, their name is stamped on the card
+  async function credit() {
+    const el = document.getElementById('credit');
+    const id = document.querySelector<HTMLElement>('.lone .frame')?.dataset.film;
+    if (!el || !id) return;
+    const r = await api<{ names: string[]; count: number }>(`credit?id=${id}`);
+    if (!r.ok || !r.data.count) return;
+    const names = r.data.names.length ? r.data.names : ['a visitor'];
+    const extra = r.data.count - names.length;
+    el.innerHTML = `<small>Recommended by</small>${names.map(esc).join(', ')}${extra > 0 ? ` &amp; ${extra} more` : ''}`;
+    el.hidden = false;
+    if (!reduced()) gsap.fromTo(el, { scale: 2.2, opacity: 0 }, { scale: 1, opacity: .85, duration: .25, ease: 'power4.in', delay: 1.4 });
+  }
+
+  document.addEventListener('astro:page-load', () => { init(); credit(); });
+  document.addEventListener('astro:before-swap', () => { ctx?.revert(); ctx = null; });
+</script>

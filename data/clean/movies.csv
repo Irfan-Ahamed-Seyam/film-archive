@@ -1,0 +1,478 @@
+title,year,kind
+24,2016,movie
+300,2006,movie
+12 Angry Men,1957,movie
+12 Monkeys,1995,movie
+2 Guns,2013,movie
+2001: A Space Odyssey,1968,movie
+21 Jump Street,2012,movie
+22 Jump Street,2014,movie
+300: Rise of an Empire,2014,movie
+6 Underground,2019,movie
+A Fistful of Dollars,1964,movie
+A Million Ways to Die in the West,2014,movie
+A Quiet Place,2018,movie
+A Quiet Place Part II,2020,movie
+A Time to Kill,1996,movie
+Agneepath,2012,movie
+Alien vs. Predator,2004,movie
+Alien: Covenant,2017,movie
+Alien: Romulus,2024,movie
+American Gangster,2007,movie
+American History X,1998,movie
+American Hustle,2013,movie
+American Made,2017,movie
+American Psycho,2000,movie
+Amsterdam,2022,movie
+Andhadhun,2018,movie
+Angels & Demons,2009,movie
+Annabelle: Creation,2017,movie
+Ant-Man,2015,movie
+Apostle,2018,movie
+Aquaman,2018,movie
+Aquaman and the Lost Kingdom,2023,movie
+Article 15,2019,movie
+"As Above, So Below",2014,movie
+Atrangi Re,2021,movie
+Attack: Part 1,2022,movie
+Avatar,2009,movie
+Avengers: Endgame,2019,movie
+Avengers: Infinity War,2018,movie
+Baby Driver,2017,movie
+Bachchhan Paandey,2022,movie
+Bad Genius,2017,movie
+Baishe Srabon,2011,movie
+Barbie,2023,movie
+Barton Fink,1991,movie
+Basic Instinct,1992,movie
+Batman v Superman: Dawn of Justice,2016,movie
+Baywatch,2017,movie
+Birdman,2014,movie
+Birds of Prey: Harley Quinn,2020,movie
+Black Adam,2022,movie
+Black Mass,2015,movie
+BlackBerry,2023,movie
+BlacKkKlansman,2018,movie
+Blood Red Sky,2021,movie
+Bo Burnham: Inside,2021,standup
+Bo Burnham: Make Happy,2016,standup
+Boss Level,2020,movie
+Boyhood,2014,movie
+Bramayugam,2024,movie
+Brightburn,2019,movie
+Bullet Train,2022,movie
+Burn After Reading,2008,movie
+Call,2020,movie
+Captain America: Civil War,2016,movie
+Captain America: The Winter Soldier,2014,movie
+Captain Marvel,2019,movie
+Carry-On,2024,movie
+Casino,1995,movie
+Casino Royale,2006,movie
+Catch Me If You Can,2002,movie
+Chandni Chowk to China,2009,movie
+Citizen Vigilante,2026,movie
+Clash of the Titans,2010,movie
+Clayface,2026,movie
+Coco,2017,movie
+Collateral,2004,movie
+Constantine,2005,movie
+Contagion,2011,movie
+Cosmopolis,2012,movie
+"Crazy, Stupid, Love",2011,movie
+Dabangg,2010,movie
+Dabangg 2,2012,movie
+Dallas Buyers Club,2013,movie
+Darkman,1990,movie
+Dave Chappelle: 8:46,2020,standup
+Dave Chappelle: Equanimity,2017,standup
+Dave Chappelle: For What It's Worth,2004,standup
+Dave Chappelle: Killin' Them Softly,2000,standup
+Dave Chappelle: Sticks & Stones,2019,standup
+Dave Chappelle: The Bird Revelation,2017,standup
+Dave Chappelle: The Closer,2021,standup
+Dave Chappelle: The Dreamer,2023,standup
+Dave Chappelle: What's in a Name?,2022,standup
+DC League of Super-Pets,2022,movie
+Deadpool,2016,movie
+Deadpool & Wolverine,2024,movie
+Deadpool 2,2018,movie
+Death Proof,2007,movie
+Deep in the Heart of Texas: Dave Chappelle Live at Austin City Limits,2017,standup
+Detachment,2011,movie
+Django Unchained,2012,movie
+Doctor Strange,2016,movie
+Doctor Strange in the Multiverse of Madness,2022,movie
+Don No. 1,2007,movie
+Don't Look Up,2021,movie
+Drive,2011,movie
+Dumb and Dumber,1994,movie
+Dumb and Dumber To,2014,movie
+Dus,2005,movie
+Dwitiyo Purush,2020,movie
+Edge of Tomorrow,2014,movie
+El Camino,2019,movie
+Encanto,2021,movie
+Equilibrium,2002,movie
+Escape from Pretoria,2020,movie
+Eternals,2021,movie
+Everything Everywhere All at Once,2022,movie
+Evil Dead Rise,2023,movie
+Exhuma,2024,movie
+Exodus: Gods and Kings,2014,movie
+Extraction,2020,movie
+Eyes Wide Shut,1999,movie
+Fargo,1996,movie
+Fight Club,1999,movie
+Fist of Fury 1991,1991,movie
+For A Few Dollars More,1965,movie
+Ford v Ferrari,2019,movie
+Forgotten,2017,movie
+Free Guy,2021,movie
+From Beijing with Love,1994,movie
+Furiosa: A Mad Max Saga,2024,movie
+Game Night,2018,movie
+Get Out,2017,movie
+Get Smart,2008,movie
+Ghost in the Shell,2017,movie
+Ghosted,2023,movie
+Gladiator,2000,movie
+Glass,2019,movie
+Glass Onion: A Knives Out Mystery,2022,movie
+Gone Girl,2014,movie
+Gonjiam: Haunted Asylum,2018,movie
+Good Time,2017,movie
+Goodfellas,1990,movie
+Green Book,2018,movie
+Guardians of the Galaxy,2014,movie
+Guardians of the Galaxy Vol. 2,2017,movie
+Guardians of the Galaxy Vol. 3,2023,movie
+Guns Akimbo,2019,movie
+Hancock,2008,movie
+Harold & Kumar Escape from Guantanamo Bay,2008,movie
+Harold & Kumar Go to White Castle,2004,movie
+Heat,1995,movie
+Hellboy,2004,movie
+Hello Mr. Billionaire,2018,movie
+Her,2013,movie
+Hera Pheri,2000,movie
+Heretic,2024,movie
+Hokum,2026,movie
+Horrible Bosses,2011,movie
+Horrible Bosses 2,2014,movie
+Hot Shots!,1991,movie
+Hot Shots! Part Deux,1993,movie
+How to Train Your Dragon,2010,movie
+How to Train Your Dragon 2,2014,movie
+How to Train Your Dragon: The Hidden World,2019,movie
+I Saw the Devil,2010,movie
+Identity Thief,2013,movie
+In the Mood for Love,2000,movie
+In Time,2011,movie
+Incantation,2022,movie
+Inception,2010,movie
+Incredibles 2,2018,movie
+Inferno,2016,movie
+Inglourious Basterds,2009,movie
+Interstellar,2014,movie
+Iron Man 3,2013,movie
+Jackie Brown,1997,movie
+Jarhead,2005,movie
+John Wick,2014,movie
+John Wick: Chapter 2,2017,movie
+John Wick: Chapter 3 – Parabellum,2019,movie
+John Wick: Chapter 4,2023,movie
+Johnny English Strikes Again,2018,movie
+Joker,2019,movie
+Juror #2,2024,movie
+Justice League Dark: Apokolips War,2020,movie
+Zack Snyder's Justice League,2021,movie
+K.G.F: Chapter 1,2018,movie
+K.G.F: Chapter 2,2022,movie
+Kaante,2002,movie
+Kalinga,2024,movie
+Killers of the Flower Moon,2023,movie
+Kingdom of Heaven,2005,movie
+Kingsman: The Golden Circle,2017,movie
+Kingsman: The Secret Service,2014,movie
+KKN di Desa Penari,2022,movie
+Knives Out,2019,movie
+Knock Knock,2015,movie
+Kraven the Hunter,2024,movie
+Kung Fu Hustle,2004,movie
+L.A. Confidential,1997,movie
+Ladies First,2026,movie
+Late Night with the Devil,2023,movie
+Léon: The Professional,1994,movie
+Limitless,2011,movie
+Logan,2017,movie
+Lord of War,2005,movie
+Race Gurram,2014,movie
+Lucy,2014,movie
+Machete,2010,movie
+Mad Max: Fury Road,2015,movie
+Maharaja,2024,movie
+Malèna,2000,movie
+Man of Steel,2013,movie
+Marriage Story,2019,movie
+May the Devil Take You,2018,movie
+May the Devil Take You Too,2020,movie
+Meet The Spartans,2008,movie
+Memento,2000,movie
+Memories of Murder,2003,movie
+Mickey 17,2025,movie
+Minions,2015,movie
+Mission: Impossible,1996,movie
+Mission: Impossible - Fallout,2018,movie
+Morbius,2022,movie
+Mortal Kombat,2021,movie
+Mortal Kombat 2,2026,movie
+Mr. & Mrs. Smith,2005,movie
+Mulholland Drive,2001,movie
+My Sassy Girl,2001,movie
+Mystic River,2003,movie
+Natural Born Killers,1994,movie
+Nayak: The Real Hero,2001,movie
+Nefarious,2023,movie
+Night School,2018,movie
+Nightcrawler,2014,movie
+No Country for Old Men,2007,movie
+No Mercy,2010,movie
+No Other Choice,2025,movie
+Nobody,2021,movie
+Nobody 2,2025,movie
+Norwegian Wood,2010,movie
+Nosferatu,2024,movie
+Now You See Me 2,2016,movie
+Now You See Me: Now You Don't,2025,movie
+Obsession,2026,movie
+Ocean’s Eleven,2001,movie
+Om Shanti Om,2007,movie
+Once Upon A Deadpool,2018,movie
+Once Upon a Time in Hollywood,2019,movie
+Oppenheimer,2023,movie
+Original Sin,2001,movie
+Pacific Rim,2013,movie
+Pamali,2022,movie
+Parasite,2019,movie
+Pathaan,2023,movie
+Pearl,2022,movie
+Phir Hera Pheri,2006,movie
+Pirates of the Caribbean: At World's End,2007,movie
+Pirates of the Caribbean: Dead Men Tell No Tales,2017,movie
+Pirates of the Caribbean: Dead Man's Chest,2006,movie
+Pirates of the Caribbean: On Stranger Tides,2011,movie
+Pirates of the Caribbean: The Curse of the Black Pearl,2003,movie
+PK,2014,movie
+Planet Terror,2007,movie
+Pokémon Detective Pikachu,2019,movie
+Primal Fear,1996,movie
+Prisoners,2013,movie
+Project Power,2020,movie
+Prometheus,2012,movie
+Psycho,1960,movie
+Pulp Fiction,1994,movie
+Pushpa: The Rise,2021,movie
+Puss in Boots: The Last Wish,2022,movie
+Rampage,2018,movie
+Rango,2011,movie
+Ransom,1996,movie
+Aamis,2019,movie
+Ready Player One,2018,movie
+Real Steel,2011,movie
+REC,2007,movie
+Requiem for a Dream,2000,movie
+Reservoir Dogs,1992,movie
+Resident Evil,2026,movie
+Riders of Justice,2020,movie
+Rigor Mortis,2013,movie
+Road House,2024,movie
+Road Trip,2000,movie
+Robocop,2014,movie
+Rough Night,2017,movie
+Rowdy Rathore,2012,movie
+Rush Hour,1998,movie
+Rush Hour 2,2001,movie
+Rush Hour 3,2007,movie
+Satan's Slaves 2: Communion,2022,movie
+Scary Movie,2000,movie
+Scary Movie 2,2001,movie
+Scary Movie 3,2003,movie
+Scary Movie 4,2006,movie
+Scary Movie 5,2013,movie
+Scooby-Doo,2002,movie
+Scott Pilgrim vs. the World,2010,movie
+Seven,1995,movie
+Sewu Dino,2023,movie
+Shame,2011,movie
+Shaolin Soccer,2001,movie
+Shazam!,2019,movie
+Shazam! Fury of the Gods,2023,movie
+Sholay,1975,movie
+Shutter Island,2010,movie
+Sicario,2015,movie
+Sicario: Day of the Soldado,2018,movie
+Simmba,2018,movie
+Singham,2011,movie
+Singham Returns,2014,movie
+Sinister,2012,movie
+Sinners,2025,movie
+Sky Force,2025,movie
+Skyfall,2012,movie
+Snatch,2000,movie
+Snowpiercer,2013,movie
+Soorarai Pottru,2020,movie
+Spectre,2015,movie
+Spider-Man: Across the Spider-Verse,2023,movie
+Spider-Man: Brand New Day,2026,movie
+Spider-man: Far from Home,2019,movie
+Spider-Man: Homecoming,2017,movie
+Spider-Man: No Way Home,2021,movie
+Split,2016,movie
+Spy,2015,movie
+Straight Outta Compton,2015,movie
+Suicide Squad,2016,movie
+Super 30,2019,movie
+Superbad,2007,movie
+Superhero Movie,2008,movie
+Superman,2025,movie
+Sympathy for the Devil,2023,movie
+Tag,2018,movie
+Talk to Me,2022,movie
+Taxi,2004,movie
+Taxi Driver,1976,movie
+Ted,2012,movie
+Ted 2,2015,movie
+Tenet,2020,movie
+Terrified,2017,movie
+The 40-Year-Old Virgin,2005,movie
+The 8th Night,2021,movie
+The Accountant,2016,movie
+The Age of Spin: Dave Chappelle Live at the Hollywood Palladium,2017,standup
+The Animal,2001,movie
+The Bad Guys,2022,movie
+The Batman,2022,movie
+The Batman vs. Dracula,2005,movie
+The Beekeeper,2024,movie
+The Book Thief,2013,movie
+The Boy in the Striped Pajamas,2008,movie
+The Brothers Grimsby,2016,movie
+The Comebacks,2007,movie
+The Concubine,2012,movie
+The Curious Case of Benjamin Button,2008,movie
+The Curse of La Llorona,2019,movie
+The Da Vinci Code,2006,movie
+The Darjeeling Limited,2007,movie
+The Dark Knight,2008,movie
+The Dark Knight Rises,2012,movie
+The Departed,2006,movie
+The Devil's Advocate,1997,movie
+The Disaster Artist,2017,movie
+The Equalizer,2014,movie
+The Equalizer 2,2018,movie
+The Equalizer 3,2023,movie
+The Fall Guy,2024,movie
+The Fantastic Four: First Steps,2025,movie
+The Flash,2023,movie
+"The Gangster, the Cop, the Devil",2019,movie
+The Gentlemen,2019,movie
+The Girl Next Door,2004,movie
+The Girl on the Train,2016,movie
+The Girl with the Dragon Tattoo,2011,movie
+The Godfather,1972,movie
+The Godfather Part II,1974,movie
+The Godfather Part III,1990,movie
+"The Good, the Bad and the Ugly",1966,movie
+The Great Dictator,1940,movie
+The Hangover,2009,movie
+The Hangover Part II,2011,movie
+The Hangover Part III,2013,movie
+The Hateful Eight,2015,movie
+The Hitman's Bodyguard,2017,movie
+The Hot Chick,2002,movie
+The Imitation Game,2014,movie
+The Incredible Hulk,2008,movie
+The Informer,2019,movie
+The Interview,2014,movie
+The Invention of Lying,2009,movie
+The Irishman,2019,movie
+The Italian Job,2003,movie
+The Killer,2023,movie
+The King's Man,2021,movie
+The League of Extraordinary Gentlemen,2003,movie
+The Lighthouse,2019,movie
+The Lord of the Rings: The Fellowship of the Ring,2001,movie
+The Lord of the Rings: The Return of the King,2003,movie
+The Lord of the Rings: The Two Towers,2002,movie
+The Machinist,2004,movie
+The Magnificent Seven,2016,movie
+The Man from U.N.C.L.E.,2015,movie
+The Matrix,1999,movie
+The Matrix Resurrections,2021,movie
+The Medium,2021,movie
+The Menu,2022,movie
+The Mule,2018,movie
+The Nice Guys,2016,movie
+The Ninth Gate,1999,movie
+The Other Guys,2010,movie
+The Pianist,2002,movie
+The Pope's Exorcist,2023,movie
+The Prestige,2006,movie
+The Queen of Black Magic,2019,movie
+The Ring,2002,movie
+The Road to El Dorado,2000,movie
+The Shawshank Redemption,1994,movie
+The Sheep Detectives,2026,movie
+The Silence of the Lambs,1991,movie
+The Social Network,2010,movie
+The Substance,2024,movie
+The Suicide Squad,2021,movie
+The Town,2010,movie
+The Unbearable Weight of Massive Talent,2022,movie
+The Usual Suspects,1995,movie
+The Wailing,2016,movie
+The Witch,2015,movie
+The Wolf of Wall Street,2013,movie
+Thor: Love and Thunder,2022,movie
+Thor: Ragnarok,2017,movie
+Thunderbolts,2025,movie
+Tomorrowland: A World Beyond,2015,movie
+Training Day,2001,movie
+Trainspotting,1996,movie
+Transformers,2007,movie
+Transformers One,2024,movie
+Transformers: Age of Extinction,2014,movie
+Transformers: Dark of the Moon,2011,movie
+Transformers: Revenge of the Fallen,2009,movie
+Transformers: The Last Knight,2017,movie
+Tropic Thunder,2008,movie
+True Grit,2010,movie
+Tumbbad,2018,movie
+Turning Red,2022,movie
+Unbreakable,2000,movie
+Uncharted,2022,movie
+Uncut Gems,2019,movie
+Upgrade,2018,movie
+Vampires Suck,2010,movie
+Venom,2018,movie
+Vice,2018,movie
+Vikram,2022,movie
+Vikram Vedha,2017,movie
+Wake Up Dead Man: A Knives Out Mystery,2025,movie
+Wanted,2008,movie
+War Dogs,2016,movie
+War Machine,2017,movie
+Watchmen,2009,movie
+Welcome,2007,movie
+What We Do in the Shadows,2014,movie
+When Evil Lurks,2023,movie
+Whiplash,2014,movie
+Wonder Woman,2017,movie
+Wonder Woman 1984,2020,movie
+Wrath of Man,2021,movie
+Wrath of the Titans,2012,movie
+X,2022,movie
+Zack and Miri Make a Porno,2008,movie
+Zodiac,2007,movie
+Zombieland,2009,movie
+Zombieland: Double Tap,2019,movie

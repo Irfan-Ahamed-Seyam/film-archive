@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Coming Attractions" description="Films on the watchlist, and the people who recommended them.">
+  <main class="coming-page">
+    <div class="section-head">
+      <div class="ornament"><span class="smallcaps">The watchlist</span></div>
+      <h1 class="page-title">Coming Attractions</h1>
+      <p>Next up in the archive. Some of them were your idea. <a href="/requests/" class="inline-link">Recommend one</a>.</p>
+    </div>
+    <div class="coming-grid" id="coming"><p class="none typewriter">Threading the projector…</p></div>
+  </main>
+</Base>
+
+<style is:global>
+  .coming-page { padding: 120px var(--gutter) 0; }
+  .inline-link { color: var(--brass-hi); text-decoration: underline; text-underline-offset: 3px; }
+  .coming-grid { max-width: 1200px; margin: 40px auto 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 60px 34px; }
+  .coming-card { position: relative; }
+  .coming-card .frame img { aspect-ratio: 2/3; }
+  /* a ticket-style tab above each attraction */
+  .admit {
+    display: block; width: max-content; margin: 0 auto 12px; padding: 3px 12px;
+    font-family: var(--f-type); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--velvet); background: var(--brass);
+    -webkit-mask: radial-gradient(circle 4px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+                  radial-gradient(circle 4px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+            mask: radial-gradient(circle 4px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+                  radial-gradient(circle 4px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+  }
+  .coming-card .plaque .m { white-space: normal; line-height: 1.35; }
+  .coming-card .by { display: block; margin-top: 4px; font-family: var(--f-text); font-style: italic; font-size: 14px; color: var(--ivory); white-space: normal; }
+  .coming-card .note { display: block; margin-top: 4px; font-family: var(--f-text); font-style: italic; font-size: 13px; color: var(--ivory-dim); white-space: normal; }
+  .coming-page .none { grid-column: 1 / -1; text-align: center; color: var(--ivory-dim); font-style: italic; }
+  @media (max-width: 560px) { .coming-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 16px; } }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { api, esc, credit, type BoardData } from '../scripts/api';
+  import { reduced } from '../scripts/global';
+
+  async function init() {
+    const grid = document.getElementById('coming');
+    if (!grid || !document.querySelector('.coming-page')) return;
+    const r = await api<BoardData>('board');
+    if (!r.ok) { grid.innerHTML = `<p class="none">${esc(r.data.error ?? 'Could not load the watchlist.')}</p>`; return; }
+    const list = r.data.watchlist;
+    if (!list.length) { grid.innerHTML = '<p class="none">The watchlist is empty right now.</p>'; return; }
+    grid.innerHTML = list.map((c, i) => `
+      <div class="coming-card">
+        <span class="admit">${c.owner ? 'Archivist’s pick' : 'Recommended'}</span>
+        <div class="piece" tabindex="0">
+          <div class="frame">${c.poster ? `<img src="${esc(c.poster)}" alt="" loading="lazy">` : ''}<span class="glare"></span></div>
+          <div class="plaque">
+            <span class="t">${esc(c.title)}</span>
+            <span class="m">${c.year ?? ''}</span>
+            ${c.owner && !c.count ? '' : `<span class="by">recommended by ${credit(c)}</span>`}
+            ${c.note ? `<span class="note">“${esc(c.note)}”</span>` : ''}
+          </div>
+        </div>
+      </div>`).join('');
+    if (!reduced()) gsap.from(grid.querySelectorAll('.coming-card'), { y: 50, opacity: 0, rotationX: -10, duration: .7, stagger: .06, ease: 'power3.out' });
+  }
+  document.addEventListener('astro:page-load', init);
+</script>

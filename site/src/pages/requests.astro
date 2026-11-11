@@ -1,0 +1,361 @@
+---
+import Base from '../layouts/Base.astro';
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x00000000000000000000AA';
+---
+<Base title="Requests" description="Recommend a film to the archive. If it makes the watchlist, your name goes with it.">
+  <main class="req-page" data-sitekey={siteKey}>
+    <div class="section-head">
+      <div class="ornament"><span class="smallcaps">Leave a note</span></div>
+      <h1 class="page-title">Requests</h1>
+      <p>Recommend a film. If it makes the watchlist, your name goes with it.</p>
+    </div>
+
+    <!-- ============ the request slip ============ -->
+    <div class="slip-stage">
+      <form class="req-slip" id="slip" autocomplete="off" novalidate>
+        <div class="slip-head">
+          <span class="smallcaps">Request slip</span>
+          <span class="typewriter slip-no" id="slip-no">Nº ----</span>
+        </div>
+
+        <div class="slip-field film-field">
+          <label class="smallcaps" for="film-q">Film</label>
+          <div class="film-pick">
+            <input id="film-q" class="typewriter" type="text" placeholder="start typing a title…" maxlength="80"
+              role="combobox" aria-expanded="false" aria-controls="film-results" aria-autocomplete="list" />
+            <ul id="film-results" class="results" role="listbox" hidden></ul>
+            <div id="chosen" class="chosen" hidden></div>
+          </div>
+        </div>
+        <div class="slip-field">
+          <label class="smallcaps" for="who">From</label>
+          <input id="who" class="typewriter" type="text" maxlength="40" placeholder="your name (optional)" />
+        </div>
+        <div class="slip-field">
+          <label class="smallcaps" for="why">Why</label>
+          <input id="why" class="typewriter" type="text" maxlength="160" placeholder="a word on why (optional)" />
+        </div>
+
+        <div class="slip-foot">
+          <div id="ts" class="ts"></div>
+          <button type="submit" id="send" class="send" disabled>Drop it in the box</button>
+        </div>
+        <p class="slip-msg" id="slip-msg" role="status" aria-live="polite"></p>
+      </form>
+      <div class="slot" aria-hidden="true"><span class="smallcaps">Requests</span></div>
+    </div>
+
+    <!-- ============ the board ============ -->
+    <section class="req-board">
+      <div class="section-head">
+        <div class="ornament"><span class="smallcaps">Pinned up</span></div>
+        <h2>On the board</h2>
+        <p id="board-sub">Second a request if you'd like to see it watched too.</p>
+      </div>
+      <div class="pins" id="pins"><p class="loading typewriter">Fetching the board…</p></div>
+    </section>
+
+    <section class="req-board" id="fulfilled-sec" hidden>
+      <div class="section-head">
+        <div class="ornament"><span class="smallcaps">Thank you</span></div>
+        <h2>Watched, thanks to you</h2>
+      </div>
+      <div class="thanks" id="thanks"></div>
+    </section>
+  </main>
+</Base>
+
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+
+<style is:global>
+  .req-page { padding: 120px var(--gutter) 0; }
+
+  /* ---- slip ---- */
+  .slip-stage { max-width: 640px; margin: 50px auto 0; position: relative; }
+  .req-slip {
+    position: relative; z-index: 2;
+    color: var(--ink);
+    background:
+      linear-gradient(180deg, transparent 0 52px, rgba(170,50,45,.5) 52px 53px, transparent 53px),
+      radial-gradient(ellipse at 20% 0%, #f7efdc, transparent 60%), var(--ivory);
+    padding: 16px 30px 26px;
+    box-shadow: 0 40px 60px -25px rgba(0,0,0,.9), 0 10px 18px -10px rgba(0,0,0,.6);
+    transform: rotate(-.6deg);
+  }
+  .req-slip::before {   /* torn-off perforation along the top (drawn, not masked, so the film list can overflow) */
+    content: ""; position: absolute; left: 0; right: 0; top: -5px; height: 10px; pointer-events: none;
+    background: radial-gradient(circle 5px at 8px 5px, var(--velvet) 98%, transparent) 0 0 / 16px 10px repeat-x;
+  }
+  .slip-head { display: flex; justify-content: space-between; align-items: baseline; height: 38px; color: #6b5a44; }
+  .slip-head .smallcaps { font-size: 10px; }
+  .slip-no { color: #8a2a22; font-weight: 700; font-size: 14px; }
+  .slip-field { display: grid; grid-template-columns: 70px 1fr; align-items: center; min-height: 48px; border-bottom: 1px solid var(--rule-blue); }
+  .slip-field label { font-size: 9.5px; color: #7a6750; letter-spacing: .2em; }
+  .slip-field input {
+    width: 100%; border: 0; background: transparent; color: #1f1812; font-size: 16px; padding: 12px 2px; outline: none;
+  }
+  .slip-field input::placeholder { color: rgba(90,74,56,.45); }
+  .slip-field input:focus { background: rgba(184,149,90,.12); }
+  .film-pick { position: relative; }
+  .results {
+    position: absolute; left: -8px; right: -8px; top: calc(100% + 2px); z-index: 30; margin: 0; padding: 6px; list-style: none;
+    background: #fbf6ea; box-shadow: 0 20px 40px -12px rgba(0,0,0,.6), 0 0 0 1px rgba(42,31,23,.15);
+    max-height: 360px; overflow-y: auto;
+  }
+  .results li { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: center; padding: 6px 8px; cursor: pointer; }
+  .results li[aria-selected="true"], .results li:hover { background: rgba(184,149,90,.2); }
+  .results img, .results .noimg { width: 34px; height: 51px; object-fit: cover; background: #ddd2bb; }
+  .results b { font-family: var(--f-display); font-weight: 500; font-size: 15px; color: #1d140e; }
+  .results .y { font-family: var(--f-type); font-size: 13px; color: #6b5a44; margin-left: 6px; }
+  .results .tag { font-family: var(--f-type); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #8a2a22; white-space: nowrap; }
+  .results .empty-r { display: block; padding: 10px; font-style: italic; color: #6b5a44; cursor: default; }
+  .chosen { display: grid; grid-template-columns: 46px 1fr auto; gap: 14px; align-items: center; padding: 10px 0; }
+  .chosen img { width: 46px; height: 69px; object-fit: cover; box-shadow: 0 6px 12px -4px rgba(0,0,0,.5); }
+  .chosen b { font-family: var(--f-display); font-weight: 600; font-size: 19px; color: #1d140e; display: block; }
+  .chosen .y { font-family: var(--f-type); font-size: 13px; color: #6b5a44; }
+  .chosen button { all: unset; cursor: pointer; font-family: var(--f-type); font-size: 12px; color: #8a2a22; text-decoration: underline; }
+  .chosen .hint { display: block; font-size: 15px; font-style: italic; color: #8a2a22; margin-top: 2px; }
+  .chosen .hint a { text-decoration: underline; }
+
+  .slip-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 18px; }
+  .ts { min-height: 65px; }
+  .send {
+    all: unset; cursor: pointer; padding: 12px 22px;
+    font-family: var(--f-display); text-transform: uppercase; letter-spacing: .2em; font-size: 12px; font-weight: 600;
+    color: #2b1d0e; background: linear-gradient(180deg, var(--brass-hi), var(--brass) 55%, #8f6f3d);
+    box-shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 6px 14px -6px rgba(0,0,0,.6);
+    transition: filter .3s, transform .2s;
+  }
+  .send:hover:not(:disabled) { filter: brightness(1.08); }
+  .send:active:not(:disabled) { transform: translateY(1px); }
+  .send:disabled { opacity: .45; cursor: not-allowed; }
+  .send:focus-visible { outline: 2px solid #8a2a22; outline-offset: 3px; }
+  .slip-msg { min-height: 24px; margin: 10px 0 0; font-style: italic; color: #8a2a22; font-size: 17px; }
+  .slip-msg.good { color: #2f5a32; }
+
+  .slot {
+    position: relative; z-index: 1; margin: -6px auto 0; width: 78%; height: 30px;
+    background: linear-gradient(180deg, #050303, #1a1210);
+    border: 2px solid; border-color: var(--brass-lo) var(--brass) var(--brass-hi) var(--brass);
+    border-radius: 3px; box-shadow: 0 0 0 5px #120c0b, 0 0 0 6px rgba(184,149,90,.35), 0 20px 30px -10px #000;
+    display: grid; place-items: center;
+  }
+  .slot span { color: var(--brass); font-size: 9px; position: absolute; top: 42px; }
+
+  /* ---- board of pinned requests ---- */
+  .req-board { margin-top: 130px; }
+  .pins { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 34px 28px; }
+  .pin {
+    --rot: 0deg;
+    position: relative; display: grid; grid-template-columns: 82px 1fr; gap: 16px;
+    padding: 18px 18px 14px; color: var(--ink);
+    background: radial-gradient(ellipse at 20% 0%, #f7efdc, transparent 60%), var(--ivory);
+    box-shadow: 0 24px 36px -20px rgba(0,0,0,.9), 0 6px 10px -6px rgba(0,0,0,.6);
+    transform: rotate(var(--rot));
+  }
+  .pin::before {   /* brass pin */
+    content: ""; position: absolute; top: -7px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff2c8, var(--brass-hi) 30%, var(--brass-lo) 80%);
+    box-shadow: 0 3px 4px rgba(0,0,0,.6);
+  }
+  .pin img, .pin .noimg { width: 82px; height: 123px; object-fit: cover; box-shadow: 0 8px 14px -6px rgba(0,0,0,.5); background: #ddd2bb; }
+  .pin h3 { margin: 0; font-family: var(--f-display); font-weight: 600; font-size: 19px; line-height: 1.2; color: #1d140e; }
+  .pin .y { font-family: var(--f-type); font-size: 13px; color: #6b5a44; }
+  .pin .from { margin: 8px 0 0; font-size: 16px; color: #3a2d22; }
+  .pin .from b { font-weight: 600; }
+  .pin .note { margin: 6px 0 0; font-style: italic; font-size: 16px; color: #5a4a38; }
+  .pin-foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--rule-blue); padding-top: 10px; margin-top: 4px; }
+  .pin .count { font-family: var(--f-type); font-size: 13px; color: #6b5a44; }
+  .second {
+    all: unset; cursor: pointer; font-family: var(--f-display); text-transform: uppercase; letter-spacing: .16em; font-size: 10.5px; font-weight: 600;
+    padding: 7px 12px; color: #8a2a22; border: 1.5px solid #8a2a22; border-radius: 2px; transition: background .25s, color .25s;
+  }
+  .second:hover:not(:disabled) { background: #8a2a22; color: var(--ivory); }
+  .second:disabled { opacity: .55; cursor: default; }
+  .second:focus-visible { outline: 2px solid #8a2a22; outline-offset: 2px; }
+  .pin .stamped {
+    position: absolute; left: 112px; bottom: 50px; transform: rotate(-9deg);
+    font-family: var(--f-display); font-weight: 700; text-transform: uppercase; letter-spacing: .2em; font-size: 13px;
+    color: #8a2a22; border: 3px double #8a2a22; padding: 4px 9px 3px 12px; opacity: .8; mix-blend-mode: multiply; pointer-events: none;
+  }
+  .loading, .none { grid-column: 1 / -1; text-align: center; color: var(--ivory-dim); font-style: italic; }
+
+  .thanks { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 40px 26px; }
+  .thanks .plaque .m { white-space: normal; }
+
+  @media (max-width: 560px) {
+    .req-slip { padding: 14px 18px 22px; }
+    .slip-field { grid-template-columns: 52px 1fr; }
+    .pins { grid-template-columns: minmax(0, 1fr); }
+    .thanks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .slip-foot { justify-content: center; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { api, esc, credit, debounce, type BoardData, type SearchHit, type Card } from '../scripts/api';
+  import { reduced } from '../scripts/global';
+
+  declare global { interface Window { turnstile?: any } }
+
+  function init() {
+    const page = document.querySelector<HTMLElement>('.req-page');
+    if (!page) return;
+    const still = reduced();
+    const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+    const q = $<HTMLInputElement>('film-q'), list = $<HTMLUListElement>('film-results'), chosenEl = $('chosen');
+    const who = $<HTMLInputElement>('who'), why = $<HTMLInputElement>('why');
+    const send = $<HTMLButtonElement>('send'), msg = $('slip-msg'), slip = $('slip');
+    let hits: SearchHit[] = [], active = -1, chosen: SearchHit | null = null, token = '', widget: string | null = null;
+    let mine = new Set<number>();
+
+    $('slip-no').textContent = `Nº ${String(Math.floor(Math.random() * 9000) + 1000)}`;
+    try { who.value = localStorage.getItem('archive:name') ?? ''; } catch {}
+
+    const say = (text: string, good = false) => { msg.textContent = text; msg.classList.toggle('good', good); };
+    const ready = () => { send.disabled = !(chosen && token && chosen.state !== 'watched'); };
+
+    // ---- Turnstile ("are you human") ----
+    const mountTurnstile = () => {
+      if (!window.turnstile) { setTimeout(mountTurnstile, 200); return; }
+      widget = window.turnstile.render('#ts', {
+        sitekey: page.dataset.sitekey, theme: 'light', size: 'flexible',
+        callback: (t: string) => { token = t; ready(); },
+        'expired-callback': () => { token = ''; ready(); },
+        'error-callback': () => { token = ''; ready(); say('The human check failed to load. Refresh the page to try again.'); },
+      });
+    };
+    mountTurnstile();
+
+    // ---- film search ----
+    const tag = (h: SearchHit) => h.state === 'watched' ? 'in the collection' : h.state === 'watchlist' ? 'on the watchlist' : h.state === 'requested' ? 'already requested' : '';
+    const render = () => {
+      list.innerHTML = hits.length
+        ? hits.map((h, i) => `<li role="option" id="opt-${i}" aria-selected="${i === active}" data-i="${i}">
+            ${h.poster ? `<img src="${esc(h.poster)}" alt="" loading="lazy">` : '<span class="noimg"></span>'}
+            <span><b>${esc(h.title)}</b><span class="y">${h.year ?? ''}</span></span>
+            <span class="tag">${tag(h)}</span></li>`).join('')
+        : '<li class="empty-r">No films found.</li>';
+      list.hidden = false; q.setAttribute('aria-expanded', 'true');
+      q.setAttribute('aria-activedescendant', active >= 0 ? `opt-${active}` : '');
+    };
+    const close = () => { list.hidden = true; q.setAttribute('aria-expanded', 'false'); active = -1; };
+    const search = debounce(async (term: string) => {
+      if (term.length < 2) { close(); return; }
+      const r = await api<{ results: SearchHit[] }>(`search?q=${encodeURIComponent(term)}`);
+      if (q.value.trim() !== term) return;
+      hits = r.ok ? r.data.results : []; active = -1; render();
+    }, 250);
+    q.addEventListener('input', () => search(q.value.trim()));
+    q.addEventListener('keydown', (e) => {
+      if (list.hidden) return;
+      if (e.key === 'ArrowDown') { active = Math.min(active + 1, hits.length - 1); render(); e.preventDefault(); }
+      else if (e.key === 'ArrowUp') { active = Math.max(active - 1, 0); render(); e.preventDefault(); }
+      else if (e.key === 'Enter' && active >= 0) { choose(hits[active]); e.preventDefault(); }
+      else if (e.key === 'Escape') close();
+    });
+    list.addEventListener('mousedown', (e) => {
+      const li = (e.target as HTMLElement).closest('li[data-i]') as HTMLElement | null;
+      if (li) { e.preventDefault(); choose(hits[+li.dataset.i!]); }
+    });
+    q.addEventListener('blur', () => setTimeout(close, 120));
+
+    function choose(h: SearchHit) {
+      chosen = h; close();
+      q.hidden = true; chosenEl.hidden = false;
+      const hint = h.state === 'watched' ? `Already watched. <a href="/film/${esc(h.slug)}/">See its card</a>.`
+        : h.state === 'requested' ? 'Already on the board. Sending it will second it.'
+        : h.state === 'watchlist' ? 'Already on the watchlist. Sending it adds your name.' : '';
+      chosenEl.innerHTML = `${h.poster ? `<img src="${esc(h.poster)}" alt="">` : '<span></span>'}
+        <span><b>${esc(h.title)}</b><span class="y">${h.year ?? ''}</span>${hint ? `<span class="hint">${hint}</span>` : ''}</span>
+        <button type="button" id="change">change</button>`;
+      $('change').addEventListener('click', () => { chosen = null; chosenEl.hidden = true; q.hidden = false; q.value = ''; q.focus(); ready(); });
+      if (!still) gsap.from(chosenEl, { opacity: 0, y: 8, duration: .35 });
+      say(''); ready();
+    }
+
+    // ---- submit: the slip drops into the box ----
+    slip.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!chosen || send.disabled) return;
+      send.disabled = true; say('Sending…');
+      const r = await api<{ ok: boolean; seconded: boolean; state: string }>('recommend', {
+        json: { tmdb_id: chosen.id, name: who.value, note: why.value, token },
+      });
+      if (widget && window.turnstile) { window.turnstile.reset(widget); token = ''; }
+      if (!r.ok) { say(r.data.error ?? 'Something went wrong.'); ready(); return; }
+      try { localStorage.setItem('archive:name', who.value.trim()); } catch {}
+      const title = chosen.title;
+      const done = () => {
+        chosen = null; chosenEl.hidden = true; q.hidden = false; q.value = ''; why.value = '';
+        $('slip-no').textContent = `Nº ${String(Math.floor(Math.random() * 9000) + 1000)}`;
+        say(r.data.seconded ? `Seconded “${title}”. Thank you!` : `“${title}” is on the board. Thank you!`, true);
+        ready(); loadBoard(r.data.state === 'requested' ? chosenIdForFlash : null);
+      };
+      const chosenIdForFlash = chosen.id;
+      if (still) { done(); return; }
+      gsap.timeline()
+        .to(slip, { rotation: 0, y: -14, duration: .25, ease: 'power2.out' })
+        .to(slip, { y: 260, scaleY: .3, opacity: 0, duration: .55, ease: 'power3.in' })
+        .add(done)
+        .set(slip, { y: -80, scaleY: 1, rotation: -.6 })
+        .to(slip, { y: 0, opacity: 1, duration: .6, ease: 'power3.out' });
+    });
+
+    // ---- the board ----
+    const pin = (c: Card, i: number) => {
+      const seconded = mine.has(c.tmdb_id);
+      const rot = (((c.tmdb_id * 37) % 7) - 3) * .5;
+      return `<article class="pin" data-id="${c.tmdb_id}" style="--rot:${rot}deg">
+        ${c.poster ? `<img src="${esc(c.poster)}" alt="" loading="lazy">` : '<span class="noimg"></span>'}
+        <div>
+          <h3>${esc(c.title)}</h3><span class="y">${c.year ?? ''}</span>
+          <p class="from">from <b>${esc(c.by ?? 'a visitor')}</b></p>
+          ${c.note ? `<p class="note">“${esc(c.note)}”</p>` : ''}
+        </div>
+        <div class="pin-foot">
+          <span class="count">${c.count > 1 ? `${c.count} want this` : 'just posted'}</span>
+          <button class="second" type="button" ${seconded ? 'disabled' : ''}>${seconded ? 'Seconded ✓' : 'Second this'}</button>
+        </div>
+      </article>`;
+    };
+
+    async function loadBoard(flash: number | null = null) {
+      const r = await api<BoardData>('board');
+      const pins = $('pins');
+      if (!r.ok) { pins.innerHTML = `<p class="none">${esc(r.data.error ?? 'The board could not be loaded.')}</p>`; return; }
+      mine = new Set(r.data.mine);
+      pins.innerHTML = r.data.requests.length
+        ? r.data.requests.map(pin).join('')
+        : '<p class="none">Nothing pinned up yet. Be the first to recommend something.</p>';
+      if (!still) {
+        const fresh = flash ? pins.querySelector(`.pin[data-id="${flash}"]`) : null;
+        if (fresh) gsap.from(fresh, { y: -120, rotation: 12, opacity: 0, duration: .8, ease: 'back.out(1.4)' });
+        else gsap.from(pins.querySelectorAll('.pin'), { y: 30, opacity: 0, duration: .6, stagger: .05, ease: 'power3.out' });
+      }
+      const f = r.data.fulfilled;
+      $('fulfilled-sec').hidden = !f.length;
+      $('thanks').innerHTML = f.map((c) => `<a class="piece" href="/film/${esc(c.slug)}/">
+          <div class="frame">${c.poster ? `<img src="${esc(c.poster)}" alt="" loading="lazy">` : ''}<span class="glare"></span></div>
+          <div class="plaque"><span class="t">${esc(c.title)}</span><span class="m">thanks to ${credit(c)}</span></div></a>`).join('');
+    }
+    $('pins').addEventListener('click', async (e) => {
+      const btn = (e.target as HTMLElement).closest('.second') as HTMLButtonElement | null;
+      if (!btn || btn.disabled) return;
+      const card = btn.closest('.pin') as HTMLElement;
+      btn.disabled = true;
+      const r = await api<{ count: number }>('second', { json: { tmdb_id: +card.dataset.id!, name: who.value } });
+      if (!r.ok && r.status !== 409) { btn.disabled = false; btn.textContent = 'Try again'; return; }
+      btn.textContent = 'Seconded ✓';
+      if (r.ok) card.querySelector('.count')!.textContent = `${r.data.count} want this`;
+      const st = document.createElement('span'); st.className = 'stamped'; st.textContent = 'Seconded';
+      card.append(st);
+      if (!still) gsap.timeline().fromTo(st, { scale: 2.6, opacity: 0 }, { scale: 1, opacity: .8, duration: .22, ease: 'power4.in' })
+        .fromTo(card, { y: 0 }, { y: 3, duration: .06, yoyo: true, repeat: 1 });
+    });
+    loadBoard();
+  }
+
+  document.addEventListener('astro:page-load', init);
+</script>

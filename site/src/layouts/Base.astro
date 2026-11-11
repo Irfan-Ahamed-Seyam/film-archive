@@ -1,0 +1,63 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import { SITE_NAME, SITE_LINE } from '../lib/films';
+
+interface Props { title?: string; description?: string; glow?: string; home?: boolean }
+const { title, description = SITE_LINE, glow, home = false } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} · ${SITE_LINE}`;
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#100a0a" />
+    <meta name="page-glow" content={glow ?? ''} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Courier+Prime:wght@400;700&display=swap"
+    />
+    <slot name="head" />
+    <ClientRouter />
+  </head>
+  <body class:list={{ home }}>
+    <div class="ambient" id="ambient" transition:persist="ambient" style={glow ? `background-color:${glow}` : undefined}></div>
+    <div class="vignette" transition:persist="vignette"></div>
+    <div class="grain" transition:persist="grain"></div>
+    <div class="leak" id="leak" transition:persist="leak"></div>
+
+    <header class="top">
+      <a href="/" class="wordmark" aria-label={`${SITE_NAME}, home`}>
+        <b>{SITE_NAME}</b>
+        <span>{SITE_LINE}</span>
+      </a>
+      <nav class="links smallcaps">
+        <a href="/#collection">Collection</a>
+        <a href="/#boxsets">Box Sets</a>
+        <a href="/coming/">Coming</a>
+        <a href="/requests/">Requests</a>
+        <a href="/ledger/">Ledger</a>
+      </nav>
+    </header>
+
+    <slot />
+
+    <footer class="foot">
+      <div class="ornament" style="margin-bottom:22px"><span class="diamond"></span></div>
+      <p>
+        Film data &amp; images courtesy of
+        <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>.
+        This product uses the TMDB API but is not endorsed or certified by TMDB.
+      </p>
+    </footer>
+
+    <script>
+      import { initGlobal } from '../scripts/global';
+      initGlobal();
+    </script>
+  </body>
+</html>

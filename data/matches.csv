@@ -1,0 +1,478 @@
+title,year,kind,tmdb_id,tmdb_title,tmdb_year,confidence,status,runner_up
+24,2016,movie,368006,24,2016,0.932,check,24 (2016) id=951910 0.861
+300,2006,movie,1271,300,2007,0.95,ok,Rescue Bus 300 (2018) id=558615 0.651
+12 Angry Men,1957,movie,389,12 Angry Men,1957,1.0,ok,12 Angry Men (1997) id=12219 0.701
+12 Monkeys,1995,movie,63,Twelve Monkeys,1995,0.799,check,Short cuts : L'Armée des 12 singes de Terry Gilliam (2026) id=1608921 0.099
+2 Guns,2013,movie,136400,2 Guns,2013,0.988,ok,Two Guns (2005) id=294985 0.429
+2001: A Space Odyssey,1968,movie,62,2001: A Space Odyssey,1968,1.0,ok,A Primer for '2001: A Space Odyssey' (1970) id=1085352 0.553
+21 Jump Street,2012,movie,64688,21 Jump Street,2012,1.0,ok,
+22 Jump Street,2014,movie,187017,22 Jump Street,2014,0.998,ok,
+300: Rise of an Empire,2014,movie,53182,300: Rise of an Empire,2014,0.995,ok,
+6 Underground,2019,movie,509967,6 Underground,2019,0.99,ok,6ft Hick - Notes From The Underground (2010) id=185216 0.325
+A Fistful of Dollars,1964,movie,391,A Fistful of Dollars,1964,0.989,ok,A Fistful of Dollars Remake (None) id=1314732 0.636
+A Million Ways to Die in the West,2014,movie,188161,A Million Ways to Die in the West,2014,0.987,ok,
+A Quiet Place,2018,movie,447332,A Quiet Place,2018,1.0,ok,A Quiet Place (2016) id=384154 0.734
+A Quiet Place Part II,2020,movie,520763,A Quiet Place Part II,2021,0.946,ok,A Quiet Place Part III (2027) id=1324923 0.586
+A Time to Kill,1996,movie,1645,A Time to Kill,1996,0.981,ok,A Time to Kill (1955) id=50745 0.623
+Agneepath,2012,movie,84858,Agneepath,2012,0.935,ok,Agneepath (1990) id=37403 0.669
+Alien vs. Predator,2004,movie,395,AVP: Alien vs. Predator,2004,0.926,ok,Alien vs Predator (2022) id=960947 0.618
+Alien: Covenant,2017,movie,126889,Alien: Covenant,2017,1.0,ok,Alien: Covenant - Prologue: Phobos (2017) id=1471626 0.68
+Alien: Romulus,2024,movie,945961,Alien: Romulus,2024,0.989,ok,Untitled Alien: Romulus Sequel (None) id=1434936 0.496
+American Gangster,2007,movie,4982,American Gangster,2007,0.993,ok,The American Gangster (1992) id=590830 0.618
+American History X,1998,movie,73,American History X,1998,1.0,ok,
+American Hustle,2013,movie,168672,American Hustle,2013,0.996,ok,The Making of American Hustle (2014) id=1512064 0.65
+American Made,2017,movie,337170,American Made,2017,0.989,ok,American Factory (2019) id=565716 0.616
+American Psycho,2000,movie,1359,American Psycho,2000,1.0,ok,American Psycho (None) id=1249693 0.725
+Amsterdam,2022,movie,664469,Amsterdam,2022,0.973,ok,Amsterdam (2020) id=1791133 0.7
+Andhadhun,2018,movie,534780,Andhadhun,2018,0.956,ok,
+Angels & Demons,2009,movie,13448,Angels & Demons,2009,0.996,ok,Angels and Demons (2010) id=1221148 0.826
+Annabelle: Creation,2017,movie,396422,Annabelle: Creation,2017,0.992,ok,The Confession (2017) id=548710 0.506
+Ant-Man,2015,movie,102899,Ant-Man,2015,1.0,ok,The Ant-Man (2018) id=702795 0.618
+Apostle,2018,movie,424121,Apostle,2018,0.971,ok,The Apostle (2020) id=801371 0.7
+Aquaman,2018,movie,297802,Aquaman,2018,1.0,ok,Aquaman (2016) id=1059540 0.7
+Aquaman and the Lost Kingdom,2023,movie,572802,Aquaman and the Lost Kingdom,2023,0.984,ok,
+Article 15,2019,movie,597089,Article 15,2019,0.936,ok,Article 15 (2021) id=866548 0.7
+"As Above, So Below",2014,movie,256274,"As Above, So Below",2014,0.985,ok,"As Above, So Below (None) id=1424907 0.725"
+Atrangi Re,2021,movie,618911,Atrangi Re,2021,0.92,ok,
+Attack: Part 1,2022,movie,799155,Attack,2022,0.717,check,Attack on Titan (2015) id=295830 0.454
+Avatar,2009,movie,19995,Avatar,2009,1.0,ok,Avatar (2011) id=282908 0.757
+Avengers: Endgame,2019,movie,299534,Avengers: Endgame,2019,1.0,ok,
+Avengers: Infinity War,2018,movie,299536,Avengers: Infinity War,2018,1.0,ok,Avengers: Endgame (2019) id=299534 0.707
+Baby Driver,2017,movie,339403,Baby Driver,2017,1.0,ok,Baby Driver Cartoon - Bellbottoms (None) id=910587 0.465
+Bachchhan Paandey,2022,movie,715765,Bachchhan Paandey,2022,0.91,ok,
+Bad Genius,2017,movie,455714,Bad Genius,2017,0.961,ok,Bad Genius (2024) id=934866 0.682
+Baishe Srabon,2011,movie,90843,Baishe Srabon,2011,0.913,ok,
+Barbie,2023,movie,346698,Barbie,2023,1.0,ok,Black Barbie (2023) id=1081709 0.703
+Barton Fink,1991,movie,290,Barton Fink,1991,0.974,ok,
+Basic Instinct,1992,movie,402,Basic Instinct,1992,0.987,ok,Basic Instinct 2 (2006) id=3093 0.67
+Batman v Superman: Dawn of Justice,2016,movie,209112,Batman v Superman: Dawn of Justice,2016,1.0,ok,
+Baywatch,2017,movie,339846,Baywatch,2017,0.998,ok,Baywatch (2002) id=1532208 0.6
+Birdman,2014,movie,194662,,,pinned,ok,
+Birds of Prey: Harley Quinn,2020,movie,495764,Birds of Prey (and the Fantabulous Emancipation of One Harley Quinn),2020,0.739,check,
+Black Adam,2022,movie,436270,Black Adam,2022,0.995,ok,Black Adam: Saviour or Destroyer? (2022) id=1040330 0.643
+Black Mass,2015,movie,261023,Black Mass,2015,0.984,ok,Black Mass (2016) id=724350 0.8
+BlackBerry,2023,movie,1016084,BlackBerry,2023,0.963,ok,BLACKBERRY (2024) id=1335847 0.8
+BlacKkKlansman,2018,movie,487558,BlacKkKlansman,2018,0.997,ok,
+Blood Red Sky,2021,movie,760883,Blood Red Sky,2021,0.972,ok,A Blood Red Sky (2015) id=499287 0.557
+Bo Burnham: Inside,2021,standup,823754,Bo Burnham: Inside,2021,0.956,ok,Bo Burnham: The Inside Outtakes (2022) id=1005159 0.699
+Bo Burnham: Make Happy,2016,standup,400608,Bo Burnham: Make Happy,2016,0.95,ok,
+Boss Level,2020,movie,513310,Boss Level,2021,0.924,ok,The Boss Level (2023) id=1235228 0.6
+Boyhood,2014,movie,85350,Boyhood,2014,0.991,ok,Boyhood (1951) id=112959 0.642
+Bramayugam,2024,movie,1166133,Bramayugam,2024,0.925,ok,
+Brightburn,2019,movie,531309,Brightburn,2019,0.984,ok,
+Bullet Train,2022,movie,718930,Bullet Train,2022,0.997,ok,Bullet Train Down (2022) id=1006540 0.816
+Burn After Reading,2008,movie,4944,Burn After Reading,2008,0.99,ok,
+Call,2020,movie,575604,The Call,2020,0.963,check,The Call (2020) id=746817 0.935
+Captain America: Civil War,2016,movie,271110,Captain America: Civil War,2016,1.0,ok,Captain America: Civil War Re-enactors (2016) id=473941 0.752
+Captain America: The Winter Soldier,2014,movie,100402,Captain America: The Winter Soldier,2014,1.0,ok,
+Captain Marvel,2019,movie,299537,Captain Marvel,2019,1.0,ok,Captain America: Brave New World (2025) id=822119 0.507
+Carry-On,2024,movie,1005331,Carry-On,2024,0.98,ok,Carry On (2024) id=1346536 0.861
+Casino,1995,movie,524,Casino,1995,0.994,ok,Casino (None) id=1045790 0.725
+Casino Royale,2006,movie,36557,Casino Royale,2006,1.0,ok,Casino Royale (1967) id=12208 0.71
+Catch Me If You Can,2002,movie,640,Catch Me If You Can,2002,1.0,ok,Catch Me If You Can (None) id=1770835 0.725
+Chandni Chowk to China,2009,movie,20002,Chandni Chowk to China,2009,0.925,ok,
+Citizen Vigilante,2026,movie,1413976,Citizen Vigilante,2026,0.95,ok,Street Law (1974) id=90092 0.287
+Clash of the Titans,2010,movie,18823,Clash of the Titans,2010,0.994,ok,Wrath of the Titans (2012) id=57165 0.743
+Clayface,2026,movie,1400940,Clayface,2026,0.948,ok,
+Coco,2017,movie,354912,Coco,2017,1.0,ok,COCO (2018) id=1298185 0.8
+Collateral,2004,movie,1538,Collateral,2004,0.993,ok,Collateral Damage (2002) id=9884 0.664
+Constantine,2005,movie,561,Constantine,2005,0.998,ok,Constantine (1913) id=732423 0.6
+Contagion,2011,movie,39538,Contagion,2011,0.994,ok,Bio Slime (2010) id=49830 0.847
+Cosmopolis,2012,movie,49014,Cosmopolis,2012,0.968,ok,Citizens of Cosmopolis (2012) id=276264 0.654
+"Crazy, Stupid, Love",2011,movie,50646,"Crazy, Stupid, Love.",2011,0.999,ok,"Crazy, Stupid, Love (2022) id=1022935 0.623"
+Dabangg,2010,movie,44425,Dabangg,2010,0.936,ok,Dabangg 2 (2012) id=147405 0.705
+Dabangg 2,2012,movie,147405,Dabangg 2,2012,0.93,ok,
+Dallas Buyers Club,2013,movie,152532,Dallas Buyers Club,2013,0.999,ok,
+Darkman,1990,movie,9556,Darkman,1990,0.97,ok,Darkman (1992) id=872243 0.723
+Dave Chappelle: 8:46,2020,standup,714842,8:46,2020,0.531,check,
+Dave Chappelle: Equanimity,2017,standup,488223,Dave Chappelle: Equanimity,2017,0.941,ok,
+Dave Chappelle: For What It's Worth,2004,standup,20147,Dave Chappelle: For What It's Worth,2004,0.933,ok,
+Dave Chappelle: Killin' Them Softly,2000,standup,16275,Dave Chappelle: Killin' Them Softly,2000,0.935,ok,
+Dave Chappelle: Sticks & Stones,2019,standup,624932,Dave Chappelle: Sticks & Stones,2019,0.948,ok,
+Dave Chappelle: The Bird Revelation,2017,standup,494368,Dave Chappelle: The Bird Revelation,2017,0.938,ok,
+Dave Chappelle: The Closer,2021,standup,879540,Dave Chappelle: The Closer,2021,0.942,ok,
+Dave Chappelle: The Dreamer,2023,standup,1215439,Dave Chappelle: The Dreamer,2023,0.931,ok,
+Dave Chappelle: What's in a Name?,2022,standup,997010,Dave Chappelle: What's in a Name?,2022,0.914,ok,
+DC League of Super-Pets,2022,movie,539681,DC League of Super-Pets,2022,0.972,ok,
+Deadpool,2016,movie,293660,Deadpool,2016,1.0,ok,Deadpool 2 (2018) id=383498 0.783
+Deadpool & Wolverine,2024,movie,533535,Deadpool & Wolverine,2024,1.0,ok,Marvel Studios Assembled: The Making of Deadpool & Wolverine (2024) id=1386628 0.621
+Deadpool 2,2018,movie,383498,Deadpool 2,2018,1.0,ok,Once Upon a Deadpool (2018) id=567604 0.681
+Death Proof,2007,movie,1991,Death Proof,2007,0.991,ok,Bullet Proof (2022) id=993145 0.488
+Deep in the Heart of Texas: Dave Chappelle Live at Austin City Limits,2017,standup,444706,Dave Chappelle: Deep in the Heart of Texas,2017,0.627,check,
+Detachment,2011,movie,74308,Detachment,2011,0.975,ok,Detachment (2025) id=1510791 0.6
+Django Unchained,2012,movie,68718,Django Unchained,2012,1.0,ok,Django Unchained: Reimagining The Spaghetti Western: A Making-Of Documentary (2013) id=1062853 0.425
+Doctor Strange,2016,movie,284052,Doctor Strange,2016,1.0,ok,Doctor Strange (2007) id=14830 0.696
+Doctor Strange in the Multiverse of Madness,2022,movie,453395,Doctor Strange in the Multiverse of Madness,2022,1.0,ok,Marvel Studios Assembled: The Making of Doctor Strange in the Multiverse of Madness (2022) id=980017 0.729
+Don No. 1,2007,movie,66107,,,pinned,ok,
+Don't Look Up,2021,movie,646380,Don't Look Up,2021,1.0,ok,Don't Look Up (2020) id=1390299 0.8
+Drive,2011,movie,64690,Drive,2011,1.0,ok,Drive Angry (2011) id=47327 0.75
+Dumb and Dumber,1994,movie,8467,Dumb and Dumber,1994,0.994,ok,Dumb and Dumber To (2014) id=100042 0.679
+Dumb and Dumber To,2014,movie,100042,Dumb and Dumber To,2014,0.983,ok,Dumb and Dumber (1994) id=8467 0.69
+Dus,2005,movie,58302,Dus,2005,0.911,ok,Dust (2005) id=65104 0.827
+Dwitiyo Purush,2020,movie,665671,Dwitiyo Purush,2020,0.893,ok,
+Edge of Tomorrow,2014,movie,137113,Edge of Tomorrow,2014,1.0,ok,Edge of Tomorrow 2 (None) id=1778216 0.69
+El Camino,2019,movie,559969,,,pinned,ok,
+Encanto,2021,movie,568124,Encanto,2021,1.0,ok,El encanto (2020) id=703155 0.761
+Equilibrium,2002,movie,7299,Equilibrium,2002,0.99,ok,Equilibrium (2017) id=473330 0.648
+Escape from Pretoria,2020,movie,502425,Escape from Pretoria,2020,0.97,ok,
+Eternals,2021,movie,524434,Eternals,2021,0.999,ok,ETERNALS (None) id=1321931 0.725
+Everything Everywhere All at Once,2022,movie,545611,Everything Everywhere All at Once,2022,0.998,ok,Almost Everything You Ever Wanted to Know About Everything Everywhere All at Once (2022) id=1258497 0.609
+Evil Dead Rise,2023,movie,713704,Evil Dead Rise,2023,0.986,ok,
+Exhuma,2024,movie,838209,Exhuma,2024,0.96,ok,Exhumator (2024) id=1300292 0.73
+Exodus: Gods and Kings,2014,movie,147441,Exodus: Gods and Kings,2014,0.989,ok,Keepers of the Covenant: Making 'Exodus: Gods and Kings' (2015) id=333873 0.602
+Extraction,2020,movie,545609,Extraction,2020,0.994,ok,The Extraction (2021) id=832711 0.818
+Eyes Wide Shut,1999,movie,345,Eyes Wide Shut,1999,0.995,ok,The Last Movie: Stanley Kubrick and 'Eyes Wide Shut' (1999) id=517938 0.569
+Fargo,1996,movie,275,Fargo,1996,0.999,ok,Fargo (2003) id=1243063 0.636
+Fight Club,1999,movie,550,Fight Club,1999,1.0,ok,Fight Club (2023) id=1213076 0.648
+Fist of Fury 1991,1991,movie,73414,Fist of Fury 1991,1991,0.914,ok,Fist of Fury 1991 II (1992) id=73417 0.809
+For A Few Dollars More,1965,movie,938,For a Few Dollars More,1965,0.988,ok,For A Few Dollars More (2025) id=1764901 0.6
+Ford v Ferrari,2019,movie,359724,Ford v Ferrari,2019,0.999,ok,Ford v Ferrari: Bringing the Rivalry to Life (2020) id=824817 0.521
+Forgotten,2017,movie,488623,Forgotten,2017,0.968,ok,Forgotten (2017) id=1619462 0.85
+Free Guy,2021,movie,550988,Free Guy,2021,1.0,ok,
+From Beijing with Love,1994,movie,41387,From Beijing with Love,1994,0.94,ok,From Beijing with Love: an intreview with LEE LIK-CHEE (2023) id=1534917 0.352
+Furiosa: A Mad Max Saga,2024,movie,786892,Furiosa: A Mad Max Saga,2024,0.99,ok,
+Game Night,2018,movie,445571,Game Night,2018,0.993,ok,Game Night (2019) id=748017 0.811
+Get Out,2017,movie,419430,Get Out,2017,1.0,ok,Get Out (None) id=1223423 0.725
+Get Smart,2008,movie,11665,Get Smart,2008,0.985,ok,Get Smart's Bruce and Lloyd Out of Control (2008) id=15531 0.542
+Ghost in the Shell,2017,movie,315837,Ghost in the Shell,2017,0.998,ok,Ghost in the Shell (1995) id=9323 0.736
+Ghosted,2023,movie,868759,Ghosted,2023,0.976,ok,Ghosted (2023) id=1243478 0.873
+Gladiator,2000,movie,98,Gladiator,2000,1.0,ok,Gladiator (1992) id=16219 0.699
+Glass,2019,movie,450465,Glass,2019,0.999,ok,The Glass (2019) id=800126 0.861
+Glass Onion: A Knives Out Mystery,2022,movie,661374,Glass Onion: A Knives Out Mystery,2022,0.995,ok,
+Gone Girl,2014,movie,210577,Gone Girl,2014,1.0,ok,Gone Girl (2025) id=1434964 0.611
+Gonjiam: Haunted Asylum,2018,movie,508642,Gonjiam: Haunted Asylum,2018,0.964,ok,
+Good Time,2017,movie,429200,Good Time,2017,0.982,ok,The Good Time Girls (2017) id=469192 0.742
+Goodfellas,1990,movie,769,GoodFellas,1990,1.0,ok,Good Fellas (2016) id=626867 0.583
+Green Book,2018,movie,490132,Green Book,2018,1.0,ok,The Green Book: Guide to Freedom (2019) id=581012 0.593
+Guardians of the Galaxy,2014,movie,118340,Guardians of the Galaxy,2014,1.0,ok,Guardians of the Galaxy Vol. 2 (2017) id=283995 0.681
+Guardians of the Galaxy Vol. 2,2017,movie,283995,Guardians of the Galaxy Vol. 2,2017,1.0,ok,
+Guardians of the Galaxy Vol. 3,2023,movie,447365,Guardians of the Galaxy Vol. 3,2023,0.998,ok,Marvel Studios Assembled: The Making of the Guardians of the Galaxy Vol. 3 (2023) id=1165487 0.644
+Guns Akimbo,2019,movie,457335,Guns Akimbo,2020,0.929,ok,
+Hancock,2008,movie,8960,Hancock,2008,1.0,ok,Hancock & Joan (2008) id=208594 0.644
+Harold & Kumar Escape from Guantanamo Bay,2008,movie,13335,Harold & Kumar Escape from Guantanamo Bay,2008,0.971,ok,
+Harold & Kumar Go to White Castle,2004,movie,11282,Harold & Kumar Go to White Castle,2004,0.977,ok,
+Heat,1995,movie,949,Heat,1995,0.998,ok,The Heat (2013) id=136795 0.736
+Hellboy,2004,movie,1487,Hellboy,2004,0.996,ok,Hellboy (2019) id=456740 0.734
+Hello Mr. Billionaire,2018,movie,538331,Hello Mr. Billionaire,2018,0.932,ok,
+Her,2013,movie,152601,Her,2013,1.0,ok,Her (1997) id=810115 0.6
+Hera Pheri,2000,movie,21614,Hera Pheri,2000,0.945,ok,Hera Pheri 3 (None) id=393429 0.67
+Heretic,2024,movie,1138194,Heretic,2024,0.981,ok,Heretics (2024) id=1399208 0.854
+Hokum,2026,movie,1430077,Hokum,2026,0.963,ok,Tally Hokum (1965) id=316577 0.386
+Horrible Bosses,2011,movie,51540,Horrible Bosses,2011,0.994,ok,Horrible bosses (None) id=1740911 0.725
+Horrible Bosses 2,2014,movie,227159,Horrible Bosses 2,2014,0.987,ok,
+Hot Shots!,1991,movie,9595,Hot Shots!,1991,0.978,ok,Hot Shots (None) id=1794856 0.725
+Hot Shots! Part Deux,1993,movie,9255,Hot Shots! Part Deux,1993,0.975,ok,Hearts of Hot Shots! Part Deux—A Filmmaker's Apology (1993) id=228939 0.607
+How to Train Your Dragon,2010,movie,10191,How to Train Your Dragon,2010,1.0,ok,How to Train Your Dragon: Legends (2010) id=207516 0.835
+How to Train Your Dragon 2,2014,movie,82702,How to Train Your Dragon 2,2014,1.0,ok,How to Train Your Dragon 2 (2027) id=1458319 0.6
+How to Train Your Dragon: The Hidden World,2019,movie,166428,How to Train Your Dragon: The Hidden World,2019,0.995,ok,
+I Saw the Devil,2010,movie,49797,I Saw the Devil,2010,0.982,ok,I Saw the Devil (None) id=1352581 0.725
+Identity Thief,2013,movie,109431,Identity Thief,2013,0.983,ok,Identity Thief (2024) id=1296245 0.6
+In the Mood for Love,2000,movie,843,In the Mood for Love,2000,0.983,ok,@ in the mood for love (2001) id=654086 0.86
+In Time,2011,movie,49530,In Time,2011,1.0,ok,DGA Moments in Time (2011) id=1800481 0.573
+Incantation,2022,movie,864370,Incantation,2022,0.961,ok,Incantation (2021) id=1014659 0.857
+Inception,2010,movie,27205,Inception,2010,1.0,ok,Inception: The Cobol Job (2010) id=64956 0.682
+Incredibles 2,2018,movie,260513,Incredibles 2,2018,1.0,ok,
+Inferno,2016,movie,207932,Inferno,2016,0.994,ok,Inferno (1980) id=16395 0.707
+Inglourious Basterds,2009,movie,16869,Inglourious Basterds,2009,1.0,ok,
+Interstellar,2014,movie,157336,Interstellar,2014,1.0,ok,The Science of Interstellar (2014) id=336592 0.721
+Iron Man 3,2013,movie,68721,Iron Man 3,2013,1.0,ok,Iron Man 3 Unmasked (2013) id=1425459 0.682
+Jackie Brown,1997,movie,184,Jackie Brown,1997,0.995,ok,Jackie Brown: How It Went Down (2002) id=515834 0.398
+Jarhead,2005,movie,25,Jarhead,2005,0.982,ok,"""Jarhead"" Diaries (2006) id=1221827 0.582"
+John Wick,2014,movie,245891,John Wick,2014,1.0,ok,Don't F*#% With John Wick (2015) id=600987 0.616
+John Wick: Chapter 2,2017,movie,324552,John Wick: Chapter 2,2017,1.0,ok,John Wick Chapter 2: Wick-vizzed (2017) id=651445 0.782
+John Wick: Chapter 3 – Parabellum,2019,movie,458156,John Wick: Chapter 3 - Parabellum,2019,1.0,ok,
+John Wick: Chapter 4,2023,movie,603692,John Wick: Chapter 4,2023,0.997,ok,
+Johnny English Strikes Again,2018,movie,463272,Johnny English Strikes Again,2018,0.98,ok,
+Joker,2019,movie,475557,Joker,2019,1.0,ok,Joker (2020) id=1429170 0.8
+Juror #2,2024,movie,1106739,Juror #2,2024,0.979,ok,"Lindy Lou, Juror Number 2 (2017) id=443583 0.3"
+Justice League Dark: Apokolips War,2020,movie,618344,Justice League Dark: Apokolips War,2020,0.971,ok,
+Zack Snyder's Justice League,2021,movie,791373,Zack Snyder's Justice League,2021,1.0,ok,
+K.G.F: Chapter 1,2018,movie,564147,K.G.F: Chapter 1,2018,0.944,ok,K.G.F: Chapter 3 (None) id=962640 0.685
+K.G.F: Chapter 2,2022,movie,587412,K.G.F: Chapter 2,2022,0.939,ok,
+Kaante,2002,movie,35907,Kaante,2002,0.915,ok,Phool Aur Kaante (1991) id=230437 0.376
+Kalinga,2024,movie,1352962,Kalinga,2024,0.876,ok,Kalinga (None) id=956053 0.725
+Killers of the Flower Moon,2023,movie,466420,Killers of the Flower Moon,2023,0.987,ok,Killers of the Flower Moon: A Historic Collaboration (2026) id=1657901 0.405
+Kingdom of Heaven,2005,movie,1495,Kingdom of Heaven,2005,0.99,ok,The Kingdom of Heaven (1991) id=53539 0.618
+Kingsman: The Golden Circle,2017,movie,343668,Kingsman: The Golden Circle,2017,1.0,ok,
+Kingsman: The Secret Service,2014,movie,207703,Kingsman: The Secret Service,2015,0.95,ok,Kingsman: The Secret Service Revealed (2015) id=1496513 0.732
+KKN di Desa Penari,2022,movie,638985,KKN: Curse of the Dancing Village,2022,0.911,ok,"KKN: Curse of the Dancing Village - Luwih Dowo, Luwih Medeni (2022) id=1035264 0.646"
+Knives Out,2019,movie,546554,Knives Out,2019,1.0,ok,Knives Out (2016) id=481638 0.626
+Knock Knock,2015,movie,263472,Knock Knock,2015,0.983,ok,Knock Knock! (2015) id=393213 0.884
+Kraven the Hunter,2024,movie,539972,Kraven the Hunter,2024,0.978,ok,
+Kung Fu Hustle,2004,movie,9470,Kung Fu Hustle,2004,0.982,ok,
+L.A. Confidential,1997,movie,2118,L.A. Confidential,1997,0.991,ok,L.A. Confidential (2003) id=527417 0.651
+Ladies First,2026,movie,1368881,Ladies First,2026,0.954,ok,Ladies First (None) id=1162614 0.725
+Late Night with the Devil,2023,movie,938614,Late Night with the Devil,2024,0.927,ok,
+Léon: The Professional,1994,movie,101,Léon: The Professional,1994,1.0,ok,
+Limitless,2011,movie,51876,Limitless,2011,1.0,ok,Limitless (2020) id=1713463 0.6
+Logan,2017,movie,263115,Logan,2017,1.0,ok,Logan Lucky (2017) id=399170 0.76
+Lord of War,2005,movie,1830,Lord of War,2005,0.991,ok,Lords of War (2027) id=1124006 0.574
+Race Gurram,2014,movie,262227,Race Gurram,2014,0.921,ok,
+Lucy,2014,movie,240832,Lucy,2014,1.0,ok,LUCY (None) id=1328594 0.736
+Machete,2010,movie,23631,Machete,2010,0.984,ok,Machete Joe (2010) id=108774 0.739
+Mad Max: Fury Road,2015,movie,76341,Mad Max: Fury Road,2015,1.0,ok,
+Maharaja,2024,movie,1118224,Maharaja,2024,0.942,check,Maharaj (2024) id=1171099 0.879
+Malèna,2000,movie,10867,Malena,2000,0.98,ok,The Raffle (1991) id=59053 0.388
+Man of Steel,2013,movie,49521,Man of Steel,2013,1.0,ok,Man of Steel (1999) id=319179 0.626
+Marriage Story,2019,movie,492188,Marriage Story,2019,0.996,ok,Marriage Story (2020) id=743770 0.811
+May the Devil Take You,2018,movie,524738,May the Devil Take You,2018,0.936,ok,May the Devil Take You Too (2020) id=632885 0.721
+May the Devil Take You Too,2020,movie,632885,May the Devil Take You Too,2020,0.921,ok,
+Meet The Spartans,2008,movie,7278,Meet the Spartans,2008,0.973,ok,Disaster Movie (2008) id=13805 0.443
+Memento,2000,movie,77,Memento,2000,1.0,ok,Memento Mori (1999) id=54111 0.722
+Memories of Murder,2003,movie,11423,Memories of Murder,2003,0.988,ok,No Memories of Murder (None) id=1158252 0.679
+Mickey 17,2025,movie,696506,Mickey 17,2025,0.986,ok,
+Minions,2015,movie,211672,Minions,2015,1.0,ok,The Minions (2014) id=295987 0.811
+Mission: Impossible,1996,movie,954,Mission: Impossible,1996,1.0,ok,Mission: Impossible II (2000) id=955 0.7
+Mission: Impossible - Fallout,2018,movie,353081,Mission: Impossible - Fallout,2018,0.999,ok,
+Morbius,2022,movie,526896,Morbius,2022,0.989,ok,Morbius: The Living Vampire (2014) id=301249 0.286
+Mortal Kombat,2021,movie,460465,Mortal Kombat,2021,0.995,ok,Mortal Kombat (1995) id=9312 0.729
+Mortal Kombat 2,2026,movie,931285,Mortal Kombat II,2026,0.921,ok,Mortal Kombat: Annihilation (1997) id=9823 0.528
+Mr. & Mrs. Smith,2005,movie,787,Mr. & Mrs. Smith,2005,1.0,ok,Mr. & Mrs. Smith (1941) id=24197 0.691
+Mulholland Drive,2001,movie,1018,Mulholland Drive,2001,0.995,ok,Return to Mulholland Drive (2003) id=669330 0.58
+My Sassy Girl,2001,movie,11178,My Sassy Girl,2001,0.957,ok,My Sassy Girl (2008) id=14197 0.699
+Mystic River,2003,movie,322,Mystic River,2003,0.996,ok,Mystic River: From Page to Screen (2003) id=1517574 0.595
+Natural Born Killers,1994,movie,241,Natural Born Killers,1994,0.985,ok,Natural Born Zombie Killers (1998) id=528346 0.511
+Nayak: The Real Hero,2001,movie,33457,Nayak: The Real Hero,2001,0.928,ok,Nayak The Real Hero (2006) id=998791 0.6
+Nefarious,2023,movie,913673,Nefarious,2023,0.953,ok,Nefarious (None) id=1647539 0.725
+Night School,2018,movie,454293,Night School,2018,0.972,ok,Night School (2016) id=390745 0.718
+Nightcrawler,2014,movie,242582,Nightcrawler,2014,1.0,ok,Nightcrawlers (2013) id=1394330 0.787
+No Country for Old Men,2007,movie,6977,No Country for Old Men,2007,1.0,ok,The Making of 'No Country for Old Men' (2008) id=1446268 0.689
+No Mercy,2010,movie,50475,No Mercy,2010,0.939,ok,No Mercy (None) id=1719701 0.725
+No Other Choice,2025,movie,639988,No Other Choice,2025,0.968,ok,No Other Choice (2026) id=1764385 0.8
+Nobody,2021,movie,615457,Nobody,2021,0.998,ok,Nobody (2022) id=1140579 0.8
+Nobody 2,2025,movie,1007734,Nobody 2,2025,0.974,ok,Nobody But You 2 (2026) id=1470918 0.618
+Norwegian Wood,2010,movie,57703,Norwegian Wood,2010,0.94,check,Norwegian Woods (2010) id=66842 0.863
+Nosferatu,2024,movie,426063,Nosferatu,2024,0.986,ok,Nosferatu (2025) id=1528448 0.811
+Now You See Me 2,2016,movie,291805,Now You See Me 2,2016,1.0,ok,
+Now You See Me: Now You Don't,2025,movie,425274,Now You See Me: Now You Don't,2025,0.973,ok,Now You See Me Now You Don't (None) id=820356 0.725
+Obsession,2026,movie,1339713,Obsession,2026,0.993,ok,Obsession (2026) id=1767527 0.85
+Ocean’s Eleven,2001,movie,161,Ocean's Eleven,2001,0.978,ok,Ocean's Eleven (1960) id=299 0.677
+Om Shanti Om,2007,movie,8079,Om Shanti Om,2007,0.949,ok,Om Shanthi Om (2015) id=365811 0.602
+Once Upon A Deadpool,2018,movie,567604,Once Upon a Deadpool,2018,0.961,ok,
+Once Upon a Time in Hollywood,2019,movie,466272,Once Upon a Time in… Hollywood,2019,1.0,ok,Once Upon a Time... in Hollywood: Behind the Scenes (2019) id=1817731 0.708
+Oppenheimer,2023,movie,872585,Oppenheimer,2023,1.0,ok,Oppenheimer (2024) id=1634345 0.8
+Original Sin,2001,movie,2057,Original Sin,2001,0.962,ok,Original Sin (None) id=928802 0.725
+Pacific Rim,2013,movie,68726,Pacific Rim,2013,1.0,ok,The Digital Artistry of Pacific Rim (2013) id=595643 0.59
+Pamali,2022,movie,976455,Pamali,2022,0.879,check,Pamali (2021) id=1261404 0.8
+Parasite,2019,movie,496243,Parasite,2019,1.0,ok,Parasites (2019) id=1493942 0.815
+Pathaan,2023,movie,864692,Pathaan,2023,0.942,ok,Pathaan II (None) id=1247526 0.619
+Pearl,2022,movie,949423,Pearl,2022,0.979,ok,Pearl (2021) id=731881 0.818
+Phir Hera Pheri,2006,movie,20359,Phir Hera Pheri,2006,0.934,ok,
+Pirates of the Caribbean: At World's End,2007,movie,285,Pirates of the Caribbean: At World's End,2007,1.0,ok,
+Pirates of the Caribbean: Dead Men Tell No Tales,2017,movie,166426,Pirates of the Caribbean: Dead Men Tell No Tales,2017,1.0,ok,"Pirates: Dead Men Tell Their Tales - The True Story of the Pirates of the Caribbean, A Documentary (2006) id=649628 0.296"
+Pirates of the Caribbean: Dead Man's Chest,2006,movie,58,Pirates of the Caribbean: Dead Man's Chest,2006,1.0,ok,According to Plan: The Harrowing and True Story of Dead Man's Chest (2006) id=1104547 0.611
+Pirates of the Caribbean: On Stranger Tides,2011,movie,1865,Pirates of the Caribbean: On Stranger Tides,2011,1.0,ok,
+Pirates of the Caribbean: The Curse of the Black Pearl,2003,movie,22,Pirates of the Caribbean: The Curse of the Black Pearl,2003,1.0,ok,An Epic at Sea: The Making of 'Pirates of the Caribbean: The Curse of the Black Pearl' (2003) id=1687059 0.732
+PK,2014,movie,297222,PK,2014,0.966,ok,China PK Queen (None) id=973429 0.725
+Planet Terror,2007,movie,1992,Planet Terror,2007,0.985,ok,Galaxy of Terror (1981) id=28893 0.464
+Pokémon Detective Pikachu,2019,movie,447404,Pokémon Detective Pikachu,2019,0.996,ok,
+Primal Fear,1996,movie,1592,Primal Fear,1996,0.986,ok,Primal Fear (2008) id=579427 0.6
+Prisoners,2013,movie,146233,Prisoners,2013,1.0,ok,Prisoners of the Sun (2013) id=241958 0.693
+Project Power,2020,movie,605116,Project Power,2020,0.981,ok,Project Power (2014) id=303181 0.6
+Prometheus,2012,movie,70981,Prometheus,2012,1.0,ok,Prometheus (2012) id=1399075 0.861
+Psycho,1960,movie,539,Psycho,1960,1.0,ok,Psycho (1998) id=11252 0.714
+Pulp Fiction,1994,movie,680,Pulp Fiction,1994,1.0,ok,Stealing Pulp Fiction (2025) id=1320083 0.463
+Pushpa: The Rise,2021,movie,690957,Pushpa: The Rise,2021,0.937,ok,
+Puss in Boots: The Last Wish,2022,movie,315162,Puss in Boots: The Last Wish,2022,0.999,ok,The Trident (2023) id=1088561 0.348
+Rampage,2018,movie,427641,Rampage,2018,0.996,ok,Rampage (2020) id=661067 0.726
+Rango,2011,movie,44896,Rango,2011,0.995,ok,Rango (1931) id=364169 0.618
+Ransom,1996,movie,3595,Ransom,1996,0.976,ok,Ransom (None) id=962308 0.736
+Aamis,2019,movie,569912,Aamis,2019,0.906,ok,
+Ready Player One,2018,movie,333339,Ready Player One,2018,1.0,ok,
+Real Steel,2011,movie,39254,Real Steel,2011,1.0,ok,Steel Is Real - The Reynolds Story (2021) id=1209033 0.2
+REC,2007,movie,8329,[REC],2007,0.989,ok,REC (None) id=1531499 0.725
+Requiem for a Dream,2000,movie,641,Requiem for a Dream,2000,1.0,ok,The Making of Requiem for a Dream (2001) id=782414 0.714
+Reservoir Dogs,1992,movie,500,Reservoir Dogs,1992,1.0,ok,Reservoir Dogs (1991) id=443129 0.888
+Resident Evil,2026,movie,1423191,Resident Evil,2026,0.974,ok,Resident Dead (2026) id=1712451 0.784
+Riders of Justice,2020,movie,663870,Riders of Justice,2020,0.965,ok,Upcoming Remake of 'Riders of Justice' (None) id=1298392 0.51
+Rigor Mortis,2013,movie,210911,Rigor Mortis,2013,0.938,ok,Rigor Mortis (2014) id=651751 0.811
+Road House,2024,movie,359410,Road House,2024,0.982,ok,Road House (1989) id=10135 0.721
+Road Trip,2000,movie,9285,Road Trip,2000,0.976,ok,Road Trip (None) id=1550058 0.725
+Robocop,2014,movie,97020,RoboCop,2014,0.992,ok,RoboCop (1987) id=5548 0.742
+Rough Night,2017,movie,397422,Rough Night,2017,0.975,ok,Rough Night (2001) id=795567 0.6
+Rowdy Rathore,2012,movie,102632,Rowdy Rathore,2012,0.929,ok,Rowdy Rathore 2 (None) id=918934 0.682
+Rush Hour,1998,movie,2109,Rush Hour,1998,0.992,ok,Rush Hour 2 (2001) id=5175 0.678
+Rush Hour 2,2001,movie,5175,Rush Hour 2,2001,0.988,ok,
+Rush Hour 3,2007,movie,5174,Rush Hour 3,2007,0.985,ok,Making Rush Hour 3 (2007) id=1443906 0.705
+Satan's Slaves 2: Communion,2022,movie,925786,Satan's Slaves 2: Communion,2022,0.922,ok,
+Scary Movie,2000,movie,4247,Scary Movie,2000,0.997,ok,Scary Movie 2 (2001) id=4248 0.89
+Scary Movie 2,2001,movie,4248,Scary Movie 2,2001,0.99,ok,The Erotic Mirror (2002) id=4238 0.426
+Scary Movie 3,2003,movie,4256,Scary Movie 3,2003,0.988,ok,Scary True Stories: The Movie (2010) id=1199124 0.333
+Scary Movie 4,2006,movie,4257,Scary Movie 4,2006,0.984,ok,The Visual Effects of 'Scary Movie 4' (2006) id=565916 0.631
+Scary Movie 5,2013,movie,4258,Scary Movie 5,2013,0.981,ok,Scary Movie 3 (2003) id=4256 0.692
+Scooby-Doo,2002,movie,9637,Scooby-Doo,2002,0.989,ok,Scooby-Doo Meets Batman (2002) id=287757 0.694
+Scott Pilgrim vs. the World,2010,movie,22538,Scott Pilgrim vs. the World,2010,0.998,ok,The Making of 'Scott Pilgrim vs. the World' (2010) id=597717 0.785
+Seven,1995,movie,807,,,pinned,ok,
+Sewu Dino,2023,movie,1052865,A Thousand Days,2023,0.909,ok,Sewu Dino: Sequence Zero (2022) id=1121962 0.537
+Shame,2011,movie,76025,Shame,2011,0.983,ok,Shame (2010) id=508855 0.834
+Shaolin Soccer,2001,movie,11770,Shaolin Soccer,2001,0.979,ok,Shaolin Soccer (None) id=1738093 0.725
+Shazam!,2019,movie,287947,Shazam!,2019,1.0,ok,Shazam (2026) id=1648500 0.6
+Shazam! Fury of the Gods,2023,movie,594767,Shazam! Fury of the Gods,2023,0.984,ok,
+Sholay,1975,movie,12259,Sholay,1975,0.945,ok,The Sholay Girl (2019) id=586776 0.435
+Shutter Island,2010,movie,11324,Shutter Island,2010,1.0,ok,"Short cuts : Martin Scorsese's ""Shutter Island"" (2026) id=1773824 0.295"
+Sicario,2015,movie,273481,Sicario,2015,1.0,ok,Sicario (1994) id=95700 0.66
+Sicario: Day of the Soldado,2018,movie,400535,Sicario: Day of the Soldado,2018,0.986,ok,
+Simmba,2018,movie,496524,Simmba,2018,0.927,ok,Simmba 2 (None) id=1468919 0.639
+Singham,2011,movie,70590,Singham,2011,0.936,ok,Singham (2019) id=619808 0.623
+Singham Returns,2014,movie,285803,Singham Returns,2014,0.931,ok,
+Sinister,2012,movie,82507,Sinister,2012,0.993,ok,Sinister (2011) id=288250 0.843
+Sinners,2025,movie,1233413,Sinners,2025,0.99,ok,Sinners (2024) id=1361920 0.8
+Sky Force,2025,movie,1143407,Sky Force,2025,0.914,ok,Sky Force (2012) id=185651 0.639
+Skyfall,2012,movie,37724,Skyfall,2012,1.0,ok,Skyfall: Shooting Bond (2013) id=1257482 0.511
+Snatch,2000,movie,107,Snatch,2000,1.0,ok,Snatch (None) id=1526887 0.725
+Snowpiercer,2013,movie,110415,Snowpiercer,2013,1.0,ok,Snowpiercer International Special Animation (2013) id=612154 0.512
+Soorarai Pottru,2020,movie,595228,Soorarai Pottru,2020,0.932,ok,Sarfira (2024) id=967344 0.209
+Spectre,2015,movie,206647,Spectre,2015,1.0,ok,Spectre (None) id=1553766 0.725
+Spider-Man: Across the Spider-Verse,2023,movie,569094,Spider-Man: Across the Spider-Verse,2023,0.999,ok,Spider-Man: Across the Spider-Verse - Creating the Ultimate Spider-Man Movie (2023) id=1412329 0.631
+Spider-Man: Brand New Day,2026,movie,969681,Spider-Man: Brand New Day,2026,0.993,ok,
+Spider-man: Far from Home,2019,movie,429617,Spider-Man: Far From Home,2019,1.0,ok,
+Spider-Man: Homecoming,2017,movie,315635,Spider-Man: Homecoming,2017,1.0,ok,A Fan's Guide to Spider-Man Homecoming (2017) id=626329 0.723
+Spider-Man: No Way Home,2021,movie,634649,Spider-Man: No Way Home,2021,1.0,ok,Spider-Man: All Roads Lead to No Way Home (2022) id=961651 0.701
+Split,2016,movie,381288,,,pinned,ok,
+Spy,2015,movie,238713,Spy,2015,0.993,ok,The Spy (2019) id=616558 0.674
+Straight Outta Compton,2015,movie,277216,Straight Outta Compton,2015,0.986,ok,"Straight Outta Compton, Berkshire (2019) id=1633834 0.489"
+Suicide Squad,2016,movie,297761,Suicide Squad,2016,1.0,ok,The Suicide Squad (2021) id=436969 0.75
+Super 30,2019,movie,534075,Super 30,2019,0.932,ok,Super Size Me (2004) id=9372 0.466
+Superbad,2007,movie,8363,Superbad,2007,0.997,ok,Superbadazz (2008) id=238955 0.723
+Superhero Movie,2008,movie,11918,Superhero Movie,2008,0.975,ok,Ranveer Singh Superhero Movie (None) id=1416712 0.534
+Superman,2025,movie,1061474,Superman,2025,0.991,ok,Superman (2025) id=1554871 0.85
+Sympathy for the Devil,2023,movie,1030987,Sympathy for the Devil,2023,0.946,ok,Sympathy For The Devil (2023) id=1245642 0.85
+Tag,2018,movie,455980,Tag,2018,0.983,ok,TAG (2017) id=468388 0.8
+Talk to Me,2022,movie,1008042,,,pinned,ok,
+Taxi,2004,movie,11045,Taxi,2004,0.966,ok,Taxi 3 (2003) id=2334 0.801
+Taxi Driver,1976,movie,103,Taxi Driver,1976,1.0,ok,Taxi Driver (1976) id=612176 0.879
+Ted,2012,movie,72105,Ted,2012,1.0,ok,Ted (2004) id=1253447 0.618
+Ted 2,2015,movie,214756,Ted 2,2015,0.997,ok,"Tad, the Lost Explorer, and the Secret of King Midas (2017) id=452773 0.312"
+Tenet,2020,movie,577922,Tenet,2020,1.0,ok,Teneta (2023) id=1090105 0.545
+Terrified,2017,movie,489430,Terrified,2018,0.911,ok,Terrified (None) id=1665534 0.725
+The 40-Year-Old Virgin,2005,movie,6957,The 40 Year-Old Virgin,2005,0.995,ok,
+The 8th Night,2021,movie,604360,The 8th Night,2021,0.934,ok,
+The Accountant,2016,movie,302946,The Accountant,2016,0.996,ok,The Accountants (2016) id=721323 0.821
+The Age of Spin: Dave Chappelle Live at the Hollywood Palladium,2017,standup,444705,Dave Chappelle: The Age of Spin,2017,0.657,check,
+The Animal,2001,movie,11090,The Animal,2001,0.968,ok,The Big Animal (2000) id=89823 0.705
+The Bad Guys,2022,movie,629542,The Bad Guys,2022,0.979,ok,The Bad Guys 3 (None) id=1597076 0.658
+The Batman,2022,movie,414906,The Batman,2022,1.0,ok,Equipo Batman (2022) id=1473237 0.629
+The Batman vs. Dracula,2005,movie,20077,The Batman vs. Dracula,2005,0.949,ok,
+The Beekeeper,2024,movie,866398,The Beekeeper,2024,0.988,ok,The Beekeeper (1986) id=48210 0.671
+The Book Thief,2013,movie,203833,The Book Thief,2013,0.987,ok,The Thief and the Book (1914) id=1392592 0.226
+The Boy in the Striped Pajamas,2008,movie,14574,The Boy in the Striped Pyjamas,2008,0.973,ok,
+The Brothers Grimsby,2016,movie,267193,Grimsby,2016,0.744,check,
+The Comebacks,2007,movie,10759,The Comebacks,2007,0.934,ok,
+The Concubine,2012,movie,122126,The Concubine,2012,0.928,ok,The Concubine (2025) id=1318370 0.632
+The Curious Case of Benjamin Button,2008,movie,4922,The Curious Case of Benjamin Button,2008,1.0,ok,
+The Curse of La Llorona,2019,movie,480414,The Curse of La Llorona,2019,0.979,ok,The Curse of the Crying Woman (1963) id=62932 0.414
+The Da Vinci Code,2006,movie,591,The Da Vinci Code,2006,1.0,ok,The Real Da Vinci Code (2005) id=20137 0.755
+The Darjeeling Limited,2007,movie,4538,The Darjeeling Limited,2007,0.986,ok,The Making of 'The Darjeeling Limited' (2010) id=708402 0.45
+The Dark Knight,2008,movie,155,The Dark Knight,2008,1.0,ok,Dark Nemesis (2011) id=72003 0.64
+The Dark Knight Rises,2012,movie,49026,The Dark Knight Rises,2012,1.0,ok,The Fire Rises: The Creation and Impact of The Dark Knight Trilogy (2013) id=243238 0.471
+The Departed,2006,movie,1422,The Departed,2006,1.0,ok,The Departed (None) id=1667583 0.725
+The Devil's Advocate,1997,movie,1813,The Devil's Advocate,1997,0.995,ok,The Devil's Advocate (1977) id=295385 0.623
+The Disaster Artist,2017,movie,371638,The Disaster Artist,2017,0.985,ok,
+The Equalizer,2014,movie,156022,The Equalizer,2014,1.0,ok,The Equalizer (2016) id=1227803 0.7
+The Equalizer 2,2018,movie,345887,The Equalizer 2,2018,0.992,ok,
+The Equalizer 3,2023,movie,926393,The Equalizer 3,2023,0.985,ok,
+The Fall Guy,2024,movie,746036,The Fall Guy,2024,0.986,ok,The Fall Guy (1921) id=175402 0.626
+The Fantastic Four: First Steps,2025,movie,617126,The Fantastic 4: First Steps,2025,0.924,ok,Marvel Studios' The Fantastic Four: First Steps - World Premiere (2025) id=1516738 0.665
+The Flash,2023,movie,298618,The Flash,2023,0.99,ok,The Flash (2022) id=1401184 0.818
+"The Gangster, the Cop, the Devil",2019,movie,581528,"The Gangster, the Cop, the Devil",2019,0.97,ok,"The Gangster, the Cop, the Devil (None) id=1820492 0.725"
+The Gentlemen,2019,movie,522627,The Gentlemen,2020,0.944,ok,The Gentlemen (2025) id=1489674 0.644
+The Girl Next Door,2004,movie,10591,The Girl Next Door,2004,0.986,ok,The Girl Next Door (None) id=814461 0.725
+The Girl on the Train,2016,movie,346685,The Girl on the Train,2016,0.992,ok,The Girl on the Train (2014) id=241261 0.764
+The Girl with the Dragon Tattoo,2011,movie,65754,The Girl with the Dragon Tattoo,2011,0.996,ok,The Girl with the Dragon Tattoo (2009) id=15472 0.832
+The Godfather,1972,movie,238,The Godfather,1972,1.0,ok,The Godfather's Friend (1972) id=260892 0.673
+The Godfather Part II,1974,movie,240,The Godfather Part II,1974,1.0,ok,The Godfather Part III (1990) id=242 0.727
+The Godfather Part III,1990,movie,242,The Godfather Part III,1990,0.995,ok,
+"The Good, the Bad and the Ugly",1966,movie,429,"The Good, the Bad and the Ugly",1966,1.0,ok,"The Good, the Bad and the Ugly (2015) id=1122459 0.611"
+The Great Dictator,1940,movie,914,The Great Dictator,1940,0.985,ok,Chaplin Today: The Great Dictator (2003) id=289927 0.401
+The Hangover,2009,movie,18785,The Hangover,2009,1.0,ok,The Hangover Part II (2011) id=45243 0.65
+The Hangover Part II,2011,movie,45243,The Hangover Part II,2011,1.0,ok,The Hangover Part III (2013) id=109439 0.831
+The Hangover Part III,2013,movie,109439,The Hangover Part III,2013,0.999,ok,
+The Hateful Eight,2015,movie,273248,The Hateful Eight,2015,1.0,ok,Short Cuts: Quentin Tarantino's The Hateful Eight (None) id=1209854 0.392
+The Hitman's Bodyguard,2017,movie,390043,The Hitman's Bodyguard,2017,0.994,ok,Hitman's Wife's Bodyguard (2021) id=522931 0.631
+The Hot Chick,2002,movie,11852,The Hot Chick,2002,0.976,ok,Deep Fried Gold: The Nashville Hot Chicken Movement (2019) id=688064 0.194
+The Imitation Game,2014,movie,205596,The Imitation Game,2014,1.0,ok,The Imitation Game (1980) id=324555 0.634
+The Incredible Hulk,2008,movie,1724,The Incredible Hulk,2008,1.0,ok,The Incredible Hulk (1977) id=65294 0.684
+The Informer,2019,movie,466081,The Informer,2019,0.963,ok,The Informer (1935) id=43896 0.68
+The Interview,2014,movie,228967,The Interview,2014,0.993,ok,The Interview (2015) id=982131 0.8
+The Invention of Lying,2009,movie,23082,The Invention of Lying,2009,0.977,ok,"This Side of the Truth, A Truly 'Honest' Making of The Invention of Lying (2010) id=684748 0.468"
+The Irishman,2019,movie,398978,The Irishman,2019,0.996,ok,The Irishman: In Conversation (2019) id=651724 0.628
+The Italian Job,2003,movie,9654,The Italian Job,2003,0.992,ok,The Italian Job (1969) id=10536 0.711
+The Killer,2023,movie,800158,The Killer,2023,0.981,check,The Killer (2024) id=970347 0.905
+The King's Man,2021,movie,476669,The King's Man,2021,0.99,ok,Iron Mask: The Sun King's Secret Prisoner (2021) id=900615 0.471
+The League of Extraordinary Gentlemen,2003,movie,8698,The League of Extraordinary Gentlemen,2003,0.987,ok,The League of Extraordinary Gentlemen (None) id=1807150 0.725
+The Lighthouse,2019,movie,503919,The Lighthouse,2019,0.991,ok,The Lighthouse (2019) id=1021772 0.85
+The Lord of the Rings: The Fellowship of the Ring,2001,movie,120,The Lord of the Rings: The Fellowship of the Ring,2001,1.0,ok,Beyond the Movie: The Fellowship of the Ring (2001) id=192349 0.782
+The Lord of the Rings: The Return of the King,2003,movie,122,The Lord of the Rings: The Return of the King,2003,1.0,ok,Beyond the Movie: The Return of the King (2003) id=218166 0.766
+The Lord of the Rings: The Two Towers,2002,movie,121,The Lord of the Rings: The Two Towers,2002,1.0,ok,The Making of 'The Two Towers' (2006) id=622236 0.426
+The Machinist,2004,movie,4553,The Machinist,2004,0.993,ok,The Machinist ... Breaking the Rules (2005) id=413339 0.521
+The Magnificent Seven,2016,movie,333484,The Magnificent Seven,2016,0.993,ok,The Magnificent Seven (1960) id=966 0.725
+The Man from U.N.C.L.E.,2015,movie,203801,The Man from U.N.C.L.E.,2015,0.995,ok,The Return of the Man from U.N.C.L.E.: The Fifteen Years Later Affair (1983) id=94116 0.318
+The Matrix,1999,movie,603,The Matrix,1999,1.0,ok,The Matrix (None) id=1502836 0.725
+The Matrix Resurrections,2021,movie,624860,The Matrix Resurrections,2021,0.994,ok,
+The Medium,2021,movie,745881,The Medium,2021,0.959,ok,The Medium (None) id=1522612 0.725
+The Menu,2022,movie,593643,The Menu,2022,0.994,ok,The Menu (2023) id=1277840 0.8
+The Mule,2018,movie,504172,The Mule,2018,0.99,ok,The Mules (2018) id=558585 0.806
+The Nice Guys,2016,movie,290250,The Nice Guys,2016,0.998,ok,
+The Ninth Gate,1999,movie,622,The Ninth Gate,1999,0.983,ok,
+The Other Guys,2010,movie,27581,The Other Guys,2010,0.988,ok,Some Other Guys: The Story of the Big Three (2017) id=793279 0.231
+The Pianist,2002,movie,423,The Pianist,2002,1.0,ok,The Piano Teacher (2001) id=1791 0.784
+The Pope's Exorcist,2023,movie,758323,The Pope's Exorcist,2023,0.982,ok,The Pope's Exorcist 2 (None) id=1285237 0.688
+The Prestige,2006,movie,1124,The Prestige,2006,1.0,ok,Death's Glamour (2007) id=276897 0.556
+The Queen of Black Magic,2019,movie,590593,The Queen of Black Magic,2019,0.925,ok,The Queen of Black Magic (1981) id=40031 0.651
+The Ring,2002,movie,565,The Ring,2002,0.994,ok,The Ring (None) id=1653695 0.725
+The Road to El Dorado,2000,movie,10501,The Road to El Dorado,2000,0.986,ok,A Brush with Mr. Porter on the Road to El Dorado (1981) id=756305 0.33
+The Shawshank Redemption,1994,movie,278,The Shawshank Redemption,1994,1.0,ok,The East Jaunty Redemption (2025) id=1490289 0.4
+The Sheep Detectives,2026,movie,1301421,The Sheep Detectives,2026,0.973,ok,
+The Silence of the Lambs,1991,movie,274,The Silence of the Lambs,1991,1.0,ok,The Making of 'The Silence of the Lambs' (1991) id=692291 0.739
+The Social Network,2010,movie,37799,The Social Network,2010,1.0,ok,The Real Social Network (2012) id=95599 0.632
+The Substance,2024,movie,933260,The Substance,2024,0.994,ok,The Substance of Days (2022) id=1054330 0.533
+The Suicide Squad,2021,movie,436969,The Suicide Squad,2021,1.0,ok,Hustler Squad (1976) id=98097 0.407
+The Town,2010,movie,23168,The Town,2010,0.992,ok,The Town (1944) id=266491 0.623
+The Unbearable Weight of Massive Talent,2022,movie,648579,The Unbearable Weight of Massive Talent,2022,0.979,ok,
+The Usual Suspects,1995,movie,629,The Usual Suspects,1995,1.0,ok,FIP The Usual Suspects (2005) id=990589 0.467
+The Wailing,2016,movie,293670,The Wailing,2016,0.976,ok,The Wailing (2024) id=1299372 0.681
+The Witch,2015,movie,310131,,,pinned,ok,
+The Wolf of Wall Street,2013,movie,106646,The Wolf of Wall Street,2013,1.0,ok,The Wolf of Wall Street (1929) id=423766 0.626
+Thor: Love and Thunder,2022,movie,616037,Thor: Love and Thunder,2022,0.999,ok,Marvel Studios Assembled: The Making of Thor: Love and Thunder (2022) id=1015595 0.626
+Thor: Ragnarok,2017,movie,284053,Thor: Ragnarok,2017,1.0,ok,
+Thunderbolts,2025,movie,986056,Thunderbolts*,2025,0.986,ok,Thunderbolts of Fate (1919) id=1665244 0.468
+Tomorrowland: A World Beyond,2015,movie,158852,Tomorrowland,2015,0.765,check,
+Training Day,2001,movie,2034,Training Day,2001,0.994,ok,Training Day (2026) id=1649226 0.611
+Trainspotting,1996,movie,627,Trainspotting,1996,1.0,ok,T2 Trainspotting (2017) id=180863 0.671
+Transformers,2007,movie,1858,Transformers,2007,1.0,ok,Transformers: Beginnings (2007) id=25565 0.753
+Transformers One,2024,movie,698687,Transformers One,2024,0.973,ok,Transformers (2007) id=1858 0.664
+Transformers: Age of Extinction,2014,movie,91314,Transformers: Age of Extinction,2014,0.998,ok,
+Transformers: Dark of the Moon,2011,movie,38356,Transformers: Dark of the Moon,2011,0.999,ok,
+Transformers: Revenge of the Fallen,2009,movie,8373,Transformers: Revenge of the Fallen,2009,0.999,ok,
+Transformers: The Last Knight,2017,movie,335988,Transformers: The Last Knight,2017,0.994,ok,
+Tropic Thunder,2008,movie,7446,Tropic Thunder,2008,0.995,ok,Tropic Thunder: Rain of Madness (2008) id=36131 0.7
+True Grit,2010,movie,44264,True Grit,2010,0.992,ok,True Grit (1969) id=17529 0.711
+Tumbbad,2018,movie,538858,Tumbbad,2018,0.947,ok,Tumbbad III (None) id=1696470 0.592
+Turning Red,2022,movie,508947,Turning Red,2022,0.992,ok,Embrace the Panda: Making Turning Red (2022) id=940075 0.592
+Unbreakable,2000,movie,9741,Unbreakable,2000,1.0,ok,Unbreakable (None) id=1119827 0.725
+Uncharted,2022,movie,335787,Uncharted,2022,0.995,ok,Uncharted (2023) id=1122353 0.8
+Uncut Gems,2019,movie,473033,Uncut Gems,2019,0.991,ok,Money on the Street: The Making of Uncut Gems (2020) id=682184 0.44
+Upgrade,2018,movie,500664,Upgrade,2018,0.99,ok,Upgraded (2024) id=1014590 0.674
+Vampires Suck,2010,movie,40264,Vampires Suck,2010,0.968,ok,
+Venom,2018,movie,335983,Venom,2018,1.0,ok,Venom (None) id=835490 0.748
+Vice,2018,movie,429197,Vice,2018,0.984,ok,Vice (2018) id=955671 0.85
+Vikram,2022,movie,743563,Vikram,2022,0.936,ok,Vikram Vedha (2022) id=851783 0.714
+Vikram Vedha,2017,movie,432139,Vikram Vedha,2017,0.94,ok,Vikram Vedha (2022) id=851783 0.664
+Wake Up Dead Man: A Knives Out Mystery,2025,movie,812583,Wake Up Dead Man: A Knives Out Mystery,2025,0.981,ok,
+Wanted,2008,movie,8909,Wanted,2008,0.996,ok,Wanted (2009) id=22717 0.88
+War Dogs,2016,movie,308266,War Dogs,2016,0.991,ok,War Dogs (1942) id=390168 0.634
+War Machine,2017,movie,354287,War Machine,2017,0.967,ok,War Machine (2017) id=1786766 0.85
+Watchmen,2009,movie,13183,Watchmen,2009,1.0,ok,Watchmen (2001) id=343072 0.639
+Welcome,2007,movie,20294,Welcome,2007,0.936,check,Welcome (2007) id=145587 0.889
+What We Do in the Shadows,2014,movie,246741,What We Do in the Shadows,2014,0.986,ok,What We Do in the Shadows: Interviews with Some Vampires (2005) id=411354 0.444
+When Evil Lurks,2023,movie,744857,When Evil Lurks,2023,0.97,ok,When Evil Lurks 2 (None) id=1502876 0.688
+Whiplash,2014,movie,244786,Whiplash,2014,1.0,ok,Whiplash (2013) id=367412 0.899
+Wonder Woman,2017,movie,297762,Wonder Woman,2017,1.0,ok,Wonder Woman (2009) id=15359 0.705
+Wonder Woman 1984,2020,movie,464052,Wonder Woman 1984,2020,0.999,ok,
+Wrath of Man,2021,movie,637649,Wrath of Man,2021,0.993,ok,Star Trek II: The Wrath of Khan (1982) id=154 0.44
+Wrath of the Titans,2012,movie,57165,Wrath of the Titans,2012,0.988,ok,Wrath of the Titans: ARGOS (2024) id=1280003 0.518
+X,2022,movie,760104,X,2022,0.986,ok,The Cursed Sanctuary X (2021) id=950282 0.832
+Zack and Miri Make a Porno,2008,movie,10358,Zack and Miri Make a Porno,2008,0.979,ok,Popcorn Porn: Watching 'Zack and Miri Make a Porno' (2009) id=66830 0.672
+Zodiac,2007,movie,1949,Zodiac,2007,1.0,ok,The Zodiac (2005) id=11345 0.78
+Zombieland,2009,movie,19908,Zombieland,2009,1.0,ok,Zombieland (2024) id=1579547 0.6
+Zombieland: Double Tap,2019,movie,338967,Zombieland: Double Tap,2019,0.993,ok,

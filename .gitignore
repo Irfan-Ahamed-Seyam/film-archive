@@ -1,0 +1,15 @@
+# secrets
+.env
+.dev.vars
+*.local
+
+# regenerable pipeline artefacts (raw TMDB responses, full-size source posters)
+data/cache/
+data/posters/
+__pycache__/
+
+# node / build output
+node_modules/
+dist/
+.astro/
+.wrangler/
