@@ -62,9 +62,8 @@ a { color: inherit; text-decoration: none; }
 }
 .grain {
   position: fixed; inset: -8%; z-index: 91; pointer-events: none;
-  opacity: .09; will-change: transform;
+  opacity: .09;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 0.9s steps(6) infinite;
 }
 @keyframes grain {
   0% { transform: translate(0, 0); } 20% { transform: translate(-2%, 1.5%); }
@@ -140,14 +139,12 @@ header.top {
   padding: 22px var(--gutter);
   position: absolute; left: 0; right: 0; top: 0; z-index: 20;
 }
-.wordmark { display: flex; flex-direction: column; line-height: 1; gap: 6px; }
-.wordmark b {
-  font-family: var(--f-display); font-weight: 500;
-  font-size: 20px; letter-spacing: .34em; text-transform: uppercase;
-  background: linear-gradient(180deg, var(--brass-hi), var(--brass) 55%, var(--brass-lo));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.wordmark span { font-family: var(--f-text); font-style: italic; font-size: 14px; color: var(--ivory-dim); letter-spacing: .04em; }
+.home-mark { display: inline-flex; color: var(--brass); transition: color .3s, transform .8s var(--ease-out); }
+.home-mark:hover { color: var(--brass-hi); transform: rotate(120deg); }
+.home-mark:focus-visible { outline: 1px solid var(--brass-hi); outline-offset: 4px; border-radius: 50%; }
+nav.links { align-items: center; }
+nav.links a.nav-cta { color: var(--velvet); background: var(--brass); padding: 7px 14px; border-radius: 999px; }
+nav.links a.nav-cta:hover { background: var(--brass-hi); color: var(--velvet); }
 nav.links { display: flex; gap: 28px; margin-left: auto; }
 nav.links a { color: var(--ivory-dim); transition: color .3s; }
 nav.links a:hover { color: var(--brass-hi); }
@@ -239,8 +236,6 @@ footer.foot img { height: 12px; display: inline-block; vertical-align: middle; o
   nav.links a { flex: none; }
 }
 @media (max-width: 560px) {
-  .wordmark b { font-size: 15px; letter-spacing: .26em; }
-  .wordmark span { font-size: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

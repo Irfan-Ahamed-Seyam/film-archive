@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Piece from '../../components/Piece.astro';
-import { films, TOTAL, catNo, runtime, language, country, seeded, type Film, SITE_NAME } from '../../lib/films';
+import { films, TOTAL, catNo, runtime, language, country, seeded, type Film } from '../../lib/films';
 
 export function getStaticPaths() {
   return films.map((film) => ({ params: { slug: film.slug }, props: { film } }));
@@ -64,7 +64,7 @@ const fields: [string, string][] = [
 
       <article class="card" aria-label="Index card">
         <div class="card-head">
-          <span class="smallcaps">{SITE_NAME} · Index card</span>
+          <span class="smallcaps">Index card</span>
           <span class="typewriter catno" data-type={`${catNo(f.no)} / ${String(TOTAL).padStart(4, '0')}`}>{catNo(f.no)} / {String(TOTAL).padStart(4, '0')}</span>
         </div>
 
@@ -294,7 +294,7 @@ const fields: [string, string][] = [
     if (!r.ok || !r.data.count) return;
     const names = r.data.names.length ? r.data.names : ['a visitor'];
     const extra = r.data.count - names.length;
-    el.innerHTML = `<small>Recommended by</small>${names.map(esc).join(', ')}${extra > 0 ? ` &amp; ${extra} more` : ''}`;
+    el.innerHTML = `<small>Suggested by</small>${names.map(esc).join(', ')}${extra > 0 ? ` &amp; ${extra} more` : ''}`;
     el.hidden = false;
     if (!reduced()) gsap.fromTo(el, { scale: 2.2, opacity: 0 }, { scale: 1, opacity: .85, duration: .25, ease: 'power4.in', delay: 1.4 });
   }

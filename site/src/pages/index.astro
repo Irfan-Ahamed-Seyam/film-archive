@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Piece from '../components/Piece.astro';
-import { films, TOTAL, boxSets, seeded, roman, SITE_NAME } from '../lib/films';
+import { films, TOTAL, boxSets, seeded, roman, HOME_TITLE } from '../lib/films';
 
 // ---- the drifting wall: a stable shuffle of the movie posters ----------
 const rand = seeded(477);
@@ -50,7 +50,7 @@ const searchText = (f: typeof films[number]) =>
       <div class="wall-shade"></div>
 
       <div class="np-pos">
-        <h1 class="visually-hidden">{SITE_NAME}: a private film collection of {TOTAL} titles</h1>
+        <h1 class="visually-hidden">{HOME_TITLE}: {TOTAL} titles</h1>
         <a class="board" id="board" href="#" data-picks={JSON.stringify(picks)} aria-live="polite">
           <span class="board-row title" data-len="18"></span>
           <span class="board-row title" data-len="18"></span>
@@ -302,6 +302,7 @@ const searchText = (f: typeof films[number]) =>
     gap: 52px 34px;
   }
   .grid .cell[hidden] { display: none; }
+  .grid .cell { content-visibility: auto; contain-intrinsic-size: auto 178px auto 360px; }
   .empty { text-align: center; font-style: italic; color: var(--ivory-dim); font-size: 22px; margin: 60px 0; }
 
   @media (max-width: 900px) {
@@ -391,16 +392,20 @@ const searchText = (f: typeof films[number]) =>
     ctx = gsap.context(() => {
       const still = reduced();
 
-      // ---- drifting columns ----
+      // ---- drifting columns (paused whenever the wall is off screen) ----
+      const drifts: gsap.core.Tween[] = [];
       document.querySelectorAll<HTMLElement>('.wall-col').forEach((col) => {
         const track = col.querySelector('.wall-track') as HTMLElement;
         const up = col.dataset.dir === 'up';
         const speed = parseFloat(col.dataset.speed || '1');
         if (still) return;
         const tw = gsap.fromTo(track, { yPercent: up ? 0 : -50 }, { yPercent: up ? -50 : 0, duration: 140 / speed, ease: 'none', repeat: -1 });
+        drifts.push(tw);
         col.addEventListener('pointerenter', () => gsap.to(tw, { timeScale: .12, duration: 1.2, ease: 'power2.out' }));
         col.addEventListener('pointerleave', () => gsap.to(tw, { timeScale: 1, duration: 1.6, ease: 'power2.inOut' }));
       });
+      const wallIO = new IntersectionObserver(([e]) => drifts.forEach((t) => (e.isIntersecting ? t.play() : t.pause())));
+      wallIO.observe(wall);
       wall.addEventListener('pointerover', (e) => {
         const item = (e.target as HTMLElement).closest('.wall-item') as HTMLElement | null;
         if (item) setGlow(item.dataset.glow);
@@ -508,7 +513,7 @@ const searchText = (f: typeof films[number]) =>
       document.querySelector('.chips.decades')!.addEventListener('click', pick('decade'));
       q.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(apply, 220); });
 
-      // arriving with ?q=… (e.g. from a name in the Ledger): pre-fill the search
+      // arriving with ?q=… (e.g. from a name on the Stats page): pre-fill the search
       const preset = new URLSearchParams(location.search).get('q');
       if (preset) {
         q.value = preset;

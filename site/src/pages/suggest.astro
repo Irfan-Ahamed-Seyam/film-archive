@@ -2,19 +2,19 @@
 import Base from '../layouts/Base.astro';
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x00000000000000000000AA';
 ---
-<Base title="Requests" description="Recommend a film to the archive. If it makes the watchlist, your name goes with it.">
+<Base title="Suggest a film" description="Suggest a film for me to watch. If it makes the watchlist, your name goes with it.">
   <main class="req-page" data-sitekey={siteKey}>
     <div class="section-head">
       <div class="ornament"><span class="smallcaps">Leave a note</span></div>
-      <h1 class="page-title">Requests</h1>
-      <p>Recommend a film. If it makes the watchlist, your name goes with it.</p>
+      <h1 class="page-title">Suggest a film</h1>
+      <p>Something I should see? If it makes the watchlist, your name goes with it.</p>
     </div>
 
-    <!-- ============ the request slip ============ -->
+    <!-- ============ the suggestion slip ============ -->
     <div class="slip-stage">
       <form class="req-slip" id="slip" autocomplete="off" novalidate>
         <div class="slip-head">
-          <span class="smallcaps">Request slip</span>
+          <span class="smallcaps">Suggestion slip</span>
           <span class="typewriter slip-no" id="slip-no">Nº ----</span>
         </div>
 
@@ -42,15 +42,15 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x0000000000000000
         </div>
         <p class="slip-msg" id="slip-msg" role="status" aria-live="polite"></p>
       </form>
-      <div class="slot" aria-hidden="true"><span class="smallcaps">Requests</span></div>
+      <div class="slot" aria-hidden="true"><span class="smallcaps">Suggestions</span></div>
     </div>
 
     <!-- ============ the board ============ -->
     <section class="req-board">
       <div class="section-head">
         <div class="ornament"><span class="smallcaps">Pinned up</span></div>
-        <h2>On the board</h2>
-        <p id="board-sub">Second a request if you'd like to see it watched too.</p>
+        <h2>Suggested so far</h2>
+        <p id="board-sub">Want one of these watched too? Second it.</p>
       </div>
       <div class="pins" id="pins"><p class="loading typewriter">Fetching the board…</p></div>
     </section>
@@ -109,6 +109,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x0000000000000000
   .results .y { font-family: var(--f-type); font-size: 13px; color: #6b5a44; margin-left: 6px; }
   .results .tag { font-family: var(--f-type); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #8a2a22; white-space: nowrap; }
   .results .empty-r { display: block; padding: 10px; font-style: italic; color: #6b5a44; cursor: default; }
+  .chosen[hidden] { display: none; }
   .chosen { display: grid; grid-template-columns: 46px 1fr auto; gap: 14px; align-items: center; padding: 10px 0; }
   .chosen img { width: 46px; height: 69px; object-fit: cover; box-shadow: 0 6px 12px -4px rgba(0,0,0,.5); }
   .chosen b { font-family: var(--f-display); font-weight: 600; font-size: 19px; color: #1d140e; display: block; }
@@ -118,7 +119,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x0000000000000000
   .chosen .hint a { text-decoration: underline; }
 
   .slip-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 18px; }
-  .ts { min-height: 65px; }
+  .ts:empty { display: none; }
   .send {
     all: unset; cursor: pointer; padding: 12px 22px;
     font-family: var(--f-display); text-transform: uppercase; letter-spacing: .2em; font-size: 12px; font-weight: 600;
@@ -207,21 +208,20 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x0000000000000000
     const q = $<HTMLInputElement>('film-q'), list = $<HTMLUListElement>('film-results'), chosenEl = $('chosen');
     const who = $<HTMLInputElement>('who'), why = $<HTMLInputElement>('why');
     const send = $<HTMLButtonElement>('send'), msg = $('slip-msg'), slip = $('slip');
-    let hits: SearchHit[] = [], active = -1, chosen: SearchHit | null = null, token = '', widget: string | null = null;
+    let hits: SearchHit[] = [], active = -1, chosen: SearchHit | null = null, token = '', widget: string | null = null, waiting = false;
     let mine = new Set<number>();
 
     $('slip-no').textContent = `Nº ${String(Math.floor(Math.random() * 9000) + 1000)}`;
-    try { who.value = localStorage.getItem('archive:name') ?? ''; } catch {}
 
     const say = (text: string, good = false) => { msg.textContent = text; msg.classList.toggle('good', good); };
-    const ready = () => { send.disabled = !(chosen && token && chosen.state !== 'watched'); };
+    const ready = () => { send.disabled = !(chosen && chosen.state !== 'watched'); };
 
     // ---- Turnstile ("are you human") ----
     const mountTurnstile = () => {
       if (!window.turnstile) { setTimeout(mountTurnstile, 200); return; }
       widget = window.turnstile.render('#ts', {
-        sitekey: page.dataset.sitekey, theme: 'light', size: 'flexible',
-        callback: (t: string) => { token = t; ready(); },
+        sitekey: page.dataset.sitekey, theme: 'light', size: 'flexible', appearance: 'interaction-only',
+        callback: (t: string) => { token = t; ready(); if (waiting) { waiting = false; slip.requestSubmit(); } },
         'expired-callback': () => { token = ''; ready(); },
         'error-callback': () => { token = ''; ready(); say('The human check failed to load. Refresh the page to try again.'); },
       });
@@ -229,7 +229,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x0000000000000000
     mountTurnstile();
 
     // ---- film search ----
-    const tag = (h: SearchHit) => h.state === 'watched' ? 'in the collection' : h.state === 'watchlist' ? 'on the watchlist' : h.state === 'requested' ? 'already requested' : '';
+    const tag = (h: SearchHit) => h.state === 'watched' ? 'in the collection' : h.state === 'watchlist' ? 'on the watchlist' : h.state === 'requested' ? 'already suggested' : '';
     const render = () => {
       list.innerHTML = hits.length
         ? hits.map((h, i) => `<li role="option" id="opt-${i}" aria-selected="${i === active}" data-i="${i}">
@@ -265,7 +265,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x0000000000000000
       chosen = h; close();
       q.hidden = true; chosenEl.hidden = false;
       const hint = h.state === 'watched' ? `Already watched. <a href="/film/${esc(h.slug)}/">See its card</a>.`
-        : h.state === 'requested' ? 'Already on the board. Sending it will second it.'
+        : h.state === 'requested' ? 'Already suggested. Sending it will second it.'
         : h.state === 'watchlist' ? 'Already on the watchlist. Sending it adds your name.' : '';
       chosenEl.innerHTML = `${h.poster ? `<img src="${esc(h.poster)}" alt="">` : '<span></span>'}
         <span><b>${esc(h.title)}</b><span class="y">${h.year ?? ''}</span>${hint ? `<span class="hint">${hint}</span>` : ''}</span>
@@ -279,18 +279,19 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x0000000000000000
     slip.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!chosen || send.disabled) return;
+      // the human check may still be running: send automatically once it finishes
+      if (!token) { waiting = true; send.disabled = true; say('One moment, checking you’re human…'); return; }
       send.disabled = true; say('Sending…');
       const r = await api<{ ok: boolean; seconded: boolean; state: string }>('recommend', {
         json: { tmdb_id: chosen.id, name: who.value, note: why.value, token },
       });
       if (widget && window.turnstile) { window.turnstile.reset(widget); token = ''; }
       if (!r.ok) { say(r.data.error ?? 'Something went wrong.'); ready(); return; }
-      try { localStorage.setItem('archive:name', who.value.trim()); } catch {}
       const title = chosen.title;
       const done = () => {
-        chosen = null; chosenEl.hidden = true; q.hidden = false; q.value = ''; why.value = '';
+        chosen = null; chosenEl.hidden = true; chosenEl.innerHTML = ''; q.hidden = false; q.value = ''; why.value = ''; who.value = '';
         $('slip-no').textContent = `Nº ${String(Math.floor(Math.random() * 9000) + 1000)}`;
-        say(r.data.seconded ? `Seconded “${title}”. Thank you!` : `“${title}” is on the board. Thank you!`, true);
+        say(r.data.seconded ? `Seconded “${title}”. Thank you!` : `“${title}” is suggested. Thank you!`, true);
         ready(); loadBoard(r.data.state === 'requested' ? chosenIdForFlash : null);
       };
       const chosenIdForFlash = chosen.id;
@@ -328,7 +329,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x0000000000000000
       mine = new Set(r.data.mine);
       pins.innerHTML = r.data.requests.length
         ? r.data.requests.map(pin).join('')
-        : '<p class="none">Nothing pinned up yet. Be the first to recommend something.</p>';
+        : '<p class="none">Nothing suggested yet. Be the first.</p>';
       if (!still) {
         const fresh = flash ? pins.querySelector(`.pin[data-id="${flash}"]`) : null;
         if (fresh) gsap.from(fresh, { y: -120, rotation: 12, opacity: 0, duration: .8, ease: 'back.out(1.4)' });

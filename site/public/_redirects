@@ -1,0 +1,6 @@
+/requests/  /suggest/    301
+/requests   /suggest/    301
+/coming/    /watchlist/  301
+/coming     /watchlist/  301
+/ledger/    /stats/      301
+/ledger     /stats/      301

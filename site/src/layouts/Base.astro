@@ -1,11 +1,11 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
-import { SITE_NAME, SITE_LINE } from '../lib/films';
+import { HOME_TITLE } from '../lib/films';
 
 interface Props { title?: string; description?: string; glow?: string; home?: boolean }
-const { title, description = SITE_LINE, glow, home = false } = Astro.props;
-const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} · ${SITE_LINE}`;
+const { title, description = HOME_TITLE, glow, home = false } = Astro.props;
+const fullTitle = title ?? HOME_TITLE;
 ---
 <html lang="en">
   <head>
@@ -31,16 +31,22 @@ const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} · ${SITE_L
     <div class="leak" id="leak" transition:persist="leak"></div>
 
     <header class="top">
-      <a href="/" class="wordmark" aria-label={`${SITE_NAME}, home`}>
-        <b>{SITE_NAME}</b>
-        <span>{SITE_LINE}</span>
+      <a href="/" class="home-mark" aria-label="Home">
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+          <circle cx="17" cy="17" r="15.5" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="17" cy="17" r="2.4" fill="currentColor"/>
+          <circle cx="17" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.1"/>
+          <circle cx="17" cy="25.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.1"/>
+          <circle cx="8.5" cy="17" r="3.6" fill="none" stroke="currentColor" stroke-width="1.1"/>
+          <circle cx="25.5" cy="17" r="3.6" fill="none" stroke="currentColor" stroke-width="1.1"/>
+        </svg>
       </a>
       <nav class="links smallcaps">
         <a href="/#collection">Collection</a>
         <a href="/#boxsets">Box Sets</a>
-        <a href="/coming/">Coming</a>
-        <a href="/requests/">Requests</a>
-        <a href="/ledger/">Ledger</a>
+        <a href="/watchlist/">Watchlist</a>
+        <a href="/stats/">Stats</a>
+        <a href="/suggest/" class="nav-cta">Suggest a film</a>
       </nav>
     </header>
 
@@ -49,7 +55,7 @@ const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} · ${SITE_L
     <footer class="foot">
       <div class="ornament" style="margin-bottom:22px"><span class="diamond"></span></div>
       <p>
-        Film data &amp; images courtesy of
+        Film data &amp; images courtesy of{' '}
         <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>.
         This product uses the TMDB API but is not endorsed or certified by TMDB.
       </p>

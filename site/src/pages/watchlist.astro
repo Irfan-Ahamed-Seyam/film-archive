@@ -1,12 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Coming Attractions" description="Films on the watchlist, and the people who recommended them.">
+<Base title="Watchlist" description="Films I plan to watch next, and the people who suggested them.">
   <main class="coming-page">
     <div class="section-head">
-      <div class="ornament"><span class="smallcaps">The watchlist</span></div>
-      <h1 class="page-title">Coming Attractions</h1>
-      <p>Next up in the archive. Some of them were your idea. <a href="/requests/" class="inline-link">Recommend one</a>.</p>
+      <div class="ornament"><span class="smallcaps">Up next</span></div>
+      <h1 class="page-title">Watchlist</h1>
+      <p>What I plan to watch next. Some of them were your idea. <a href="/suggest/" class="inline-link">Suggest a film</a>.</p>
     </div>
     <div class="coming-grid" id="coming"><p class="none typewriter">Threading the projector…</p></div>
   </main>
@@ -49,13 +49,13 @@ import Base from '../layouts/Base.astro';
     if (!list.length) { grid.innerHTML = '<p class="none">The watchlist is empty right now.</p>'; return; }
     grid.innerHTML = list.map((c, i) => `
       <div class="coming-card">
-        <span class="admit">${c.owner ? 'Archivist’s pick' : 'Recommended'}</span>
+        <span class="admit">${c.owner ? 'My pick' : 'Suggested'}</span>
         <div class="piece" tabindex="0">
           <div class="frame">${c.poster ? `<img src="${esc(c.poster)}" alt="" loading="lazy">` : ''}<span class="glare"></span></div>
           <div class="plaque">
             <span class="t">${esc(c.title)}</span>
             <span class="m">${c.year ?? ''}</span>
-            ${c.owner && !c.count ? '' : `<span class="by">recommended by ${credit(c)}</span>`}
+            ${c.owner && !c.count ? '' : `<span class="by">suggested by ${credit(c)}</span>`}
             ${c.note ? `<span class="note">“${esc(c.note)}”</span>` : ''}
           </div>
         </div>

@@ -1,4 +1,4 @@
-// Everything the Ledger shows, computed at build time from films.json.
+// Everything the Stats page shows, computed at build time from films.json.
 import { films, language, country, type Film } from './films';
 
 const movies = films.filter((f) => f.kind === 'movie');

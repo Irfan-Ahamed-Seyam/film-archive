@@ -1,7 +1,7 @@
 import raw from '../data/films.json';
 
-export const SITE_NAME = 'The Archive';
-export const SITE_LINE = 'A private film collection';
+// No brand name on purpose: the site is simply the films.
+export const HOME_TITLE = 'Movies I’ve watched';
 
 export type Film = {
   id: number; no: number; slug: string; kind: 'movie' | 'standup';

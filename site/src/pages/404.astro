@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Reel not found">
+  <meta name="robots" content="noindex" slot="head" />
+  <main class="nf">
+    <div class="section-head">
+      <div class="ornament"><span class="smallcaps">Error 404</span></div>
+      <h1 class="page-title">This reel is missing</h1>
+      <p>The page you were looking for isn't here. Perhaps it was never catalogued.</p>
+      <p class="nf-links"><a href="/" class="inline-link">Back to the films</a> · <a href="/suggest/" class="inline-link">Suggest a film</a></p>
+    </div>
+  </main>
+</Base>
+<style is:global>
+  .nf { padding: 30vh var(--gutter) 0; min-height: 70vh; }
+  .nf-links { margin-top: 18px !important; font-style: normal !important; }
+  .inline-link { color: var(--brass-hi); text-decoration: underline; text-underline-offset: 3px; }
+</style>

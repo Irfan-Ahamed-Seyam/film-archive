@@ -25,9 +25,9 @@ import Base from '../layouts/Base.astro';
         </div>
         <button class="adm-btn ghost" id="logout" type="button">Lock</button>
       </div>
-      <section><h2>Requests <small id="n-req"></small></h2><div id="list-requested" class="adm-list"></div></section>
+      <section><h2>Suggestions <small id="n-req"></small></h2><div id="list-requested" class="adm-list"></div></section>
       <section><h2>Watchlist <small id="n-wl"></small></h2><div id="list-watchlist" class="adm-list"></div></section>
-      <section><h2>Watched (from recommendations)</h2><div id="list-watched" class="adm-list"></div></section>
+      <section><h2>Watched (from suggestions)</h2><div id="list-watched" class="adm-list"></div></section>
       <section><h2>Hidden</h2><div id="list-hidden" class="adm-list"></div></section>
     </div>
   </main>
@@ -90,7 +90,7 @@ import Base from '../layouts/Base.astro';
       const b = (act: string, label: string, cls = '') => `<button class="adm-btn ${cls}" data-id="${r.tmdb_id}" data-act="${act}">${label}</button>`;
       if (r.status === 'hidden') return b('unhide', 'Unhide', 'ghost') + b('delete', 'Delete', 'warn');
       if (r.watched) return b('hide', 'Hide credit', 'ghost');
-      return (r.status === 'requested' ? b('watchlist', '→ Watchlist') : b('requested', '← Requests', 'ghost')) + b('hide', 'Hide', 'ghost') + b('delete', 'Delete', 'warn');
+      return (r.status === 'requested' ? b('watchlist', '→ Watchlist') : b('requested', '← Suggestions', 'ghost')) + b('hide', 'Hide', 'ghost') + b('delete', 'Delete', 'warn');
     };
     const row = (r: Row) => `<div class="adm-row">${r.poster ? `<img src="${esc(r.poster)}" alt="">` : '<span></span>'}
       <div><b>${esc(r.title)}</b> <span class="meta">${r.year ?? ''} · ${r.voices.length} voice(s) · ${when(r.status_at)}</span>${voices(r)}</div>

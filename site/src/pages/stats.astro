@@ -14,11 +14,11 @@ const esc = (x: string) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const sample = (l: Film[], n = 3) => esc(l.slice(0, n).map((f) => f.title).join(', '));
 const search = (name: string) => `/?q=${encodeURIComponent(name)}#collection`;
 ---
-<Base title="The Ledger" description={`${t.all} titles, ${fmt(t.hours)} hours: the collection in numbers.`}>
+<Base title="Stats" description={`${t.all} titles, ${fmt(t.hours)} hours: the collection in numbers.`}>
   <main class="ledger-page">
     <div class="section-head ledger-head">
-      <div class="ornament"><span class="smallcaps">Accounts of the collection</span></div>
-      <h1>The Ledger</h1>
+      <div class="ornament"><span class="smallcaps">The collection in numbers</span></div>
+      <h1>Stats</h1>
     </div>
 
     <!-- ========== FOLIO I: holdings ========== -->
