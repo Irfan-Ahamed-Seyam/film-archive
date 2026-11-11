@@ -1,15 +1,14 @@
 # Cloudflare Pages project: static Astro build + Pages Functions (functions/) + D1.
-name = "the-archive"
+name = "irfan-watches-movies"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-11-01"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "archive"
-# Replaced with the real id after `wrangler d1 create archive` at deploy time.
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "848688ef-c710-446e-9034-a60648e25fa7"
 migrations_dir = "migrations"
 
 [vars]
-# Cloudflare's public *test* site key (always passes). Swapped for a real key at deploy.
-TURNSTILE_SITE_KEY = "1x00000000000000000000AA"
+# Public Turnstile site key for this site.
+TURNSTILE_SITE_KEY = "0x4AAAAAAF8iaXX-0YKLtU9l"
