@@ -162,7 +162,8 @@ const searchText = (f: typeof films[number]) =>
 
 <style is:global>
   /* ---------------- wall ---------------- */
-  .wall { position: relative; height: 100svh; min-height: 600px; overflow: hidden; }
+  /* full screen height whatever the zoom; never forced taller than a sideways phone */
+  .wall { position: relative; height: calc(100svh / var(--z)); min-height: min(600px, calc(100svh / var(--z))); overflow: hidden; }
   .wall-cols {
     position: absolute; inset: -20% -12%;
     display: grid; grid-template-columns: repeat(7, 1fr); gap: 22px;
@@ -187,7 +188,7 @@ const searchText = (f: typeof films[number]) =>
   /* split-flap board */
   .board {
     --cols: 18;
-    --fw: clamp(14px, calc((100vw - 110px) / var(--cols) - 4px), 38px); --fh: calc(var(--fw) * 1.5);
+    --fw: clamp(14px, min(calc((100vw - 110px) / var(--cols) - 4px), calc(7svh / var(--z))), 38px); --fh: calc(var(--fw) * 1.5);
     display: flex; flex-direction: column; align-items: center; gap: 8px;
     padding: calc(var(--fw) * .7) calc(var(--fw) * .8);
     background: linear-gradient(180deg, #181413, #0b0909);
@@ -204,7 +205,7 @@ const searchText = (f: typeof films[number]) =>
     font-family: var(--f-type); font-weight: 700; font-size: calc(var(--fh) * .66); color: #efe6cf;
     perspective: 300px;
   }
-  .board-row.year .flap { --fw: clamp(14px, calc((100vw - 110px) / var(--cols) - 8px), 30px); --fh: calc(var(--fw) * 1.5); color: var(--brass-hi); }
+  .board-row.year .flap { --fw: clamp(14px, min(calc((100vw - 110px) / var(--cols) - 8px), calc(5.5svh / var(--z))), 30px); --fh: calc(var(--fw) * 1.5); color: var(--brass-hi); }
   .flap > span { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; background: #221d1c; backface-visibility: hidden; }
   .flap > span b { position: absolute; left: 0; right: 0; height: var(--fh); line-height: var(--fh); text-align: center; font-weight: 700; }
   .flap .top, .flap .leaf-top { top: 0; border-radius: 3px 3px 0 0; background: linear-gradient(180deg, #2b2524, #231e1d); transform-origin: 50% 100%; }
@@ -228,6 +229,8 @@ const searchText = (f: typeof films[number]) =>
     display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--brass);
   }
   .enter svg { animation: bob 2.4s ease-in-out infinite; }
+  /* short screens (a phone held sideways): the board needs the room */
+  @media (max-height: 520px) { .enter { display: none; } .np-pos { top: 54%; } }
   @keyframes bob { 50% { transform: translateY(6px); } }
 
   /* ---------------- box sets ---------------- */

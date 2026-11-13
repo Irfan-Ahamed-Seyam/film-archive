@@ -24,7 +24,11 @@
   --ease-out: cubic-bezier(.2, .8, .2, 1);
   --gutter: clamp(16px, 4vw, 56px);
   color-scheme: dark;
+  --z: 1;   /* page zoom on big screens; full-height sizes divide by it */
 }
+html { zoom: var(--z); }
+@media (min-width: 1800px) { :root { --z: 1.2; } }
+@media (min-width: 2300px) { :root { --z: 1.4; } }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
