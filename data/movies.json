@@ -13932,6 +13932,53 @@
   "imdb_id": "tt0175142"
  },
  {
+  "id": 1273221,
+  "kind": "movie",
+  "title": "Scary Movie",
+  "original_title": null,
+  "sheet_title": "Scary Movie",
+  "year": 2026,
+  "release_date": "2026-06-03",
+  "runtime": 96,
+  "language": "en",
+  "countries": [
+   "US"
+  ],
+  "genres": [
+   "Comedy"
+  ],
+  "tagline": "Every line will be crossed.",
+  "overview": "Twenty-six years after outrunning a suspiciously familiar masked killer, the Core Four are back in the killer's crosshairs and no horror movie IP is safe.",
+  "directors": [
+   "Michael Tiddes"
+  ],
+  "cast": [
+   {
+    "name": "Marlon Wayans",
+    "character": "Shorty / 'Joe' / 'Tiffany' / Count Brolock"
+   },
+   {
+    "name": "Shawn Wayans",
+    "character": "Ray"
+   },
+   {
+    "name": "Anna Faris",
+    "character": "Cindy"
+   },
+   {
+    "name": "Regina Hall",
+    "character": "Brenda"
+   }
+  ],
+  "collection": {
+   "id": 4246,
+   "name": "Scary Movie Collection"
+  },
+  "poster": "posters/1273221.jpg",
+  "backdrop_path": "/xWBiXclrRmTggQHMRsIn84YHavs.jpg",
+  "imdb_id": "tt32093575"
+ },
+ {
   "id": 4248,
   "kind": "movie",
   "title": "Scary Movie 2",
