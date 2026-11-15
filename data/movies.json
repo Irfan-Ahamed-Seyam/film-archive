@@ -22274,6 +22274,53 @@
   "imdb_id": "tt13560574"
  },
  {
+  "id": 1437396,
+  "kind": "movie",
+  "title": "Your Mother Your Mother Your Mother",
+  "original_title": null,
+  "sheet_title": "Your Mother Your Mother Your Mother",
+  "year": 2026,
+  "release_date": "2026-09-25",
+  "runtime": 112,
+  "language": "en",
+  "countries": [
+   "US",
+   "GB"
+  ],
+  "genres": [
+   "Drama",
+   "Crime",
+   "Thriller"
+  ],
+  "tagline": "To be a parent is to be at war.",
+  "overview": "Latif, a devoutly religious hitman, struggles to balance work, faith and fatherhood. When his wife dies, he embarks on a desperate journey across Houston to protect his children, confronting the forces closing in around him – and the beliefs threatening to unravel within.",
+  "directors": [
+   "Bassam Tariq"
+  ],
+  "cast": [
+   {
+    "name": "Mahershala Ali",
+    "character": "Latif"
+   },
+   {
+    "name": "John Cho",
+    "character": "Pastor Kwan"
+   },
+   {
+    "name": "Giancarlo Esposito",
+    "character": "Abdul Malik"
+   },
+   {
+    "name": "Abubakr Ali",
+    "character": "Hatty"
+   }
+  ],
+  "collection": null,
+  "poster": "posters/1437396.jpg",
+  "backdrop_path": "/45Mbs6dmn2W0hvuyxXPDkKREHpP.jpg",
+  "imdb_id": "tt35856037"
+ },
+ {
   "id": 10358,
   "kind": "movie",
   "title": "Zack and Miri Make a Porno",
