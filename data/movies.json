@@ -10605,6 +10605,56 @@
   "imdb_id": "tt0120755"
  },
  {
+  "id": 956,
+  "kind": "movie",
+  "title": "Mission: Impossible III",
+  "original_title": null,
+  "sheet_title": "Mission: Impossible III",
+  "year": 2006,
+  "release_date": "2006-04-25",
+  "runtime": 126,
+  "language": "en",
+  "countries": [
+   "US",
+   "DE"
+  ],
+  "genres": [
+   "Adventure",
+   "Action",
+   "Thriller"
+  ],
+  "tagline": "The mission begins.",
+  "overview": "Retired from active duty, and training recruits for the Impossible Mission Force, agent Ethan Hunt faces the toughest foe of his career: Owen Davian, an international broker of arms and information, who's as cunning as he is ruthless.",
+  "directors": [
+   "J.J. Abrams"
+  ],
+  "cast": [
+   {
+    "name": "Tom Cruise",
+    "character": "Ethan Hunt"
+   },
+   {
+    "name": "Philip Seymour Hoffman",
+    "character": "Owen Davian"
+   },
+   {
+    "name": "Ving Rhames",
+    "character": "Luther"
+   },
+   {
+    "name": "Billy Crudup",
+    "character": "Musgrave"
+   }
+  ],
+  "collection": {
+   "id": 87359,
+   "name": "Mission: Impossible Collection"
+  },
+  "poster": "posters/956.jpg",
+  "backdrop_path": "/bYKeB9uUcPmvikjouEEQ86uvPw9.jpg",
+  "imdb_id": "tt0317919"
+ },
+ {
   "id": 526896,
   "kind": "movie",
   "title": "Morbius",
