@@ -73,10 +73,14 @@ const searchText = (f: typeof films[number]) =>
         <h1 class="visually-hidden">{HOME_TITLE}: {TOTAL} titles</h1>
         <div class="np-drift">
         <a class="board" id="board" href="#" data-picks={JSON.stringify(picks)} aria-live="polite">
-          <span class="board-row title" data-len="18"></span>
-          <span class="board-row title" data-len="18"></span>
-          <span class="board-row title" data-len="18"></span>
-          <span class="board-row year" data-len="4"></span>
+          {/* tiles are in the HTML, so the board has its final size from the first frame */}
+          {[18, 18, 18, 4].map((n, r) => (
+            <span class:list={['board-row', r < 3 ? 'title' : 'year']} data-len={n}>
+              {Array.from({ length: n }, () => (
+                <span class="flap"><span class="top"><b> </b></span><span class="bottom"><b> </b></span><span class="leaf-top"><b> </b></span><span class="leaf-bottom"><b> </b></span></span>
+              ))}
+            </span>
+          ))}
           <span class="visually-hidden" id="board-sr"></span>
         </a>
         <div class="board-ctl">
@@ -240,6 +244,18 @@ const searchText = (f: typeof films[number]) =>
   .flap::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #050404; z-index: 5; }
   .flap .leaf-top { z-index: 3; } .flap .leaf-bottom { z-index: 4; transform: rotateX(90deg); }
   .board:focus-visible { outline: 1px solid var(--brass-hi); outline-offset: 6px; }
+  /* layout before any script runs: 2 title rows of 18 on wide screens, 3 rows of 11 on phones */
+  .board-row.title:nth-child(3) { display: none; }
+  @media (max-width: 639.98px) {
+    .board { --cols: 11; }
+    .board-row.title:nth-child(3) { display: flex; }
+    .board-row.title .flap:nth-child(n+12) { display: none; }
+  }
+  /* entrance: a short rise and fade, run by the compositor from the very first paint */
+  .board { animation: board-in .7s cubic-bezier(.16, 1, .3, 1) both; }
+  .board-ctl { animation: board-in .6s .35s cubic-bezier(.16, 1, .3, 1) both; }
+  @keyframes board-in { from { opacity: 0; transform: translateY(14px) scale(.985); } }
+  @media (prefers-reduced-motion: reduce) { .board, .board-ctl { animation: none; } }
 
   /* hangs below the board without moving it off centre */
   .board-ctl { position: absolute; left: 0; right: 0; top: calc(100% + 18px); display: flex; align-items: center; justify-content: center; gap: 16px; color: var(--ivory-dim); white-space: nowrap; }
@@ -416,7 +432,7 @@ const searchText = (f: typeof films[number]) =>
     document.addEventListener('visibilitychange', onVis);
 
     // start once the page transition has finished, so the two don't compete for frames
-    setTimeout(pick, navigated() ? 500 : 700);
+    setTimeout(pick, navigated() ? 500 : 450);
     return () => { alive = false; clearTimeout(timer); io.disconnect(); document.removeEventListener('visibilitychange', onVis); };
   }
 
@@ -466,8 +482,6 @@ const searchText = (f: typeof films[number]) =>
 
       if (!still) {
         // the board swings into place
-        if (!navigated()) gsap.from('.board', { opacity: 0, y: 24, rotationX: -25, transformPerspective: 900, duration: 1, ease: 'power3.out', delay: .1 });
-        if (!navigated()) gsap.from('.board-ctl', { opacity: 0, y: 10, duration: .8, delay: .9 });
         gsap.from('.wall-cols', { opacity: 0, duration: 1.2, ease: 'power2.out' });
         // the board drifts back as you scroll into the archive
         gsap.to('.np-drift', { y: -120, opacity: 0, ease: 'none',

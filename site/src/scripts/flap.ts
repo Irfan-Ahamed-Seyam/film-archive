@@ -11,15 +11,18 @@ class Tile {
   cur = ' ';
   private part: Record<'top' | 'bottom' | 'leafTop' | 'leafBottom', HTMLElement>;
 
-  constructor(parent: HTMLElement) {
-    this.el = document.createElement('span');
+  // adopts a tile already in the HTML, or builds a new one
+  constructor(parent: HTMLElement, existing?: HTMLElement) {
+    this.el = existing ?? document.createElement('span');
     this.el.className = 'flap';
     const mk = (cls: string) => {
+      const found = existing?.querySelector<HTMLElement>(':scope > .' + cls);
+      if (found) return found;
       const s = document.createElement('span'); s.className = cls; s.append(document.createElement('b'));
       this.el.append(s); return s;
     };
     this.part = { top: mk('top'), bottom: mk('bottom'), leafTop: mk('leaf-top'), leafBottom: mk('leaf-bottom') };
-    parent.append(this.el);
+    if (!existing) parent.append(this.el);
   }
   private put(k: keyof Tile['part'], c: string) { this.part[k].firstElementChild!.textContent = c; }
   set(c: string) { (Object.keys(this.part) as (keyof Tile['part'])[]).forEach((k) => this.put(k, c)); this.cur = c; }
@@ -55,8 +58,10 @@ export class Board {
   private rows: { tiles: Tile[] }[];
   constructor(rowEls: HTMLElement[], private instant = false) {
     this.rows = rowEls.map((r) => {
-      r.innerHTML = '';
-      const tiles = Array.from({ length: +(r.dataset.len || 16) }, () => new Tile(r));
+      const len = +(r.dataset.len || 16);
+      const have = Array.from(r.querySelectorAll<HTMLElement>(':scope > .flap'));
+      have.slice(len).forEach((x) => x.remove());
+      const tiles = Array.from({ length: len }, (_, i) => new Tile(r, have[i]));
       tiles.forEach((t) => t.set(' '));
       return { tiles };
     });
