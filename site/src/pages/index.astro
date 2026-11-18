@@ -51,6 +51,7 @@ const searchText = (f: typeof films[number]) =>
 
       <div class="np-pos">
         <h1 class="visually-hidden">{HOME_TITLE}: {TOTAL} titles</h1>
+        <div class="np-drift">
         <a class="board" id="board" href="#" data-picks={JSON.stringify(picks)} aria-live="polite">
           <span class="board-row title" data-len="18"></span>
           <span class="board-row title" data-len="18"></span>
@@ -64,6 +65,7 @@ const searchText = (f: typeof films[number]) =>
             Another
           </button>
           <span class="board-hint">or click the board to open it</span>
+        </div>
         </div>
       </div>
 
@@ -182,7 +184,10 @@ const searchText = (f: typeof films[number]) =>
       radial-gradient(ellipse 42% 38% at 50% 50%, rgba(16,10,10,.88), rgba(16,10,10,.35) 70%, transparent),
       linear-gradient(180deg, var(--velvet) 0%, transparent 18%, transparent 75%, var(--velvet) 100%);
   }
-  .np-pos { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  /* The board itself sits at the exact centre of the screen. Centring is done by layout
+     (grid), never by transform, so the scroll animation on .np-drift can't shift it. */
+  .np-pos { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; pointer-events: none; }
+  .np-drift { position: relative; pointer-events: auto; }
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   /* split-flap board */
@@ -216,7 +221,8 @@ const searchText = (f: typeof films[number]) =>
   .flap .leaf-top { z-index: 3; } .flap .leaf-bottom { z-index: 4; transform: rotateX(90deg); }
   .board:focus-visible { outline: 1px solid var(--brass-hi); outline-offset: 6px; }
 
-  .board-ctl { display: flex; align-items: center; gap: 16px; color: var(--ivory-dim); }
+  /* hangs below the board without moving it off centre */
+  .board-ctl { position: absolute; left: 0; right: 0; top: calc(100% + 18px); display: flex; align-items: center; justify-content: center; gap: 16px; color: var(--ivory-dim); white-space: nowrap; }
   #board-next { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; color: var(--brass-hi);
     padding: 8px 16px; border: 1px solid rgba(184,149,90,.4); border-radius: 999px; background: rgba(16,10,10,.6); transition: border-color .3s, background .3s; }
   #board-next:hover { border-color: var(--brass-hi); background: rgba(40,26,20,.8); }
@@ -230,7 +236,7 @@ const searchText = (f: typeof films[number]) =>
   }
   .enter svg { animation: bob 2.4s ease-in-out infinite; }
   /* short screens (a phone held sideways): the board needs the room */
-  @media (max-height: 520px) { .enter { display: none; } .np-pos { top: 54%; } }
+  @media (max-height: 520px) { .enter { display: none; } .board-ctl { top: calc(100% + 10px); } }
   @keyframes bob { 50% { transform: translateY(6px); } }
 
   /* ---------------- box sets ---------------- */
@@ -420,7 +426,7 @@ const searchText = (f: typeof films[number]) =>
         if (!navigated()) gsap.from('.board-ctl', { opacity: 0, y: 10, duration: .8, delay: .9 });
         gsap.from('.wall-cols', { opacity: 0, duration: 1.2, ease: 'power2.out' });
         // the board drifts back as you scroll into the archive
-        gsap.to('.np-pos', { y: -120, opacity: 0, ease: 'none',
+        gsap.to('.np-drift', { y: -120, opacity: 0, ease: 'none',
           scrollTrigger: { trigger: '.wall', start: 'top top', end: 'bottom 30%', scrub: true } });
 
         // section headings fade up
