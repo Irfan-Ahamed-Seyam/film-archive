@@ -1,12 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import Piece from '../components/Piece.astro';
-import { films, TOTAL, boxSets, seeded, roman, HOME_TITLE } from '../lib/films';
+import { films, TOTAL, boxSets, roman, HOME_TITLE } from '../lib/films';
 
-// ---- the drifting wall: a stable shuffle of the movie posters ----------
-const rand = seeded(477);
-const pool = films.filter((f) => f.kind === 'movie' && f.thumb)
-  .map((f) => ({ f, k: rand() })).sort((a, b) => a.k - b.k).map((x) => x.f);
+// ---- the drifting wall: a fresh random draw of posters on every visit ----
+// The server renders empty frames; the inline script after the wall fills them
+// before the first paint. Each entry is [tmdb id, slug, glow colour, title].
+const wallPool = films.filter((f) => f.kind === 'movie' && f.thumb)
+  .map((f) => [f.id, f.slug, f.color.glow, f.title]);
 const COLS = 7, PER = 11;
 
 // ---- the split-flap board: any feature film can come up -----------------
@@ -15,7 +16,7 @@ const picks = films.filter((f) => f.kind === 'movie' && f.year)
 
 // ---- box sets: the first few are shown, the rest behind a button ------
 const FIRST_SETS = 10;
-const columns = Array.from({ length: COLS }, (_, c) => pool.slice(c * PER, c * PER + PER));
+const columns = Array.from({ length: COLS }, () => Array.from({ length: PER }, (_, i) => i));
 
 // ---- filters -----------------------------------------------------------
 const genreCount = new Map<string, number>();
@@ -36,11 +37,9 @@ const searchText = (f: typeof films[number]) =>
         {columns.map((col, c) => (
           <div class="wall-col" data-dir={c % 2 ? 'down' : 'up'} data-speed={(0.85 + ((c * 37) % 5) / 10).toFixed(2)}>
             <div class="wall-track">
-              {[...col, ...col].map((f, i) => (
-                <a href={`/film/${f.slug}/`} class="wall-item" data-glow={f.color.glow}
-                   tabindex={i < col.length ? 0 : -1} aria-hidden={i >= col.length ? 'true' : undefined}
-                   aria-label={i < col.length ? f.title : undefined}>
-                  <img src={f.thumb} data-film={f.id} alt="" width="180" height="270" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" />
+              {[...col, ...col].map((_, i) => (
+                <a class="wall-item" tabindex={i < col.length ? 0 : -1} aria-hidden={i >= col.length ? 'true' : undefined}>
+                  <img alt="" width="180" height="270" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" />
                 </a>
               ))}
             </div>
@@ -48,6 +47,27 @@ const searchText = (f: typeof films[number]) =>
         ))}
       </div>
       <div class="wall-shade"></div>
+      <script is:inline data-astro-rerun define:vars={{ wallPool, COLS, PER }}>
+        (() => {
+          const pool = wallPool.slice(), n = Math.min(COLS * PER, pool.length);
+          for (let i = 0; i < n; i++) { // partial Fisher-Yates: the first n are a random draw
+            const j = i + Math.floor(Math.random() * (pool.length - i));
+            [pool[i], pool[j]] = [pool[j], pool[i]];
+          }
+          document.querySelectorAll('.wall-track').forEach((track, c) => {
+            track.querySelectorAll('.wall-item').forEach((a, i) => {
+              const f = pool[(c * PER + (i % PER)) % n];
+              const [id, slug, glow, title] = f;
+              a.href = '/film/' + slug + '/';
+              a.dataset.glow = glow;
+              if (i < PER) a.setAttribute('aria-label', title);
+              const img = a.firstElementChild;
+              img.dataset.film = id;
+              img.src = '/img/t/' + id + '.webp';
+            });
+          });
+        })();
+      </script>
 
       <div class="np-pos">
         <h1 class="visually-hidden">{HOME_TITLE}: {TOTAL} titles</h1>
