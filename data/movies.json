@@ -10555,6 +10555,55 @@
   "imdb_id": "tt4912910"
  },
  {
+  "id": 56292,
+  "kind": "movie",
+  "title": "Mission: Impossible - Ghost Protocol",
+  "original_title": null,
+  "sheet_title": "Mission: Impossible – Ghost Protocol",
+  "year": 2011,
+  "release_date": "2011-12-07",
+  "runtime": 133,
+  "language": "en",
+  "countries": [
+   "US"
+  ],
+  "genres": [
+   "Action",
+   "Thriller",
+   "Adventure"
+  ],
+  "tagline": "No plan. No backup. No choice.",
+  "overview": "Ethan Hunt and his team are racing against time to track down a dangerous terrorist named Hendricks, who has gained access to Russian nuclear launch codes and is planning a strike on the United States.",
+  "directors": [
+   "Brad Bird"
+  ],
+  "cast": [
+   {
+    "name": "Tom Cruise",
+    "character": "Ethan Hunt"
+   },
+   {
+    "name": "Paula Patton",
+    "character": "Jane"
+   },
+   {
+    "name": "Simon Pegg",
+    "character": "Benji"
+   },
+   {
+    "name": "Jeremy Renner",
+    "character": "Brandt"
+   }
+  ],
+  "collection": {
+   "id": 87359,
+   "name": "Mission: Impossible Collection"
+  },
+  "poster": "posters/56292.jpg",
+  "backdrop_path": "/hqyjzDRCs1N5gEsh2gklzPdsEFD.jpg",
+  "imdb_id": "tt1229238"
+ },
+ {
   "id": 955,
   "kind": "movie",
   "title": "Mission: Impossible II",
