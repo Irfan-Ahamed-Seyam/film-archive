@@ -57,8 +57,12 @@ a { color: inherit; text-decoration: none; }
   z-index: 0; pointer-events: none;
   background-color: hsl(30 40% 30%);
   transition: background-color 1.6s var(--ease-out);
-  background-image: radial-gradient(ellipse 60% 55% at 50% 38%, transparent 0%, var(--velvet) 72%);
   opacity: .42;
+}
+/* the falloff sits on its own layer, so a colour change repaints only a flat fill */
+.ambient::after {
+  content: ""; position: absolute; inset: 0; will-change: transform;
+  background: radial-gradient(ellipse 60% 55% at 50% 38%, transparent 0%, var(--velvet) 72%);
 }
 .vignette {
   position: fixed; inset: 0; z-index: 90; pointer-events: none;

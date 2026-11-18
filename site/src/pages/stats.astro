@@ -311,5 +311,6 @@ const search = (name: string) => `/?q=${encodeURIComponent(name)}#collection`;
   }
 
   document.addEventListener('astro:page-load', init);
-  document.addEventListener('astro:before-swap', () => { ctx?.revert(); ctx = null; });
+  // the old page is discarded: stop its tweens without restoring styles (reverting forces layout)
+  document.addEventListener('astro:before-swap', () => { ctx?.kill(); ctx = null; });
 </script>

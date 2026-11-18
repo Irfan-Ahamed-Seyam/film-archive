@@ -1,6 +1,5 @@
 // Split-flap (Solari) board: tiles that roll through a character drum and flip,
 // like an old railway departure board.
-import { gsap } from 'gsap';
 
 const DRUM = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:'&-.,!?";
 const norm = (s: string) =>
@@ -32,20 +31,23 @@ class Tile {
     const dist = (target - from + DRUM.length) % DRUM.length;
     // a real drum passes every letter in between; long trips are shortened to a quick shuffle
     const path: string[] = [];
-    if (dist > 8) for (let k = 0; k < 5; k++) path.push(DRUM[1 + Math.floor(Math.random() * (DRUM.length - 1))]);
+    if (dist > 8) for (let k = 0; k < 3; k++) path.push(DRUM[1 + Math.floor(Math.random() * (DRUM.length - 1))]);
     else for (let k = 1; k < dist; k++) path.push(DRUM[(from + k) % DRUM.length]);
     path.push(to);
     for (const c of path) await this.flip(c);
   }
-  private flip(next: string) {
-    return new Promise<void>((done) => {
-      const prev = this.cur;
-      this.put('top', next); this.put('leafTop', prev); this.put('bottom', prev); this.put('leafBottom', next);
-      const { leafTop, leafBottom } = this.part;
-      gsap.timeline({ onComplete: () => { this.set(next); gsap.set([leafTop, leafBottom], { clearProps: 'transform' }); done(); } })
-        .fromTo(leafTop, { rotationX: 0 }, { rotationX: -90, duration: .04, ease: 'power1.in' })
-        .fromTo(leafBottom, { rotationX: 90 }, { rotationX: 0, duration: .05, ease: 'power1.out' });
-    });
+  // Each flip is two compositor-run animations (Web Animations API): no JS per frame,
+  // and nothing left behind on the element afterwards.
+  private async flip(next: string) {
+    const prev = this.cur;
+    this.put('top', next); this.put('leafTop', prev); this.put('bottom', prev); this.put('leafBottom', next);
+    const { leafTop, leafBottom } = this.part;
+    await leafTop.animate([{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(-90deg)' }],
+      { duration: 45, easing: 'ease-in', fill: 'forwards' }).finished;
+    await leafBottom.animate([{ transform: 'rotateX(90deg)' }, { transform: 'rotateX(0deg)' }],
+      { duration: 55, easing: 'ease-out' }).finished;
+    this.set(next);
+    leafTop.getAnimations().forEach((a) => a.cancel());
   }
 }
 

@@ -332,6 +332,7 @@ const searchText = (f: typeof films[number]) =>
   }
   .grid .cell[hidden] { display: none; }
   .grid .cell { content-visibility: auto; contain-intrinsic-size: auto 178px auto 360px; }
+  .grid.rise .cell:not(.in) { opacity: 0; }
   .empty { text-align: center; font-style: italic; color: var(--ivory-dim); font-size: 22px; margin: 60px 0; }
 
   @media (max-width: 900px) {
@@ -382,7 +383,7 @@ const searchText = (f: typeof films[number]) =>
     const board = new Board(Array.from(el.querySelectorAll<HTMLElement>('.board-row')), reduced());
     const width = cols;
     const sr = document.getElementById('board-sr')!;
-    let alive = true, busy = false, hovered = false, timer = 0, last = -1;
+    let alive = true, busy = false, hovered = false, visible = true, timer = 0, last = -1;
 
     const pick = async () => {
       if (!alive || busy) return;
@@ -402,7 +403,10 @@ const searchText = (f: typeof films[number]) =>
       busy = false;
       schedule();
     };
-    const schedule = () => { clearTimeout(timer); if (alive && !hovered) timer = window.setTimeout(pick, 6500); };
+    const schedule = () => { clearTimeout(timer); if (alive && !hovered && visible) timer = window.setTimeout(pick, 6500); };
+    // no flipping while the board is scrolled out of sight
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) schedule(); else clearTimeout(timer); });
+    io.observe(el);
 
     // hold the current film while someone is looking at it
     el.addEventListener('pointerenter', () => { hovered = true; clearTimeout(timer); });
@@ -411,8 +415,28 @@ const searchText = (f: typeof films[number]) =>
     const onVis = () => (document.hidden ? clearTimeout(timer) : schedule());
     document.addEventListener('visibilitychange', onVis);
 
-    setTimeout(pick, navigated() ? 100 : 700);
-    return () => { alive = false; clearTimeout(timer); document.removeEventListener('visibilitychange', onVis); };
+    // start once the page transition has finished, so the two don't compete for frames
+    setTimeout(pick, navigated() ? 500 : 700);
+    return () => { alive = false; clearTimeout(timer); io.disconnect(); document.removeEventListener('visibilitychange', onVis); };
+  }
+
+  let riseIO: IntersectionObserver | null = null;
+  function riseGrid() {
+    const grid = document.querySelector<HTMLElement>('.grid');
+    if (!grid) return;
+    grid.classList.add('rise');
+    riseIO = new IntersectionObserver((entries) => {
+      let k = 0;
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const el = e.target as HTMLElement;
+        riseIO!.unobserve(el);
+        el.classList.add('in');
+        el.animate([{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 650, delay: Math.min(k++, 8) * 45, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+      }
+    }, { rootMargin: '0px 0px -6% 0px' });
+    grid.querySelectorAll('.cell').forEach((c) => riseIO!.observe(c));
   }
 
   function init() {
@@ -458,13 +482,9 @@ const searchText = (f: typeof films[number]) =>
           scrollTrigger: { trigger: '.fans', start: 'top 82%' } });
 
         // collection: frames rise in waves as they scroll into view
-        // (skipped when coming back from a film, so the poster can morph home)
-        if (!navigated()) ScrollTrigger.batch('.grid .cell', {
-          start: 'top 92%', once: true,
-          onEnter: (els) => gsap.fromTo(els, { y: 50, opacity: 0, rotationX: -12 },
-            { y: 0, opacity: 1, rotationX: 0, duration: .7, ease: 'power3.out', stagger: .04, overwrite: true }),
-        });
-        if (!navigated()) gsap.set('.grid .cell', { opacity: 0 });
+        // (skipped when coming back from a film, so the poster can morph home).
+        // One observer + compositor-only animations: no per-cell ScrollTriggers.
+        if (!navigated()) riseGrid();
       }
 
       // ---- show every box set ----
@@ -510,6 +530,7 @@ const searchText = (f: typeof films[number]) =>
       let genre = '', decade = '', timer = 0;
 
       function apply() {
+        riseIO?.disconnect(); document.querySelector('.grid')?.classList.remove('rise');
         const term = q.value.trim().toLowerCase();
         const state = still ? null : Flip.getState(cells);
         let n = 0;
@@ -554,5 +575,5 @@ const searchText = (f: typeof films[number]) =>
   }
 
   document.addEventListener('astro:page-load', () => { init(); if (document.getElementById('board')) stopBoard = initBoard(); });
-  document.addEventListener('astro:before-swap', () => { ctx?.revert(); ctx = null; stopBoard(); stopBoard = () => {}; });
+  document.addEventListener('astro:before-swap', () => { ctx?.kill(); ctx = null; riseIO?.disconnect(); riseIO = null; stopBoard(); stopBoard = () => {}; });
 </script>

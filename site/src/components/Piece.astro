@@ -16,7 +16,9 @@ const meta = [f.year, shortDirector(f)].filter(Boolean).join(' · ');
 >
   <div class="frame" data-film={f.id}>
     {f.poster
-      ? <img src={f.poster} alt="" width="342" height="513" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+      ? <img src={f.poster} srcset={f.thumb ? `${f.thumb} 180w, ${f.poster} 342w` : undefined}
+             sizes="(max-width: 640px) 45vw, (min-width: 1800px) 260px, 180px"
+             alt="" width="342" height="513" loading={eager ? 'eager' : 'lazy'} decoding="async" />
       : <div class="noposter" />}
     <span class="glare"></span>
   </div>
