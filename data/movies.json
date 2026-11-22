@@ -10702,6 +10702,55 @@
   "imdb_id": "tt2381249"
  },
  {
+  "id": 575265,
+  "kind": "movie",
+  "title": "Mission: Impossible - The Final Reckoning",
+  "original_title": null,
+  "sheet_title": "Mission: Impossible – The Final Reckoning",
+  "year": 2025,
+  "release_date": "2025-05-17",
+  "runtime": 170,
+  "language": "en",
+  "countries": [
+   "US"
+  ],
+  "genres": [
+   "Action",
+   "Thriller",
+   "Adventure"
+  ],
+  "tagline": "Our lives are the sum of our choices.",
+  "overview": "Ethan Hunt and team continue their search for the terrifying AI known as the Entity — which has infiltrated intelligence networks all over the globe — with the world's governments and a mysterious ghost from Hunt's past on their trail.",
+  "directors": [
+   "Christopher McQuarrie"
+  ],
+  "cast": [
+   {
+    "name": "Tom Cruise",
+    "character": "Ethan Hunt"
+   },
+   {
+    "name": "Hayley Atwell",
+    "character": "Grace"
+   },
+   {
+    "name": "Ving Rhames",
+    "character": "Luther Stickell"
+   },
+   {
+    "name": "Simon Pegg",
+    "character": "Benji Dunn"
+   }
+  ],
+  "collection": {
+   "id": 87359,
+   "name": "Mission: Impossible Collection"
+  },
+  "poster": "posters/575265.jpg",
+  "backdrop_path": "/538U9snNc2fpnOmYXAPUh3zn31H.jpg",
+  "imdb_id": "tt9603208"
+ },
+ {
   "id": 955,
   "kind": "movie",
   "title": "Mission: Impossible II",
