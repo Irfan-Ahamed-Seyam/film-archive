@@ -568,7 +568,19 @@ const searchText = (f: typeof films[number]) =>
           { duration: 320, delay: i * 14, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }));
         // the page got shorter or longer: let the scroll animations re-measure, after this frame
         requestAnimationFrame(() => ScrollTrigger.refresh());
+        // keep the filters in the address, so Back (and "Return to the collection") brings them back
+        const u = new URL(location.href), sp = u.searchParams;
+        ['q', 'genre', 'decade'].forEach((k) => sp.delete(k));
+        if (q.value.trim()) sp.set('q', q.value.trim());
+        if (genre) sp.set('genre', genre);
+        if (decade) sp.set('decade', decade);
+        const next = u.pathname + (sp.size ? '?' + sp : '') + u.hash;
+        if (next !== location.pathname + location.search + location.hash) history.replaceState(history.state, '', next);
       }
+      const setChips = () => {
+        document.querySelectorAll<HTMLElement>('.chips:not(.decades) .chip').forEach((x) => x.classList.toggle('on', x.dataset.genre === genre));
+        document.querySelectorAll<HTMLElement>('.chips.decades .chip').forEach((x) => x.classList.toggle('on', x.dataset.decade === decade));
+      };
       const pick = (attr: 'genre' | 'decade') => (e: Event) => {
         const b = (e.target as HTMLElement).closest('.chip') as HTMLElement | null;
         if (!b) return;
@@ -581,12 +593,40 @@ const searchText = (f: typeof films[number]) =>
       document.querySelector('.chips.decades')!.addEventListener('click', pick('decade'));
       q.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(apply, 220); });
 
-      // arriving with ?q=… (e.g. from a name on the Stats page): pre-fill the search
-      const preset = new URLSearchParams(location.search).get('q');
-      if (preset) {
-        q.value = preset;
-        const g = document.querySelector<HTMLElement>(`.chips:not(.decades) .chip[data-genre="${CSS.escape(preset)}"]`);
-        if (g) { q.value = ''; g.click(); } else apply();
+      // arriving with filters in the address: ?q=… (also from a name or genre on the Stats page),
+      // ?genre=…, ?decade=… (left there by apply(), e.g. when coming Back from a film)
+      const sp = new URLSearchParams(location.search);
+      const pq = sp.get('q') ?? '', pg = sp.get('genre') ?? '', pd = sp.get('decade') ?? '';
+      const asGenre = pq && !pg && document.querySelector<HTMLElement>(`.chips:not(.decades) .chip[data-genre="${CSS.escape(pq)}"]`);
+      if (asGenre) asGenre.click();
+      else if (pq || pg || pd) { q.value = pq; genre = pg; decade = pd; setChips(); apply(); }
+
+      // remember which poster was opened and where it sat on screen...
+      document.getElementById('grid')!.addEventListener('click', (e) => {
+        const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a.piece');
+        if (!a) return;
+        try { sessionStorage.setItem('ret', JSON.stringify({ to: a.pathname, href: a.getAttribute('href'), top: a.getBoundingClientRect().top })); } catch {}
+      });
+      // ...and on the way back, put that poster at the same spot again
+      // (anchored to the poster, not a pixel offset: unrendered rows above are only estimates)
+      if ((window as any).__traverse) {
+        let ret: { href: string; top: number } | null = null;
+        try { ret = JSON.parse(sessionStorage.getItem('ret') || 'null'); } catch {}
+        const el = ret && document.querySelector<HTMLElement>(`#grid a.piece[href="${CSS.escape(ret.href)}"]`);
+        if (ret && el && !el.hidden) {
+          // the page keeps settling for a moment (rows render, images and fonts arrive):
+          // hold the poster in place until it does, unless the visitor starts scrolling first
+          let frames = 0, stop = false;
+          const quit = () => { stop = true; };
+          ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((t) => addEventListener(t, quit, { once: true, passive: true }));
+          const hold = () => {
+            if (stop) return;
+            const off = el.getBoundingClientRect().top - ret!.top;
+            if (Math.abs(off) > 1) window.scrollTo({ top: window.scrollY + off, behavior: 'instant' });
+            if (++frames < 60) requestAnimationFrame(hold);
+          };
+          hold();
+        }
       }
     });
   }

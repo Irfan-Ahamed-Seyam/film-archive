@@ -137,6 +137,8 @@ export function initGlobal() {
   initTilt();
   initMorph();
   document.addEventListener('astro:after-swap', () => { (window as any).__navigated = true; });
+  // was this navigation Back/Forward? (the collection uses it to return you to your poster)
+  document.addEventListener('astro:before-preparation', (e: any) => { (window as any).__traverse = e.navigationType === 'traverse'; });
   document.addEventListener('astro:page-load', () => {
     const g = document.querySelector('meta[name="page-glow"]')?.getAttribute('content');
     if (g) setGlow(g);

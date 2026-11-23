@@ -304,7 +304,16 @@ const fields: [string, string][] = [
     if (!reduced()) gsap.fromTo(el, { scale: 2.2, opacity: 0 }, { scale: 1, opacity: .85, duration: .25, ease: 'power4.in', delay: 1.4 });
   }
 
-  document.addEventListener('astro:page-load', () => { init(); credit(); });
+  // "Return to the collection": if we came here from the collection, go Back instead,
+  // which restores the filters and the poster you opened
+  function returnLink() {
+    document.querySelector<HTMLAnchorElement>('a.back')?.addEventListener('click', (e) => {
+      let ret: { to: string } | null = null;
+      try { ret = JSON.parse(sessionStorage.getItem('ret') || 'null'); } catch {}
+      if (ret?.to === location.pathname && history.length > 1) { e.preventDefault(); history.back(); }
+    });
+  }
+  document.addEventListener('astro:page-load', () => { init(); credit(); returnLink(); });
   // the old page is discarded: stop its tweens without restoring styles (reverting forces layout)
   document.addEventListener('astro:before-swap', () => { ctx?.kill(); ctx = null; });
 </script>
