@@ -1,7 +1,8 @@
 # The only path to production.
 #
 #   Google Sheet ──(every 3h / "Run workflow")──► data/raw/movies.csv committed to git
-#   git (main) ──► pipeline ──► build ──► Cloudflare Pages
+#   git (main) ──► pipeline ──► build ──► Cloudflare Pages (production)
+#   any other branch ──► build ──► preview at https://<branch>.irfan-watches-movies.pages.dev
 #
 # The sheet is where films get added; git is the source of truth for what is
 # deployed. A scheduled run that finds the sheet unchanged stops after a few seconds.
@@ -9,7 +10,7 @@ name: Update & deploy
 
 on:
   push:
-    branches: [main]
+    branches: ['**']
   schedule:
     - cron: "17 */3 * * *"
   workflow_dispatch:
@@ -18,7 +19,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: production
+  group: deploy-${{ github.ref_name }}
   cancel-in-progress: false
 
 env:
@@ -31,7 +32,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # preview branches build from the data already committed; only main follows the sheet
+      - name: Preview branch
+        if: github.ref_name != 'main'
+        run: echo "RUN=true" >> "$GITHUB_ENV"
+
       - name: Fetch the Google Sheet
+        if: github.ref_name == 'main'
         env:
           SHEET_CSV_URL: ${{ secrets.SHEET_CSV_URL }}
         run: |
@@ -88,7 +95,7 @@ jobs:
           npm run build
 
       - name: Commit the updated collection
-        if: env.RUN == 'true'
+        if: env.RUN == 'true' && github.ref_name == 'main'
         run: |
           git add data site/src/data site/functions/api/_collection.json site/public/img
           if git diff --cached --quiet; then
@@ -102,7 +109,7 @@ jobs:
           fi
 
       - name: Database migrations
-        if: env.RUN == 'true'
+        if: env.RUN == 'true' && github.ref_name == 'main'
         working-directory: site
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -115,7 +122,10 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BRANCH: ${{ github.ref_name }}
         run: |
-          npx wrangler pages deploy dist --project-name "$PROJECT" --branch main \
+          npx wrangler pages deploy dist --project-name "$PROJECT" --branch "$BRANCH" \
             --commit-hash "$(git rev-parse HEAD)" --commit-message "$(git log -1 --pretty=%s)"
-          echo "### Deployed: https://$PROJECT.pages.dev" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$BRANCH" = main ]; then url="https://$PROJECT.pages.dev"
+          else url="https://$(echo "$BRANCH" | tr 'A-Z' 'a-z' | sed 's/[^a-z0-9]/-/g').$PROJECT.pages.dev"; fi
+          echo "### Deployed: $url" >> "$GITHUB_STEP_SUMMARY"
