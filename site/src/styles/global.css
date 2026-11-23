@@ -127,6 +127,16 @@ header.top {
   padding: 22px var(--gutter);
   position: absolute; left: 0; right: 0; top: 0; z-index: 20;
 }
+/* after scrolling down, the bar becomes a fixed strip of paper that slides in on scroll-up */
+header.top.stuck {
+  position: fixed; padding-top: 12px; padding-bottom: 12px;
+  background: var(--velvet); border-bottom: 1px solid var(--line);
+  box-shadow: 0 8px 20px -14px rgba(60, 40, 20, .45);
+  transform: translateY(calc(-100% - 2px)); transition: transform .35s var(--ease-out);
+}
+header.top.stuck.show { transform: none; }
+header.top.stuck .home-mark svg { width: 28px; height: 28px; }
+@media (prefers-reduced-motion: reduce) { header.top.stuck { transition: none; } }
 .home-mark { display: inline-flex; color: var(--brass); transition: color .3s, transform .8s var(--ease-out); }
 .home-mark:hover { color: var(--brass-hi); transform: rotate(120deg); }
 .home-mark:focus-visible { outline: 1px solid var(--brass-hi); outline-offset: 4px; border-radius: 50%; }

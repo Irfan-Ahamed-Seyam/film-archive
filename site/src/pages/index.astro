@@ -379,11 +379,10 @@ const searchText = (f: typeof films[number]) =>
 
 <script>
   import { gsap } from 'gsap';
-  import { Flip } from 'gsap/Flip';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
   import { setGlow, reduced, navigated } from '../scripts/global';
   import { Board, wrap } from '../scripts/flap';
-  gsap.registerPlugin(Flip, ScrollTrigger);
+  gsap.registerPlugin(ScrollTrigger);
 
   let ctx: gsap.Context | null = null;
   let stopBoard = () => {};
@@ -547,27 +546,28 @@ const searchText = (f: typeof films[number]) =>
       const empty = document.getElementById('empty')!;
       let genre = '', decade = '', timer = 0;
 
+      // Filtering only toggles `hidden`: no measuring or moving of all 485 frames.
+      // The first screenful of results fades up; the rest simply appear.
       function apply() {
         riseIO?.disconnect(); document.querySelector('.grid')?.classList.remove('rise');
         const term = q.value.trim().toLowerCase();
-        const state = still ? null : Flip.getState(cells);
         let n = 0;
+        const fresh: HTMLElement[] = [];
         for (const c of cells) {
           const ok =
             (!genre || (genre === '__standup' ? c.dataset.kind === 'standup' : c.dataset.genres!.split('|').includes(genre) && c.dataset.kind !== 'standup')) &&
             (!decade || c.dataset.decade === decade) &&
             (!term || c.dataset.search!.includes(term));
-          c.hidden = !ok;
-          if (ok) { n++; gsap.set(c, { opacity: 1 }); }
+          if (c.hidden === ok) c.hidden = !ok;
+          if (ok && n++ < 24) fresh.push(c);
         }
         shown.textContent = String(n);
         empty.hidden = n > 0;
-        if (state) Flip.from(state, {
-          duration: .55, ease: 'power3.inOut', absolute: true,
-          onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: .85 }, { opacity: 1, scale: 1, duration: .6, delay: .15 }),
-          onLeave: (els) => gsap.to(els, { opacity: 0, scale: .85, duration: .4 }),
-        });
-        ScrollTrigger.refresh();
+        if (!still) fresh.forEach((c, i) => c.animate(
+          [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 320, delay: i * 14, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }));
+        // the page got shorter or longer: let the scroll animations re-measure, after this frame
+        requestAnimationFrame(() => ScrollTrigger.refresh());
       }
       const pick = (attr: 'genre' | 'decade') => (e: Event) => {
         const b = (e.target as HTMLElement).closest('.chip') as HTMLElement | null;
@@ -587,7 +587,6 @@ const searchText = (f: typeof films[number]) =>
         q.value = preset;
         const g = document.querySelector<HTMLElement>(`.chips:not(.decades) .chip[data-genre="${CSS.escape(preset)}"]`);
         if (g) { q.value = ''; g.click(); } else apply();
-        gsap.set(cells, { opacity: 1 });
       }
     });
   }

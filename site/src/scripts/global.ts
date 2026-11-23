@@ -75,7 +75,29 @@ function initMorph() {
   });
 }
 
+// The nav follows you: once you have scrolled down, scrolling back up slides it in
+// at the top of the screen; scrolling down tucks it away again.
+function initStickyNav() {
+  let lastY = scrollY, ticking = false;
+  const update = () => {
+    ticking = false;
+    const nav = document.querySelector<HTMLElement>('header.top');
+    if (!nav) return;
+    const y = scrollY, dy = y - lastY;
+    if (y < 10) nav.classList.remove('stuck', 'show');
+    else if (y > 320 || nav.classList.contains('stuck')) {
+      nav.classList.add('stuck');
+      if (dy < -4) nav.classList.add('show');
+      else if (dy > 4) nav.classList.remove('show');
+    }
+    if (Math.abs(dy) > 4 || y < 10) lastY = y;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  document.addEventListener('astro:page-load', () => { lastY = scrollY; update(); });
+}
+
 export function initGlobal() {
+  initStickyNav();
   initTilt();
   initMorph();
   document.addEventListener('astro:after-swap', () => { (window as any).__navigated = true; });
