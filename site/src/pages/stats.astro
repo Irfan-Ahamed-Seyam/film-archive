@@ -149,15 +149,14 @@ const search = (name: string) => `/?q=${encodeURIComponent(name)}#collection`;
 
   /* a ledger sheet: ivory paper, red double margin rule, faint ruled lines */
   .folio {
-    --paper: #efe6cf;
+    --paper: var(--card);
     position: relative; max-width: 1080px; margin: 0 auto 70px;
     color: var(--ink);
     background:
       linear-gradient(90deg, transparent 0 58px, rgba(170,50,45,.5) 58px 59px, transparent 59px 62px, rgba(170,50,45,.5) 62px 63px, transparent 63px),
-      radial-gradient(ellipse at 15% 0%, #f7efdc, transparent 55%),
       var(--paper);
     padding: 34px clamp(20px, 4vw, 54px) 44px clamp(78px, 9vw, 104px);
-    box-shadow: 0 40px 60px -28px rgba(0,0,0,.9), 0 10px 18px -10px rgba(0,0,0,.6);
+    box-shadow: 0 40px 60px -28px rgba(60,40,20,.55), 0 10px 18px -10px rgba(60,40,20,.3);
   }
   .folio::before { /* paper fibre */
     content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .3; mix-blend-mode: multiply;
@@ -191,7 +190,7 @@ const search = (name: string) => `/?q=${encodeURIComponent(name)}#collection`;
 
   .records { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 34px; }
   .record { display: grid; grid-template-columns: 54px 1fr; grid-template-rows: auto auto auto; column-gap: 12px; align-items: start; }
-  .record img { grid-row: 1 / 4; width: 54px; box-shadow: 0 6px 12px -4px rgba(0,0,0,.5); }
+  .record img { grid-row: 1 / 4; width: 54px; box-shadow: 0 6px 12px -4px rgba(60,40,20,.35); }
   .record .smallcaps { font-size: 10px; color: #8a2a22; }
   .record b { font-family: var(--f-display); font-weight: 500; font-size: 16px; line-height: 1.2; color: #1d140e; }
   .record .typewriter { font-size: 13px; color: #6b5a44; }
@@ -221,7 +220,7 @@ const search = (name: string) => `/?q=${encodeURIComponent(name)}#collection`;
   .fan { position: relative; width: 92px; height: 44px; }
   .fan img {
     position: absolute; top: 0; left: calc(var(--i) * 14px); width: 30px; height: 44px; object-fit: cover;
-    box-shadow: -2px 2px 5px rgba(0,0,0,.35); border: 1px solid #f3ead6;
+    box-shadow: -2px 2px 5px rgba(60,40,20,.25); border: 1px solid #f3ead6;
     transform: rotate(calc((var(--i) - 2) * 3deg)); transition: transform .45s var(--ease-out), left .45s var(--ease-out);
   }
   .person:hover .fan img { left: calc(var(--i) * 19px - 8px); transform: rotate(calc((var(--i) - 2) * 6deg)) translateY(-3px); }
@@ -231,11 +230,11 @@ const search = (name: string) => `/?q=${encodeURIComponent(name)}#collection`;
 
   .tip {
     position: fixed; z-index: 100; pointer-events: none; max-width: 300px;
-    background: #1a1110; color: var(--ivory); border: 1px solid rgba(184,149,90,.45);
+    background: var(--card); color: var(--ink); border: 1px solid rgba(90,66,38,.45);
     padding: 8px 12px; font-size: 15px; line-height: 1.35;
-    box-shadow: 0 10px 24px -8px #000;
+    box-shadow: 0 10px 24px -8px rgba(60,40,20,.5);
   }
-  .tip b { font-family: var(--f-type); font-weight: 700; font-size: 14px; color: var(--brass-hi); }
+  .tip b { font-family: var(--f-type); font-weight: 700; font-size: 14px; color: var(--red); }
   .tip i { color: var(--ivory-dim); }
 
   @media (max-width: 860px) {

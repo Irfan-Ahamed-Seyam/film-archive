@@ -1,4 +1,5 @@
-// Behaviour shared by every page: ambient poster light, frame tilt, projector flicker.
+// Behaviour shared by every page: frame tilt and the poster morph.
+// (setGlow is a no-op in the paper design: there is no ambient light layer.)
 import { gsap } from 'gsap';
 import { checkNews } from './tickets';
 
@@ -40,19 +41,6 @@ function initTilt() {
   }
 }
 
-// a warm light leak + brief flicker whenever a new page is projected
-function flicker() {
-  if (reduced()) return;
-  const leak = document.getElementById('leak');
-  if (!leak) return;
-  gsap.timeline()
-    .set(leak, { autoAlpha: 0 })
-    .to(leak, { autoAlpha: .45, duration: .07 })
-    .to(leak, { autoAlpha: .12, duration: .05 })
-    .to(leak, { autoAlpha: .3, duration: .06 })
-    .to(leak, { autoAlpha: 0, duration: .7, ease: 'power2.out' });
-}
-
 // The poster morph. Only ONE element per page may carry the transition name,
 // so it is assigned at the moment of navigation instead of to every poster.
 function initMorph() {
@@ -90,7 +78,7 @@ function initMorph() {
 export function initGlobal() {
   initTilt();
   initMorph();
-  document.addEventListener('astro:after-swap', () => { (window as any).__navigated = true; flicker(); });
+  document.addEventListener('astro:after-swap', () => { (window as any).__navigated = true; });
   document.addEventListener('astro:page-load', () => {
     const g = document.querySelector('meta[name="page-glow"]')?.getAttribute('content');
     if (g) setGlow(g);

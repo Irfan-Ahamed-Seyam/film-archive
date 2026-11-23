@@ -1,19 +1,26 @@
 /* =====================================================================
-   THE ARCHIVE - a private film collection
-   Materials: velvet dark, aged ivory, brass, and each poster's own ink.
+   THE ARCHIVE - a private film collection, printed as a catalogue.
+   Materials: uncoated paper, black ink, sepia ink, one red for stamps,
+   and each poster's own colour.
+   Token names are historical: --velvet is now the PAPER, --ivory the INK,
+   --brass the SEPIA second ink. --card is the brighter stock of cards.
    ===================================================================== */
 
 :root {
-  --velvet: #100a0a;
-  --velvet-2: #1a1011;
-  --velvet-3: #24171a;
-  --ivory: #efe5cf;
-  --ivory-2: #e3d6b8;
-  --ivory-dim: #b9ab8e;
-  --brass: #b8955a;
-  --brass-hi: #e6c88e;
-  --brass-lo: #6f5530;
+  --velvet: #ece5d5;      /* paper */
+  --velvet-2: #e4dcc8;
+  --velvet-3: #d8cdb4;
+  --ivory: #1f1813;       /* ink */
+  --ivory-2: #3a2e24;
+  --ivory-dim: #6b5c4b;   /* faded ink */
+  --brass: #8c6a3c;       /* sepia ink */
+  --brass-hi: #5f4524;
+  --brass-lo: #4a361d;
   --ink: #2a1f17;
+  --card: #f8f4ea;        /* card stock */
+  --red: #8a2a22;
+  --line: rgba(60, 42, 22, .22);
+  --shadow: 0 1px 1px rgba(60, 40, 20, .12), 0 14px 26px -14px rgba(60, 40, 20, .45);
   --rule-blue: rgba(70, 110, 150, 0.22);
   --rule-red: rgba(170, 50, 45, 0.55);
 
@@ -23,7 +30,7 @@
 
   --ease-out: cubic-bezier(.2, .8, .2, 1);
   --gutter: clamp(16px, 4vw, 56px);
-  color-scheme: dark;
+  color-scheme: light;
   --z: 1;   /* page zoom on big screens; full-height sizes divide by it */
 }
 html { zoom: var(--z); }
@@ -35,9 +42,7 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   min-height: 100vh;
-  background:
-    radial-gradient(1200px 700px at 50% -10%, #2a1719 0%, transparent 60%),
-    var(--velvet);
+  background: var(--velvet);
   color: var(--ivory);
   font-family: var(--f-text);
   font-size: 19px;
@@ -47,42 +52,20 @@ body {
 }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
-::selection { background: var(--brass); color: var(--velvet); }
+::selection { background: var(--red); color: var(--card); }
 
 /* ---------------------------------------------------------------------
    Atmosphere layers (persist across page navigations)
    --------------------------------------------------------------------- */
-.ambient {
-  position: fixed; inset: -10%;
-  z-index: 0; pointer-events: none;
-  background-color: hsl(30 40% 30%);
-  transition: background-color 1.6s var(--ease-out);
-  opacity: .42;
-}
-/* the falloff sits on its own layer, so a colour change repaints only a flat fill */
-.ambient::after {
-  content: ""; position: absolute; inset: 0; will-change: transform;
-  background: radial-gradient(ellipse 60% 55% at 50% 38%, transparent 0%, var(--velvet) 72%);
-}
+/* paper: a static fibre texture and the faintest age at the edges. No blend modes. */
 .vignette {
   position: fixed; inset: 0; z-index: 90; pointer-events: none;
-  background: radial-gradient(ellipse 85% 75% at 50% 45%, transparent 55%, rgba(0,0,0,.6) 100%);
+  background: radial-gradient(ellipse 90% 80% at 50% 45%, transparent 60%, rgba(110, 80, 40, .10) 100%);
 }
 .grain {
-  position: fixed; inset: -8%; z-index: 91; pointer-events: none;
-  opacity: .09;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-@keyframes grain {
-  0% { transform: translate(0, 0); } 20% { transform: translate(-2%, 1.5%); }
-  40% { transform: translate(1.5%, -2.5%); } 60% { transform: translate(-2.5%, -1%); }
-  80% { transform: translate(2%, 2%); } 100% { transform: translate(0, 0); }
-}
-.leak {
-  position: fixed; inset: 0; z-index: 92; pointer-events: none; opacity: 0; visibility: hidden;
-  background:
-    radial-gradient(60% 80% at 8% 30%, rgba(255, 150, 60, .55), transparent 60%),
-    radial-gradient(40% 50% at 95% 80%, rgba(255, 210, 140, .35), transparent 70%);
+  position: fixed; inset: 0; z-index: 91; pointer-events: none;
+  opacity: .55;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42  0 0 0 0 .33  0 0 0 0 .22  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 main, header.top, footer.foot { position: relative; z-index: 2; }
@@ -107,9 +90,8 @@ main { overflow-x: clip; }
 }
 .ornament::before, .ornament::after {
   content: ""; height: 1px; flex: 1; max-width: 220px;
-  background: linear-gradient(90deg, transparent, var(--brass) 70%);
+  background: var(--brass); opacity: .55;
 }
-.ornament::after { background: linear-gradient(-90deg, transparent, var(--brass) 70%); }
 .ornament .diamond {
   width: 7px; height: 7px; transform: rotate(45deg);
   border: 1px solid var(--brass); flex: none;
@@ -134,9 +116,7 @@ main { overflow-x: clip; }
     radial-gradient(circle at 50% 50%, var(--velvet) 0 3.6px, transparent 4.2px) 0 7px / 22px 12px repeat-x,
     radial-gradient(circle at 50% 50%, var(--velvet) 0 3.6px, transparent 4.2px) 0 calc(100% - 7px) / 22px 12px repeat-x,
     linear-gradient(#0a0606, #0a0606);
-  border-top: 1px solid rgba(184,149,90,.25);
-  border-bottom: 1px solid rgba(184,149,90,.25);
-  opacity: .9;
+  opacity: .92;
 }
 
 /* ---------------------------------------------------------------------
@@ -151,11 +131,11 @@ header.top {
 .home-mark:hover { color: var(--brass-hi); transform: rotate(120deg); }
 .home-mark:focus-visible { outline: 1px solid var(--brass-hi); outline-offset: 4px; border-radius: 50%; }
 nav.links { align-items: center; }
-nav.links a.nav-cta { color: var(--velvet); background: var(--brass); padding: 7px 14px; border-radius: 999px; }
-nav.links a.nav-cta:hover { background: var(--brass-hi); color: var(--velvet); }
+nav.links a.nav-cta { color: var(--card); background: var(--ivory); padding: 7px 14px; border-radius: 2px; }
+nav.links a.nav-cta:hover { background: var(--red); color: var(--card); }
 nav.links { display: flex; gap: 28px; margin-left: auto; }
 nav.links a { color: var(--ivory-dim); transition: color .3s; }
-nav.links a:hover { color: var(--brass-hi); }
+nav.links a:hover { color: var(--ivory); }
 
 /* ---------------------------------------------------------------------
    Framed piece: poster in a frame + engraved plaque
@@ -163,59 +143,42 @@ nav.links a:hover { color: var(--brass-hi); }
 .piece { display: block; perspective: 900px; outline: none; }
 .frame {
   position: relative;
-  padding: 9px;
-  background: linear-gradient(150deg, #2f211b 0%, #160d0b 55%, #24170f 100%);
-  box-shadow:
-    0 1px 0 rgba(255, 220, 160, .08) inset,
-    0 30px 40px -18px rgba(0, 0, 0, .9),
-    0 10px 14px -8px rgba(0, 0, 0, .7);
-}
-.frame::before {           /* brass fillet line inside the frame */
-  content: ""; position: absolute; inset: 4px;
-  border: 1px solid rgba(201, 164, 102, .55);
-  pointer-events: none;
+  padding: 9px;                      /* the white mat */
+  background: #fbf9f3;
+  border: 2px solid #1b1511;          /* the thin black frame */
+  box-shadow: 0 1px 1px rgba(60, 40, 20, .15), 0 18px 28px -16px rgba(60, 40, 20, .55);
 }
 .frame img {
   width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover;
-  background: #1b1212;
-  box-shadow: 0 0 0 1px rgba(0,0,0,.6);
+  background: var(--velvet-2);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.12);
 }
-.glare {
-  position: absolute; inset: 9px; pointer-events: none;
-  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 238, 205, .22), transparent 45%);
-  opacity: 0; transition: opacity .4s;
-}
-.piece:hover .glare, .piece:focus-visible .glare { opacity: 1; }
-.piece:focus-visible .frame { outline: 1px solid var(--brass-hi); outline-offset: 4px; }
+.glare { display: none; }
+.piece:focus-visible .frame { outline: 2px solid var(--red); outline-offset: 4px; }
 
-.plaque {
+.plaque {                 /* a small printed museum label */
   position: relative;
   margin: 14px auto 0; width: 88%;
-  padding: 7px 10px 6px;
+  padding: 6px 10px 5px;
   text-align: center;
-  background: linear-gradient(180deg, #1d1411, #140d0b);
-  border: 1px solid rgba(184, 149, 90, .32);
-  box-shadow: 0 1px 0 rgba(255,220,160,.06) inset, 0 4px 10px -4px rgba(0,0,0,.8);
-  transition: border-color .4s;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgba(60, 40, 20, .12);
+  transition: border-color .3s;
 }
-.plaque::before, .plaque::after {   /* two tiny brass screws */
-  content: ""; position: absolute; top: 50%; width: 4px; height: 4px; margin-top: -2px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, var(--brass-hi), var(--brass-lo));
-}
-.plaque::before { left: 5px; } .plaque::after { right: 5px; }
 .plaque .t {
   display: block;
-  font-family: var(--f-display); text-transform: uppercase;
-  font-size: 10.5px; letter-spacing: .16em; line-height: 1.35;
-  color: var(--brass-hi);
+  font-family: var(--f-display); font-weight: 600;
+  font-size: 13px; letter-spacing: .01em; line-height: 1.35;
+  color: var(--ivory);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .plaque .m {
   display: block; margin-top: 2px;
-  font-family: var(--f-type); font-size: 10.5px; color: var(--ivory-dim);
+  font-family: var(--f-type); font-size: 11px; color: var(--ivory-dim);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.piece:hover .plaque { border-color: rgba(230, 200, 142, .7); }
+.piece:hover .plaque { border-color: rgba(60, 42, 22, .5); }
 
 /* ---------------------------------------------------------------------
    "Good news" note for visitors whose suggestion moved along
@@ -224,9 +187,9 @@ nav.links a:hover { color: var(--brass-hi); }
   position: fixed; right: 20px; bottom: 20px; z-index: 95; max-width: 340px;
   display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: end;
   padding: 16px 18px 14px; color: var(--ink);
-  background: radial-gradient(ellipse at 15% 0%, #f8f0dd, transparent 60%), var(--ivory);
-  border-left: 5px solid #8a2a22;
-  box-shadow: 0 30px 50px -20px rgba(0,0,0,.9), 0 8px 14px -8px rgba(0,0,0,.6);
+  background: var(--card);
+  border-left: 5px solid var(--red);
+  box-shadow: 0 1px 2px rgba(60,40,20,.15), 0 24px 40px -18px rgba(60,40,20,.6);
 }
 .news-kicker { grid-column: 1 / -1; font-family: var(--f-display); text-transform: uppercase; letter-spacing: .26em; font-size: 10px; color: #8a2a22; }
 .news p { margin: 0; font-size: 17px; line-height: 1.35; }
@@ -243,6 +206,7 @@ footer.foot {
   text-align: center; color: var(--ivory-dim); font-size: 14px;
 }
 footer.foot img { height: 12px; display: inline-block; vertical-align: middle; opacity: .7; margin: 0 4px; }
+footer.foot a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 
 /* ---------------------------------------------------------------------
    View transitions: the poster morph
@@ -266,7 +230,5 @@ footer.foot img { height: 12px; display: inline-block; vertical-align: middle; o
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .grain { animation: none; }
-  .ambient { transition: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

@@ -35,26 +35,26 @@ import Base from '../layouts/Base.astro';
 
 <style is:global>
   .adm { padding: 120px var(--gutter) 0; max-width: 1000px; margin: 0 auto; }
-  .adm h2 { font-family: var(--f-display); font-weight: 400; font-size: 28px; margin: 50px 0 14px; border-bottom: 1px solid rgba(184,149,90,.3); padding-bottom: 8px; }
+  .adm h2 { font-family: var(--f-display); font-weight: 400; font-size: 28px; margin: 50px 0 14px; border-bottom: 1px solid rgba(90,66,38,.3); padding-bottom: 8px; }
   .adm h2 small { font-family: var(--f-type); font-size: 14px; color: var(--ivory-dim); }
   .adm-login[hidden] { display: none; }
   .adm-login { display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
-  .adm input { background: rgba(0,0,0,.3); border: 1px solid rgba(184,149,90,.4); color: var(--ivory); padding: 10px 12px; font-size: 15px; outline: none; }
+  .adm input { background: var(--card); border: 1px solid rgba(90,66,38,.4); color: var(--ivory); padding: 10px 12px; font-size: 15px; outline: none; }
   .adm input:focus { border-color: var(--brass-hi); }
-  .adm-btn { all: unset; cursor: pointer; padding: 8px 14px; font-family: var(--f-type); font-size: 13px; color: var(--velvet); background: var(--brass); }
-  .adm-btn.ghost { background: transparent; color: var(--brass-hi); border: 1px solid rgba(184,149,90,.5); }
-  .adm-btn.warn { background: #6e2420; color: var(--ivory); }
+  .adm-btn { all: unset; cursor: pointer; padding: 8px 14px; font-family: var(--f-type); font-size: 13px; color: var(--card); background: var(--ivory); }
+  .adm-btn.ghost { background: transparent; color: var(--brass-hi); border: 1px solid rgba(90,66,38,.5); }
+  .adm-btn.warn { background: #6e2420; color: var(--card); }
   .adm-btn:focus-visible { outline: 1px solid var(--brass-hi); outline-offset: 2px; }
   .adm-msg { width: 100%; text-align: center; color: #e09a8a; font-style: italic; }
   .adm-bar { display: flex; gap: 12px; justify-content: space-between; align-items: start; margin-top: 20px; }
   .adm-add { position: relative; flex: 1; max-width: 480px; }
   .adm-add input { width: 100%; }
-  .adm-results { position: absolute; left: 0; right: 0; top: 100%; z-index: 20; list-style: none; margin: 0; padding: 4px; background: #1d1412; border: 1px solid rgba(184,149,90,.4); }
+  .adm-results { position: absolute; left: 0; right: 0; top: 100%; z-index: 20; list-style: none; margin: 0; padding: 4px; background: var(--card); border: 1px solid rgba(90,66,38,.4); box-shadow: var(--shadow); }
   .adm-results li { display: flex; gap: 10px; align-items: center; padding: 6px; cursor: pointer; }
-  .adm-results li:hover { background: rgba(184,149,90,.15); }
+  .adm-results li:hover { background: rgba(90,66,38,.15); }
   .adm-results img { width: 28px; height: 42px; object-fit: cover; }
   .adm-list { display: flex; flex-direction: column; gap: 10px; }
-  .adm-row { display: grid; grid-template-columns: 46px 1fr auto; gap: 14px; align-items: start; padding: 10px; background: rgba(255,255,255,.03); border: 1px solid rgba(184,149,90,.15); }
+  .adm-row { display: grid; grid-template-columns: 46px 1fr auto; gap: 14px; align-items: start; padding: 10px; background: var(--card); border: 1px solid rgba(90,66,38,.15); }
   .adm-row img { width: 46px; height: 69px; object-fit: cover; }
   .adm-row b { font-family: var(--f-display); font-size: 17px; }
   .adm-row .meta { font-family: var(--f-type); font-size: 12px; color: var(--ivory-dim); }

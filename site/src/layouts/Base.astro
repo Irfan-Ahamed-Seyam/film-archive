@@ -13,7 +13,7 @@ const fullTitle = title ?? HOME_TITLE;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#100a0a" />
+    <meta name="theme-color" content="#ece5d5" />
     <meta name="page-glow" content={glow ?? ''} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,10 +25,8 @@ const fullTitle = title ?? HOME_TITLE;
     <ClientRouter />
   </head>
   <body class:list={{ home }}>
-    <div class="ambient" id="ambient" transition:persist="ambient" style={glow ? `background-color:${glow}` : undefined}></div>
     <div class="vignette" transition:persist="vignette"></div>
     <div class="grain" transition:persist="grain"></div>
-    <div class="leak" id="leak" transition:persist="leak"></div>
 
     <header class="top">
       <a href="/" class="home-mark" aria-label="Home">

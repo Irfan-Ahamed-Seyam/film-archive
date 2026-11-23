@@ -79,9 +79,9 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x0000000000000000
     color: var(--ink);
     background:
       linear-gradient(180deg, transparent 0 52px, rgba(170,50,45,.5) 52px 53px, transparent 53px),
-      radial-gradient(ellipse at 20% 0%, #f7efdc, transparent 60%), var(--ivory);
+      var(--card);
     padding: 16px 30px 26px;
-    box-shadow: 0 40px 60px -25px rgba(0,0,0,.9), 0 10px 18px -10px rgba(0,0,0,.6);
+    box-shadow: 0 40px 60px -25px rgba(60,40,20,.55), 0 10px 18px -10px rgba(60,40,20,.3);
     transform: rotate(-.6deg);
   }
   .req-slip::before {   /* torn-off perforation along the top (drawn, not masked, so the film list can overflow) */
@@ -97,15 +97,15 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x0000000000000000
     width: 100%; border: 0; background: transparent; color: #1f1812; font-size: 16px; padding: 12px 2px; outline: none;
   }
   .slip-field input::placeholder { color: rgba(90,74,56,.45); }
-  .slip-field input:focus { background: rgba(184,149,90,.12); }
+  .slip-field input:focus { background: rgba(90,66,38,.12); }
   .film-pick { position: relative; }
   .results {
     position: absolute; left: -8px; right: -8px; top: calc(100% + 2px); z-index: 30; margin: 0; padding: 6px; list-style: none;
-    background: #fbf6ea; box-shadow: 0 20px 40px -12px rgba(0,0,0,.6), 0 0 0 1px rgba(42,31,23,.15);
+    background: #fbf6ea; box-shadow: 0 20px 40px -12px rgba(60,40,20,.3), 0 0 0 1px rgba(42,31,23,.15);
     max-height: 360px; overflow-y: auto;
   }
   .results li { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: center; padding: 6px 8px; cursor: pointer; }
-  .results li[aria-selected="true"], .results li:hover { background: rgba(184,149,90,.2); }
+  .results li[aria-selected="true"], .results li:hover { background: rgba(90,66,38,.2); }
   .results img, .results .noimg { width: 34px; height: 51px; object-fit: cover; background: #ddd2bb; }
   .results b { font-family: var(--f-display); font-weight: 500; font-size: 15px; color: #1d140e; }
   .results .y { font-family: var(--f-type); font-size: 13px; color: #6b5a44; margin-left: 6px; }
@@ -113,7 +113,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x0000000000000000
   .results .empty-r { display: block; padding: 10px; font-style: italic; color: #6b5a44; cursor: default; }
   .chosen[hidden] { display: none; }
   .chosen { display: grid; grid-template-columns: 46px 1fr auto; gap: 14px; align-items: center; padding: 10px 0; }
-  .chosen img { width: 46px; height: 69px; object-fit: cover; box-shadow: 0 6px 12px -4px rgba(0,0,0,.5); }
+  .chosen img { width: 46px; height: 69px; object-fit: cover; box-shadow: 0 6px 12px -4px rgba(60,40,20,.35); }
   .chosen b { font-family: var(--f-display); font-weight: 600; font-size: 19px; color: #1d140e; display: block; }
   .chosen .y { font-family: var(--f-type); font-size: 13px; color: #6b5a44; }
   .chosen button { all: unset; cursor: pointer; font-family: var(--f-type); font-size: 12px; color: #8a2a22; text-decoration: underline; }
@@ -125,11 +125,10 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x0000000000000000
   .send {
     all: unset; cursor: pointer; padding: 12px 22px;
     font-family: var(--f-display); text-transform: uppercase; letter-spacing: .2em; font-size: 12px; font-weight: 600;
-    color: #2b1d0e; background: linear-gradient(180deg, var(--brass-hi), var(--brass) 55%, #8f6f3d);
-    box-shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 6px 14px -6px rgba(0,0,0,.6);
-    transition: filter .3s, transform .2s;
+    color: var(--card); background: var(--ivory); border-radius: 2px;
+    transition: background .3s, transform .2s;
   }
-  .send:hover:not(:disabled) { filter: brightness(1.08); }
+  .send:hover:not(:disabled) { background: var(--red); }
   .send:active:not(:disabled) { transform: translateY(1px); }
   .send:disabled { opacity: .45; cursor: not-allowed; }
   .send:focus-visible { outline: 2px solid #8a2a22; outline-offset: 3px; }
@@ -138,12 +137,11 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x0000000000000000
 
   .slot {
     position: relative; z-index: 1; margin: -6px auto 0; width: 78%; height: 30px;
-    background: linear-gradient(180deg, #050303, #1a1210);
-    border: 2px solid; border-color: var(--brass-lo) var(--brass) var(--brass-hi) var(--brass);
-    border-radius: 3px; box-shadow: 0 0 0 5px #120c0b, 0 0 0 6px rgba(184,149,90,.35), 0 20px 30px -10px #000;
+    background: #1b1511;
+    border-radius: 2px; box-shadow: 0 0 0 5px var(--velvet-2), 0 0 0 6px var(--line), inset 0 3px 4px #000;
     display: grid; place-items: center;
   }
-  .slot span { color: var(--brass); font-size: 10px; position: absolute; top: 42px; }
+  .slot span { color: var(--ivory-dim); font-size: 10px; position: absolute; top: 42px; }
 
   /* ---- board of pinned requests ---- */
   .req-board { margin-top: 130px; }
@@ -152,16 +150,16 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x0000000000000000
     --rot: 0deg;
     position: relative; display: grid; grid-template-columns: 82px 1fr; gap: 16px;
     padding: 18px 18px 14px; color: var(--ink);
-    background: radial-gradient(ellipse at 20% 0%, #f7efdc, transparent 60%), var(--ivory);
-    box-shadow: 0 24px 36px -20px rgba(0,0,0,.9), 0 6px 10px -6px rgba(0,0,0,.6);
+    background: var(--card);
+    box-shadow: 0 24px 36px -20px rgba(60,40,20,.55), 0 6px 10px -6px rgba(60,40,20,.3);
     transform: rotate(var(--rot));
   }
-  .pin::before {   /* brass pin */
+  .pin::before {   /* a red map pin */
     content: ""; position: absolute; top: -7px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #fff2c8, var(--brass-hi) 30%, var(--brass-lo) 80%);
-    box-shadow: 0 3px 4px rgba(0,0,0,.6);
+    background: var(--red);
+    box-shadow: 0 2px 3px rgba(60,40,20,.35);
   }
-  .pin img, .pin .noimg { width: 82px; height: 123px; object-fit: cover; box-shadow: 0 8px 14px -6px rgba(0,0,0,.5); background: #ddd2bb; }
+  .pin img, .pin .noimg { width: 82px; height: 123px; object-fit: cover; box-shadow: 0 8px 14px -6px rgba(60,40,20,.35); background: #ddd2bb; }
   .pin h3 { margin: 0; font-family: var(--f-display); font-weight: 600; font-size: 19px; line-height: 1.2; color: #1d140e; }
   .pin .y { font-family: var(--f-type); font-size: 13px; color: #6b5a44; }
   .pin .from { margin: 8px 0 0; font-size: 16px; color: #3a2d22; }
@@ -173,7 +171,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x0000000000000000
     all: unset; cursor: pointer; font-family: var(--f-display); text-transform: uppercase; letter-spacing: .16em; font-size: 10.5px; font-weight: 600;
     padding: 7px 12px; color: #8a2a22; border: 1.5px solid #8a2a22; border-radius: 2px; transition: background .25s, color .25s;
   }
-  .second:hover:not(:disabled) { background: #8a2a22; color: var(--ivory); }
+  .second:hover:not(:disabled) { background: #8a2a22; color: var(--card); }
   .second:disabled { opacity: .55; cursor: default; }
   .second:focus-visible { outline: 2px solid #8a2a22; outline-offset: 2px; }
   .pin .stamped {
