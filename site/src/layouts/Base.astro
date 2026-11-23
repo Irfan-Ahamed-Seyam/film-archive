@@ -6,6 +6,8 @@ import { HOME_TITLE } from '../lib/films';
 interface Props { title?: string; description?: string; glow?: string; home?: boolean }
 const { title, description = HOME_TITLE, glow, home = false } = Astro.props;
 const fullTitle = title ?? HOME_TITLE;
+const path = Astro.url.pathname;
+const cur = (href: string) => (path.startsWith(href) ? 'page' : undefined);
 ---
 <html lang="en">
   <head>
@@ -39,12 +41,13 @@ const fullTitle = title ?? HOME_TITLE;
           <circle cx="25.5" cy="17" r="3.6" fill="none" stroke="currentColor" stroke-width="1.1"/>
         </svg>
       </a>
+      <span class="runhead" aria-hidden="true"></span>
       <nav class="links smallcaps">
         <a href="/#collection">Collection</a>
         <a href="/#boxsets">Box Sets</a>
-        <a href="/watchlist/">Watchlist</a>
-        <a href="/stats/">Stats</a>
-        <a href="/suggest/" class="nav-cta">Suggest a film</a>
+        <a href="/watchlist/" aria-current={cur('/watchlist/')}>Watchlist</a>
+        <a href="/stats/" aria-current={cur('/stats/')}>Stats</a>
+        <a href="/suggest/" class="nav-cta" aria-current={cur('/suggest/')}>Suggest a film</a>
       </nav>
     </header>
 

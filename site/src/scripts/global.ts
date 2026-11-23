@@ -75,6 +75,41 @@ function initMorph() {
   });
 }
 
+// The running head: like the top line of a printed page, it names where you are.
+// On the home page that is the section in view; elsewhere the page's title.
+const HOME_SECTIONS: [string, string][] = [['boxsets', 'Box Sets'], ['collection', 'The Collection']];
+function runningHead(nav: HTMLElement) {
+  const head = nav.querySelector<HTMLElement>('.runhead');
+  if (!head) return;
+  let text = '', section = '';
+  if (document.getElementById('collection')) {
+    for (const [id, name] of HOME_SECTIONS) {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top < innerHeight * .35) { text = name; section = id; }
+    }
+    text ||= 'Movies I’ve watched';
+    nav.querySelectorAll<HTMLAnchorElement>('a[href^="/#"]').forEach((a) => {
+      if (a.hash === '#' + section) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
+  } else {
+    text = document.querySelector('main h1')?.textContent?.trim() ?? '';
+  }
+  if (head.textContent !== text) head.textContent = text;
+  // on a phone the links scroll sideways: keep the current one in view
+  const links = nav.querySelector<HTMLElement>('nav.links');
+  const current = links?.querySelector<HTMLElement>('a[aria-current]:not(.nav-cta)');
+  if (links && current && links.scrollWidth > links.clientWidth && current.dataset.shown !== '1') {
+    links.querySelectorAll<HTMLElement>('a').forEach((x) => delete x.dataset.shown);
+    current.dataset.shown = '1';
+    links.scrollTo({ left: current.offsetLeft - links.clientWidth / 2 + current.offsetWidth / 2 });
+  }
+  if (links && !links.dataset.fade) {   // fade the left edge only once the row has been scrolled
+    links.dataset.fade = '1';
+    const fade = () => links.classList.toggle('scrolled', links.scrollLeft > 4);
+    links.addEventListener('scroll', fade, { passive: true }); fade();
+  }
+}
+
 // The nav follows you: once you have scrolled down, scrolling back up slides it in
 // at the top of the screen; scrolling down tucks it away again.
 function initStickyNav() {
@@ -91,6 +126,7 @@ function initStickyNav() {
       else if (dy > 4) nav.classList.remove('show');
     }
     if (Math.abs(dy) > 4 || y < 10) lastY = y;
+    if (nav.classList.contains('stuck')) runningHead(nav);
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   document.addEventListener('astro:page-load', () => { lastY = scrollY; update(); });

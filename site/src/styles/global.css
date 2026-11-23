@@ -127,15 +127,23 @@ header.top {
   padding: 22px var(--gutter);
   position: absolute; left: 0; right: 0; top: 0; z-index: 20;
 }
-/* after scrolling down, the bar becomes a fixed strip of paper that slides in on scroll-up */
+/* After scrolling down the bar becomes a running head, as at the top of a printed page:
+   home mark, where you are, the nav, and a printer's double rule beneath. */
 header.top.stuck {
-  position: fixed; padding-top: 12px; padding-bottom: 12px;
-  background: var(--velvet); border-bottom: 1px solid var(--line);
-  box-shadow: 0 8px 20px -14px rgba(60, 40, 20, .45);
-  transform: translateY(calc(-100% - 2px)); transition: transform .35s var(--ease-out);
+  position: fixed; padding-top: 10px; padding-bottom: 9px;
+  background: var(--velvet);
+  border-bottom: 3px double rgba(31, 24, 19, .55);
+  box-shadow: 0 12px 18px -18px rgba(60, 40, 20, .5);
+  transform: translateY(calc(-100% - 4px)); transition: transform .35s var(--ease-out);
 }
 header.top.stuck.show { transform: none; }
-header.top.stuck .home-mark svg { width: 28px; height: 28px; }
+header.top.stuck .home-mark svg { width: 26px; height: 26px; }
+.runhead { display: none; }
+header.top.stuck .runhead {
+  display: block; min-width: 0; margin-left: 16px; padding-left: 16px; border-left: 1px solid var(--line);
+  font-family: var(--f-display); font-style: italic; font-size: 20px; line-height: 1.2; color: var(--ivory);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 @media (prefers-reduced-motion: reduce) { header.top.stuck { transition: none; } }
 .home-mark { display: inline-flex; color: var(--brass); transition: color .3s, transform .8s var(--ease-out); }
 .home-mark:hover { color: var(--brass-hi); transform: rotate(120deg); }
@@ -146,6 +154,8 @@ nav.links a.nav-cta:hover { background: var(--red); color: var(--card); }
 nav.links { display: flex; gap: 28px; margin-left: auto; }
 nav.links a { color: var(--ivory-dim); transition: color .3s; }
 nav.links a:hover { color: var(--ivory); }
+nav.links a[aria-current]:not(.nav-cta) { color: var(--ivory); text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 1px; text-underline-offset: 7px; }
+nav.links { flex: none; padding-left: 24px; }
 
 /* ---------------------------------------------------------------------
    Framed piece: poster in a frame + engraved plaque
@@ -235,6 +245,15 @@ footer.foot a { text-decoration: underline; text-decoration-color: var(--line); 
   nav.links::-webkit-scrollbar { display: none; }
   nav.links a { flex: none; }
   nav.links a.nav-cta { order: -1; }
+  /* the running head on a phone: one row, the nav scrolls sideways */
+  header.top.stuck { flex-direction: row; align-items: center; gap: 12px; }
+  header.top.stuck .runhead { display: none; }
+  header.top.stuck nav.links { flex: 1; min-width: 0; padding-left: 0; padding-right: 28px;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+            mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
+  header.top.stuck nav.links.scrolled {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 30px, #000 calc(100% - 36px), transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 30px, #000 calc(100% - 36px), transparent); }
 }
 @media (max-width: 560px) {
 }
