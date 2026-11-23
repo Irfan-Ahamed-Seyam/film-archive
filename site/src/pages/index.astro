@@ -439,6 +439,48 @@ const searchText = (f: typeof films[number]) =>
     return () => { alive = false; clearTimeout(timer); io.disconnect(); document.removeEventListener('visibilitychange', onVis); };
   }
 
+  // does a collection cell pass the current search / genre / decade?
+  function matches(c: HTMLElement, term: string, genre: string, decade: string) {
+    return (!genre || (genre === '__standup' ? c.dataset.kind === 'standup' : c.dataset.genres!.split('|').includes(genre) && c.dataset.kind !== 'standup')) &&
+      (!decade || c.dataset.decade === decade) &&
+      (!term || c.dataset.search!.includes(term));
+  }
+
+  // ---- returning from a film (link or Back) ----
+  // Runs in astro:after-swap, i.e. BEFORE the browser captures the new page for the view
+  // transition: filters from the address are applied and the poster you opened is put back
+  // at the same spot on screen, so the poster morph has somewhere to fly to.
+  type Ret = { href: string; top: number };
+  const readRet = (): Ret | null => { try { return JSON.parse(sessionStorage.getItem('ret') || 'null'); } catch { return null; } };
+  function placeReturn() {
+    const ret = readRet();
+    const el = ret && document.querySelector<HTMLElement>(`#grid a.piece[href="${CSS.escape(ret.href)}"]`);
+    if (!ret || !el || el.hidden) return null;
+    const off = el.getBoundingClientRect().top - ret.top;
+    if (Math.abs(off) > 1) window.scrollTo({ top: window.scrollY + off, behavior: 'instant' });
+    return { el, ret };
+  }
+  document.addEventListener('astro:after-swap', () => {
+    if (!(window as any).__traverse || !document.getElementById('grid')) return;
+    const sp = new URLSearchParams(location.search);
+    const term = (sp.get('q') ?? '').toLowerCase(), g = sp.get('genre') ?? '', d = sp.get('decade') ?? '';
+    if (term || g || d) {
+      document.querySelector('.grid')?.classList.remove('rise');
+      document.querySelectorAll<HTMLElement>('#grid .cell').forEach((c) => { c.hidden = !matches(c, term, g, d); });
+    }
+    // cells skip rendering while off screen (content-visibility), and a skipped element
+    // can't be captured for the transition: render this one regardless
+    const placed = placeReturn();
+    if (placed) placed.el.style.contentVisibility = 'visible';
+  });
+  function holdReturn() {
+    let frames = 0, stop = false;
+    const quit = () => { stop = true; };
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((t) => addEventListener(t, quit, { once: true, passive: true }));
+    const hold = () => { if (stop || !placeReturn()) return; if (++frames < 60) requestAnimationFrame(hold); };
+    hold();
+  }
+
   let riseIO: IntersectionObserver | null = null;
   function riseGrid() {
     const grid = document.querySelector<HTMLElement>('.grid');
@@ -548,22 +590,19 @@ const searchText = (f: typeof films[number]) =>
 
       // Filtering only toggles `hidden`: no measuring or moving of all 485 frames.
       // The first screenful of results fades up; the rest simply appear.
-      function apply() {
+      function apply(fade = true) {
         riseIO?.disconnect(); document.querySelector('.grid')?.classList.remove('rise');
         const term = q.value.trim().toLowerCase();
         let n = 0;
         const fresh: HTMLElement[] = [];
         for (const c of cells) {
-          const ok =
-            (!genre || (genre === '__standup' ? c.dataset.kind === 'standup' : c.dataset.genres!.split('|').includes(genre) && c.dataset.kind !== 'standup')) &&
-            (!decade || c.dataset.decade === decade) &&
-            (!term || c.dataset.search!.includes(term));
+          const ok = matches(c, term, genre, decade);
           if (c.hidden === ok) c.hidden = !ok;
           if (ok && n++ < 24) fresh.push(c);
         }
         shown.textContent = String(n);
         empty.hidden = n > 0;
-        if (!still) fresh.forEach((c, i) => c.animate(
+        if (!still && fade) fresh.forEach((c, i) => c.animate(
           [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }],
           { duration: 320, delay: i * 14, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }));
         // the page got shorter or longer: let the scroll animations re-measure, after this frame
@@ -599,7 +638,7 @@ const searchText = (f: typeof films[number]) =>
       const pq = sp.get('q') ?? '', pg = sp.get('genre') ?? '', pd = sp.get('decade') ?? '';
       const asGenre = pq && !pg && document.querySelector<HTMLElement>(`.chips:not(.decades) .chip[data-genre="${CSS.escape(pq)}"]`);
       if (asGenre) asGenre.click();
-      else if (pq || pg || pd) { q.value = pq; genre = pg; decade = pd; setChips(); apply(); }
+      else if (pq || pg || pd) { q.value = pq; genre = pg; decade = pd; setChips(); apply(!(window as any).__traverse); }
 
       // remember which poster was opened and where it sat on screen...
       document.getElementById('grid')!.addEventListener('click', (e) => {
@@ -607,27 +646,10 @@ const searchText = (f: typeof films[number]) =>
         if (!a) return;
         try { sessionStorage.setItem('ret', JSON.stringify({ to: a.pathname, href: a.getAttribute('href'), top: a.getBoundingClientRect().top })); } catch {}
       });
-      // ...and on the way back, put that poster at the same spot again
-      // (anchored to the poster, not a pixel offset: unrendered rows above are only estimates)
-      if ((window as any).__traverse) {
-        let ret: { href: string; top: number } | null = null;
-        try { ret = JSON.parse(sessionStorage.getItem('ret') || 'null'); } catch {}
-        const el = ret && document.querySelector<HTMLElement>(`#grid a.piece[href="${CSS.escape(ret.href)}"]`);
-        if (ret && el && !el.hidden) {
-          // the page keeps settling for a moment (rows render, images and fonts arrive):
-          // hold the poster in place until it does, unless the visitor starts scrolling first
-          let frames = 0, stop = false;
-          const quit = () => { stop = true; };
-          ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((t) => addEventListener(t, quit, { once: true, passive: true }));
-          const hold = () => {
-            if (stop) return;
-            const off = el.getBoundingClientRect().top - ret!.top;
-            if (Math.abs(off) > 1) window.scrollTo({ top: window.scrollY + off, behavior: 'instant' });
-            if (++frames < 60) requestAnimationFrame(hold);
-          };
-          hold();
-        }
-      }
+      // ...and on the way back it was put at the same spot in astro:after-swap (below).
+      // The page keeps settling for a moment (rows render, images and fonts arrive):
+      // hold the poster there until it does, unless the visitor starts scrolling first.
+      if ((window as any).__traverse) holdReturn();
     });
   }
 

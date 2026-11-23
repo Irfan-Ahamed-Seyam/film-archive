@@ -69,10 +69,9 @@ function initMorph() {
     clear(e.newDocument);
     target.style.viewTransitionName = 'poster';
   });
-  // names are only needed during the transition
-  document.addEventListener('astro:page-load', () => {
-    document.querySelectorAll<HTMLElement>('a [data-film]').forEach((el) => { el.style.viewTransitionName = ''; });
-  });
+  // (No clean-up on page-load: it ran before the browser captured the new page, which
+  // stripped the name from the collection poster and killed the morph on the way back.
+  // Every click and every return clears stale names before naming one, so one is never two.)
 }
 
 // The running head: like the top line of a printed page, it names where you are.
