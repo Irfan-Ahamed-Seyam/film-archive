@@ -10125,6 +10125,55 @@
   "imdb_id": "tt7653254"
  },
  {
+  "id": 1023922,
+  "kind": "movie",
+  "title": "MaXXXine",
+  "original_title": null,
+  "sheet_title": "MaXXXine",
+  "year": 2024,
+  "release_date": "2024-07-04",
+  "runtime": 103,
+  "language": "en",
+  "countries": [
+   "US"
+  ],
+  "genres": [
+   "Horror",
+   "Mystery",
+   "Thriller"
+  ],
+  "tagline": "Hollywood is a killer.",
+  "overview": "In 1980s Hollywood, adult film star and aspiring actress Maxine Minx finally gets her big break. But as a mysterious killer stalks the starlets of Hollywood, a trail of blood threatens to reveal her sinister past.",
+  "directors": [
+   "Ti West"
+  ],
+  "cast": [
+   {
+    "name": "Mia Goth",
+    "character": "Maxine Minx"
+   },
+   {
+    "name": "Elizabeth Debicki",
+    "character": "Elizabeth Bender"
+   },
+   {
+    "name": "Moses Sumney",
+    "character": "Leon"
+   },
+   {
+    "name": "Michelle Monaghan",
+    "character": "Detective Williams"
+   }
+  ],
+  "collection": {
+   "id": 950289,
+   "name": "X Collection"
+  },
+  "poster": "posters/1023922.jpg",
+  "backdrop_path": "/viKEEaaCaZ0hZ2nGuvIEozlLooL.jpg",
+  "imdb_id": "tt22048412"
+ },
+ {
   "id": 524738,
   "kind": "movie",
   "title": "May the Devil Take You",
