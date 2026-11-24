@@ -1269,6 +1269,53 @@
   "imdb_id": "tt10304142"
  },
  {
+  "id": 8699,
+  "kind": "movie",
+  "title": "Anchorman: The Legend of Ron Burgundy",
+  "original_title": null,
+  "sheet_title": "Anchorman: The Legend of Ron Burgundy",
+  "year": 2004,
+  "release_date": "2004-06-28",
+  "runtime": 95,
+  "language": "en",
+  "countries": [
+   "US"
+  ],
+  "genres": [
+   "Comedy"
+  ],
+  "tagline": "They bring you the news so you don't have to get it yourself.",
+  "overview": "It's the 1970s and San Diego anchorman Ron Burgundy is the top dog in local TV, but that's all about to change when ambitious reporter Veronica Corningstone arrives as a new employee at his station.",
+  "directors": [
+   "Adam McKay"
+  ],
+  "cast": [
+   {
+    "name": "Will Ferrell",
+    "character": "Ron Burgundy"
+   },
+   {
+    "name": "Christina Applegate",
+    "character": "Veronica Corningstone"
+   },
+   {
+    "name": "Paul Rudd",
+    "character": "Brian Fantana"
+   },
+   {
+    "name": "Steve Carell",
+    "character": "Brick Tamland"
+   }
+  ],
+  "collection": {
+   "id": 93791,
+   "name": "Anchorman Collection"
+  },
+  "poster": "posters/8699.jpg",
+  "backdrop_path": "/qWSI9Lpq8K4o1n9ZD9zUVD4Gds1.jpg",
+  "imdb_id": "tt0357413"
+ },
+ {
   "id": 534780,
   "kind": "movie",
   "title": "Andhadhun",
