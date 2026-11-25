@@ -9,7 +9,6 @@ title,year,kind,tmdb_id,tmdb_title,tmdb_year,confidence,status,runner_up
 22 Jump Street,2014,movie,187017,22 Jump Street,2014,0.998,ok,
 300: Rise of an Empire,2014,movie,53182,300: Rise of an Empire,2014,0.995,ok,
 6 Underground,2019,movie,509967,6 Underground,2019,0.99,ok,6ft Hick - Notes From The Underground (2010) id=185216 0.325
-Anchorman: The Legend of Ron Burgundy,2004,movie,8699,Anchorman: The Legend of Ron Burgundy,2004,0.988,ok,
 A Fistful of Dollars,1964,movie,391,A Fistful of Dollars,1964,0.989,ok,A Fistful of Dollars Remake (None) id=1314732 0.636
 A Million Ways to Die in the West,2014,movie,188161,A Million Ways to Die in the West,2014,0.987,ok,
 A Quiet Place,2018,movie,447332,A Quiet Place,2018,1.0,ok,A Quiet Place (2016) id=384154 0.734
@@ -25,6 +24,8 @@ American Hustle,2013,movie,168672,American Hustle,2013,0.996,ok,The Making of Am
 American Made,2017,movie,337170,American Made,2017,0.989,ok,American Factory (2019) id=565716 0.616
 American Psycho,2000,movie,1359,American Psycho,2000,1.0,ok,American Psycho (None) id=1249693 0.725
 Amsterdam,2022,movie,664469,Amsterdam,2022,0.973,ok,Amsterdam (2020) id=1791133 0.7
+Anchorman 2: The Legend Continues,2013,movie,109443,Anchorman 2: The Legend Continues,2013,0.98,ok,
+Anchorman: The Legend of Ron Burgundy,2004,movie,8699,Anchorman: The Legend of Ron Burgundy,2004,0.988,ok,
 Andhadhun,2018,movie,534780,Andhadhun,2018,0.956,ok,
 Angels & Demons,2009,movie,13448,Angels & Demons,2009,0.996,ok,Angels and Demons (2010) id=1221148 0.826
 Annabelle: Creation,2017,movie,396422,Annabelle: Creation,2017,0.992,ok,The Confession (2017) id=548710 0.506

@@ -1269,6 +1269,53 @@
   "imdb_id": "tt10304142"
  },
  {
+  "id": 109443,
+  "kind": "movie",
+  "title": "Anchorman 2: The Legend Continues",
+  "original_title": null,
+  "sheet_title": "Anchorman 2: The Legend Continues",
+  "year": 2013,
+  "release_date": "2013-12-18",
+  "runtime": 119,
+  "language": "en",
+  "countries": [
+   "US"
+  ],
+  "genres": [
+   "Comedy"
+  ],
+  "tagline": "Bigger. Better. Burgundy-er.",
+  "overview": "With the 70s behind him, San Diego's top rated newsman, Ron Burgundy, returns to take New York's first 24-hour news channel by storm.",
+  "directors": [
+   "Adam McKay"
+  ],
+  "cast": [
+   {
+    "name": "Will Ferrell",
+    "character": "Ron Burgundy"
+   },
+   {
+    "name": "Steve Carell",
+    "character": "Brick Tamland"
+   },
+   {
+    "name": "Paul Rudd",
+    "character": "Brian Fantana"
+   },
+   {
+    "name": "David Koechner",
+    "character": "Champ Kind"
+   }
+  ],
+  "collection": {
+   "id": 93791,
+   "name": "Anchorman Collection"
+  },
+  "poster": "posters/109443.jpg",
+  "backdrop_path": "/hYY7wC3vuwSmoRdcMalVMjPC0a0.jpg",
+  "imdb_id": "tt1229340"
+ },
+ {
   "id": 8699,
   "kind": "movie",
   "title": "Anchorman: The Legend of Ron Burgundy",
