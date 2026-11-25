@@ -11841,6 +11841,54 @@
   "imdb_id": "tt5040012"
  },
  {
+  "id": 75656,
+  "kind": "movie",
+  "title": "Now You See Me",
+  "original_title": null,
+  "sheet_title": "Now You See Me",
+  "year": 2013,
+  "release_date": "2013-05-29",
+  "runtime": 116,
+  "language": "en",
+  "countries": [
+   "US"
+  ],
+  "genres": [
+   "Thriller",
+   "Crime"
+  ],
+  "tagline": "The closer you look, the less you’ll see.",
+  "overview": "An FBI agent and an Interpol detective track a team of illusionists who pull off bank heists during their performances and reward their audiences with the money.",
+  "directors": [
+   "Louis Leterrier"
+  ],
+  "cast": [
+   {
+    "name": "Jesse Eisenberg",
+    "character": "J. Daniel Atlas"
+   },
+   {
+    "name": "Woody Harrelson",
+    "character": "Merritt McKinney"
+   },
+   {
+    "name": "Isla Fisher",
+    "character": "Henley Reeves"
+   },
+   {
+    "name": "Dave Franco",
+    "character": "Jack Wilder"
+   }
+  ],
+  "collection": {
+   "id": 382685,
+   "name": "Now You See Me Collection"
+  },
+  "poster": "posters/75656.jpg",
+  "backdrop_path": "/574x1IR4TwHPOmMEol5tGe2aEfh.jpg",
+  "imdb_id": "tt1670345"
+ },
+ {
   "id": 291805,
   "kind": "movie",
   "title": "Now You See Me 2",
