@@ -15895,6 +15895,58 @@
   "imdb_id": "tt2250912"
  },
  {
+  "id": 324857,
+  "kind": "movie",
+  "title": "Spider-Man: Into the Spider-Verse",
+  "original_title": null,
+  "sheet_title": "Spider-Man: Into the Spider-Verse",
+  "year": 2018,
+  "release_date": "2018-12-06",
+  "runtime": 117,
+  "language": "en",
+  "countries": [
+   "US"
+  ],
+  "genres": [
+   "Animation",
+   "Action",
+   "Adventure",
+   "Science Fiction"
+  ],
+  "tagline": "Enter a universe where more than one wears the mask.",
+  "overview": "Struggling to find his place in the world while juggling school and family, Brooklyn teenager Miles Morales is unexpectedly bitten by a radioactive spider and develops unfathomable powers just like the one and only Spider-Man.",
+  "directors": [
+   "Bob Persichetti",
+   "Peter Ramsey",
+   "Rodney Rothman"
+  ],
+  "cast": [
+   {
+    "name": "Shameik Moore",
+    "character": "Miles Morales (voice)"
+   },
+   {
+    "name": "Jake Johnson",
+    "character": "Peter B. Parker (voice)"
+   },
+   {
+    "name": "Hailee Steinfeld",
+    "character": "Gwen Stacy (voice)"
+   },
+   {
+    "name": "Mahershala Ali",
+    "character": "Uncle Aaron (voice)"
+   }
+  ],
+  "collection": {
+   "id": 573436,
+   "name": "Spider-Man: Spider-Verse Collection"
+  },
+  "poster": "posters/324857.jpg",
+  "backdrop_path": "/1ntePsIqeklfmrQJqZPncCydsqY.jpg",
+  "imdb_id": "tt4633694"
+ },
+ {
   "id": 634649,
   "kind": "movie",
   "title": "Spider-Man: No Way Home",
