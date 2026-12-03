@@ -5226,6 +5226,54 @@
   "imdb_id": "tt1160419"
  },
  {
+  "id": 693134,
+  "kind": "movie",
+  "title": "Dune: Part Two",
+  "original_title": null,
+  "sheet_title": "Dune: Part Two",
+  "year": 2024,
+  "release_date": "2024-02-27",
+  "runtime": 167,
+  "language": "en",
+  "countries": [
+   "US"
+  ],
+  "genres": [
+   "Science Fiction",
+   "Adventure"
+  ],
+  "tagline": "Long live the fighters.",
+  "overview": "Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family.",
+  "directors": [
+   "Denis Villeneuve"
+  ],
+  "cast": [
+   {
+    "name": "Timothée Chalamet",
+    "character": "Paul Atreides"
+   },
+   {
+    "name": "Zendaya",
+    "character": "Chani"
+   },
+   {
+    "name": "Rebecca Ferguson",
+    "character": "Jessica"
+   },
+   {
+    "name": "Javier Bardem",
+    "character": "Stilgar"
+   }
+  ],
+  "collection": {
+   "id": 726871,
+   "name": "Dune Collection"
+  },
+  "poster": "posters/693134.jpg",
+  "backdrop_path": "/eZ239CUp1d6OryZEBPnO2n87gMG.jpg",
+  "imdb_id": "tt15239678"
+ },
+ {
   "id": 58302,
   "kind": "movie",
   "title": "Dus",
