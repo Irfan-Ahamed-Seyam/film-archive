@@ -5134,6 +5134,54 @@
   "imdb_id": "tt15501640"
  },
  {
+  "id": 1269325,
+  "kind": "movie",
+  "title": "Drishyam: The Conclusion",
+  "original_title": "दृश्यम: आखिरी हिस्सा",
+  "sheet_title": "Drishyam: The Conclusion",
+  "year": 2026,
+  "release_date": "2026-10-01",
+  "runtime": 148,
+  "language": "hi",
+  "countries": [
+   "IN"
+  ],
+  "genres": [
+   "Crime",
+   "Thriller"
+  ],
+  "tagline": null,
+  "overview": "Years after outsmarting the police, Vijay Salgaonkar's past resurfaces when a new evidence threatens to expose his secret. As the investigation reopens, he must outwit the system once again to save his family.",
+  "directors": [
+   "Abhishek Pathak"
+  ],
+  "cast": [
+   {
+    "name": "Ajay Devgn",
+    "character": "Vijay Salgaonkar"
+   },
+   {
+    "name": "Jaideep Ahlawat",
+    "character": "SP Rajveer Singh Tomar"
+   },
+   {
+    "name": "Tabu",
+    "character": "Meera Deshmukh"
+   },
+   {
+    "name": "Shriya Saran",
+    "character": "Nandini Salgaonkar"
+   }
+  ],
+  "collection": {
+   "id": 1029834,
+   "name": "Drishyam Collection"
+  },
+  "poster": "posters/1269325.jpg",
+  "backdrop_path": "/slSC0xYHynkHAwIdLPqfW9Blcow.jpg",
+  "imdb_id": "tt27050858"
+ },
+ {
   "id": 64690,
   "kind": "movie",
   "title": "Drive",
