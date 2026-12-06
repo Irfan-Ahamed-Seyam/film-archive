@@ -7780,6 +7780,53 @@
   "imdb_id": "tt28015403"
  },
  {
+  "id": 109513,
+  "kind": "movie",
+  "title": "Hit & Run",
+  "original_title": null,
+  "sheet_title": "Hit and Run",
+  "year": 2012,
+  "release_date": "2012-08-22",
+  "runtime": 100,
+  "language": "en",
+  "countries": [
+   "US"
+  ],
+  "genres": [
+   "Action",
+   "Comedy",
+   "Romance"
+  ],
+  "tagline": "A Comedy That Never Takes Its Foot Off The Gas",
+  "overview": "When former getaway driver Charlie Bronson jeopardises his Witness Protection Plan identity in order to help his girlfriend get to Los Angeles, the feds and Charlie's former gang chase them on the road.",
+  "directors": [
+   "Dax Shepard",
+   "David Palmer"
+  ],
+  "cast": [
+   {
+    "name": "Dax Shepard",
+    "character": "Charles Bronson/Yul Perrkins"
+   },
+   {
+    "name": "Kristen Bell",
+    "character": "Annie Bean"
+   },
+   {
+    "name": "Bradley Cooper",
+    "character": "Alex Dmitri"
+   },
+   {
+    "name": "Tom Arnold",
+    "character": "Randy Anderson"
+   }
+  ],
+  "collection": null,
+  "poster": "posters/109513.jpg",
+  "backdrop_path": "/hFAZTCexK4ZuqecUPrkSKoweBmi.jpg",
+  "imdb_id": "tt2097307"
+ },
+ {
   "id": 1430077,
   "kind": "movie",
   "title": "Hokum",
