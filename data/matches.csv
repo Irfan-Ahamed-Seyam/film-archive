@@ -3,7 +3,6 @@ title,year,kind,tmdb_id,tmdb_title,tmdb_year,confidence,status,runner_up
 300,2006,movie,1271,300,2007,0.95,ok,Rescue Bus 300 (2018) id=558615 0.651
 12 Angry Men,1957,movie,389,12 Angry Men,1957,1.0,ok,12 Angry Men (1997) id=12219 0.701
 12 Monkeys,1995,movie,63,Twelve Monkeys,1995,0.799,check,Short cuts : L'Armée des 12 singes de Terry Gilliam (2026) id=1608921 0.099
-Dune: Part Two,2024,movie,693134,Dune: Part Two,2024,0.998,ok,
 2 Guns,2013,movie,136400,2 Guns,2013,0.988,ok,Two Guns (2005) id=294985 0.429
 2001: A Space Odyssey,1968,movie,62,2001: A Space Odyssey,1968,1.0,ok,A Primer for '2001: A Space Odyssey' (1970) id=1085352 0.553
 21 Jump Street,2012,movie,64688,21 Jump Street,2012,1.0,ok,
@@ -108,10 +107,13 @@ Doctor Strange,2016,movie,284052,Doctor Strange,2016,1.0,ok,Doctor Strange (2007
 Doctor Strange in the Multiverse of Madness,2022,movie,453395,Doctor Strange in the Multiverse of Madness,2022,1.0,ok,Marvel Studios Assembled: The Making of Doctor Strange in the Multiverse of Madness (2022) id=980017 0.729
 Don No. 1,2007,movie,66107,,,pinned,ok,
 Don't Look Up,2021,movie,646380,Don't Look Up,2021,1.0,ok,Don't Look Up (2020) id=1390299 0.8
+Drishyam,2015,movie,352173,Drishyam,2015,0.953,ok,Drishyam (2013) id=244049 0.789
+Drishyam 2,2022,movie,1029827,Drishyam 2,2022,0.93,check,Drishyam 2 (2021) id=706872 0.883
 Drive,2011,movie,64690,Drive,2011,1.0,ok,Drive Angry (2011) id=47327 0.75
 Dumb and Dumber,1994,movie,8467,Dumb and Dumber,1994,0.994,ok,Dumb and Dumber To (2014) id=100042 0.679
 Dumb and Dumber To,2014,movie,100042,Dumb and Dumber To,2014,0.983,ok,Dumb and Dumber (1994) id=8467 0.69
 Dune: Part One,2021,movie,438631,Dune,2021,0.682,check,Ramayana: Rise of a Legend (2026) id=656908 0.261
+Dune: Part Two,2024,movie,693134,Dune: Part Two,2024,0.998,ok,
 Dus,2005,movie,58302,Dus,2005,0.911,ok,Dust (2005) id=65104 0.827
 Dwitiyo Purush,2020,movie,665671,Dwitiyo Purush,2020,0.893,ok,
 Edge of Tomorrow,2014,movie,137113,Edge of Tomorrow,2014,1.0,ok,Edge of Tomorrow 2 (None) id=1778216 0.69

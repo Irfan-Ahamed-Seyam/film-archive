@@ -5037,6 +5037,103 @@
   "imdb_id": "tt11286314"
  },
  {
+  "id": 352173,
+  "kind": "movie",
+  "title": "Drishyam",
+  "original_title": "दृश्यम्",
+  "sheet_title": "Drishyam",
+  "year": 2015,
+  "release_date": "2015-07-30",
+  "runtime": 163,
+  "language": "hi",
+  "countries": [
+   "IN"
+  ],
+  "genres": [
+   "Crime",
+   "Thriller"
+  ],
+  "tagline": "Visuals can be deceptive.",
+  "overview": "When his family stares down the barrel of criminal charges, a commoner channels his street smarts and knowledge of action films to tie the long arm of the law into an investigative Gordian knot.",
+  "directors": [
+   "Nishikant Kamat"
+  ],
+  "cast": [
+   {
+    "name": "Ajay Devgn",
+    "character": "Vijay Salgaonkar"
+   },
+   {
+    "name": "Tabu",
+    "character": "IG Meera Deshmukh"
+   },
+   {
+    "name": "Shriya Saran",
+    "character": "Nandini Salgaonkar"
+   },
+   {
+    "name": "Ishita Dutta",
+    "character": "Anju Salgaonkar"
+   }
+  ],
+  "collection": {
+   "id": 1029834,
+   "name": "Drishyam Collection"
+  },
+  "poster": "posters/352173.jpg",
+  "backdrop_path": "/5jxesZtbjNtsDitSBvK1amtd7o2.jpg",
+  "imdb_id": "tt4430212"
+ },
+ {
+  "id": 1029827,
+  "kind": "movie",
+  "title": "Drishyam 2",
+  "original_title": "दृश्यम 2",
+  "sheet_title": "Drishyam 2",
+  "year": 2022,
+  "release_date": "2022-11-11",
+  "runtime": 140,
+  "language": "hi",
+  "countries": [
+   "IN"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama",
+   "Mystery"
+  ],
+  "tagline": null,
+  "overview": "7 years after the case related to Vijay Salgaonkar and his family was closed, a series of unexpected events bring truth to light that threatens to change everything for the Salgaonkars. Can Vijay save his family this time?",
+  "directors": [
+   "Abhishek Pathak"
+  ],
+  "cast": [
+   {
+    "name": "Ajay Devgn",
+    "character": "Vijay Salgaonkar"
+   },
+   {
+    "name": "Akshaye Khanna",
+    "character": "IG Tarun Ahlawat"
+   },
+   {
+    "name": "Tabu",
+    "character": "Meera Deshmukh"
+   },
+   {
+    "name": "Shriya Saran",
+    "character": "Nandini Salgaonkar"
+   }
+  ],
+  "collection": {
+   "id": 1029834,
+   "name": "Drishyam Collection"
+  },
+  "poster": "posters/1029827.jpg",
+  "backdrop_path": "/x7iT9Xf1Qkz9LTN4TGazdX7fuhX.jpg",
+  "imdb_id": "tt15501640"
+ },
+ {
   "id": 64690,
   "kind": "movie",
   "title": "Drive",
