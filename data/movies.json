@@ -6081,6 +6081,53 @@
   "imdb_id": "tt0120663"
  },
  {
+  "id": 9411,
+  "kind": "movie",
+  "title": "Fallen",
+  "original_title": null,
+  "sheet_title": "Fallen",
+  "year": 1998,
+  "release_date": "1998-01-16",
+  "runtime": 124,
+  "language": "en",
+  "countries": [
+   "US"
+  ],
+  "genres": [
+   "Crime",
+   "Drama",
+   "Thriller",
+   "Fantasy"
+  ],
+  "tagline": "Detective John Hobbes is searching for a criminal he's already met... already caught... and already killed.",
+  "overview": "Homicide detective John Hobbes witnesses the execution of serial killer Edgar Reese. Soon after the execution the killings start again, and they are very similar to Reese's style.",
+  "directors": [
+   "Gregory Hoblit"
+  ],
+  "cast": [
+   {
+    "name": "Denzel Washington",
+    "character": "John Hobbes"
+   },
+   {
+    "name": "John Goodman",
+    "character": "Jonesy"
+   },
+   {
+    "name": "Donald Sutherland",
+    "character": "Lt. Stanton"
+   },
+   {
+    "name": "Embeth Davidtz",
+    "character": "Gretta Milano"
+   }
+  ],
+  "collection": null,
+  "poster": "posters/9411.jpg",
+  "backdrop_path": "/oooPzQZU7Y2GZU3qZFgewqGUEbe.jpg",
+  "imdb_id": "tt0119099"
+ },
+ {
   "id": 275,
   "kind": "movie",
   "title": "Fargo",
@@ -15174,6 +15221,52 @@
   "poster": "posters/76025.jpg",
   "backdrop_path": "/rKVqCSqy6jfjpeUCs4Ka6DSITzR.jpg",
   "imdb_id": "tt1723811"
+ },
+ {
+  "id": 566525,
+  "kind": "movie",
+  "title": "Shang-Chi and the Legend of the Ten Rings",
+  "original_title": null,
+  "sheet_title": "Shang-Chi and the Legend of the Ten Rings",
+  "year": 2021,
+  "release_date": "2021-09-01",
+  "runtime": 132,
+  "language": "en",
+  "countries": [
+   "US"
+  ],
+  "genres": [
+   "Action",
+   "Adventure",
+   "Fantasy"
+  ],
+  "tagline": "You can't outrun your destiny.",
+  "overview": "Shang-Chi must confront the past he thought he left behind when he is drawn into the web of the mysterious Ten Rings organization.",
+  "directors": [
+   "Destin Daniel Cretton"
+  ],
+  "cast": [
+   {
+    "name": "Simu Liu",
+    "character": "Shaun / Shang-Chi"
+   },
+   {
+    "name": "Tony Leung Chiu-wai",
+    "character": "Xu Wenwu"
+   },
+   {
+    "name": "Awkwafina",
+    "character": "Katy"
+   },
+   {
+    "name": "Ben Kingsley",
+    "character": "Trevor Slattery"
+   }
+  ],
+  "collection": null,
+  "poster": "posters/566525.jpg",
+  "backdrop_path": "/zxWAv1A34kdYslBi4ekMDtgIGUt.jpg",
+  "imdb_id": "tt9376612"
  },
  {
   "id": 11770,
