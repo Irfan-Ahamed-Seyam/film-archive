@@ -102,6 +102,16 @@ Local secrets go in `site/.dev.vars` (`TMDB_API_KEY` for the suggestion search,
 are secrets on the Cloudflare Pages project. The deploy workflow reads `TMDB_API_KEY`, `SHEET_CSV_URL`,
 `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from the repository's Actions secrets.
 
+## License
+
+The code (the pipeline, the site and the Cloudflare functions) is under the
+[MIT License](LICENSE).
+
+That doesn't cover what isn't mine to license: the film data and poster images in `data/` and
+`site/public/img/` come from [TMDB](https://www.themoviedb.org) and belong to their respective
+owners, under [TMDB's terms of use](https://www.themoviedb.org/api-terms-of-use). If you reuse
+this project, fetch your own data with your own TMDB API key.
+
 ## Credits
 
 Built with [Claude Code](https://claude.com/claude-code) as a pair: I made the calls on
